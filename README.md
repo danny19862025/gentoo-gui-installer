@@ -20,69 +20,103 @@ This is an unofficial project and is not affiliated with Gentoo.
 - A USB stick with the [Gentoo LiveGUI image](https://www.gentoo.org/downloads/) (amd64)
 - A second USB stick to carry the script
 
-## Make the USB stick
+## Part 1: Make the USB stick (on another PC)
 
-Writing the image erases the USB stick.
+1. Download the LiveGUI (amd64) ISO from [gentoo.org](https://www.gentoo.org/downloads/).
+2. Write it to the USB stick. **This erases the stick.**
 
-- **Windows:** use Rufus in **DD Image** mode. If Windows offers to format the stick afterwards, click **Cancel**.
-- **Linux:** find the stick with `lsblk -o NAME,SIZE,TRAN,MODEL`, then write to it. Replace `sdX` with its name. **The wrong name erases the wrong disk.**
+   - **Windows:** use Rufus in **DD Image** mode. Click **Cancel** if Windows offers to format the stick afterwards.
+   - **Linux:** find the stick first:
 
-  ```bash
-  sudo dd if=YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress
-  ```
+     ```bash
+     lsblk -o NAME,SIZE,TRAN,MODEL
+     ```
 
-Then copy `gui-installer/start-gui-installer.sh` onto the second stick.
+     Then write to it, replacing `sdX` with its name. **The wrong name erases the wrong disk.**
 
-## Install
+     ```bash
+     sudo dd if=~/Downloads/YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress
+     ```
 
-1. Boot the USB stick using its `UEFI:` entry. We turned Secure Boot off.
-2. Connect to the internet. Open the second stick in the file manager, then open Konsole and copy the script:
+3. Copy `gui-installer/start-gui-installer.sh` onto a second USB stick.
+
+## Part 2: Boot the Gentoo USB stick
+
+4. Turn off Secure Boot in the BIOS. Then open the boot menu and pick the stick's `UEFI:` entry. The boot menu key was F8 on our ASUS PC; other brands use different keys.
+5. Connect to Wi-Fi or plug in a cable, then open Konsole.
+
+## Part 3: Terminal commands
+
+6. Check that you booted in UEFI mode. This should list files:
+
+   ```bash
+   ls /sys/firmware/efi
+   ```
+
+7. Check the internet connection. Look for `0% packet loss`:
+
+   ```bash
+   ping -c 3 gentoo.org
+   ```
+
+8. Open the second USB stick in the file manager, then copy the script:
 
    ```bash
    mkdir -p ~/Downloads
    cp /run/media/$USER/*/start-gui-installer.sh ~/Downloads/
    ```
 
-3. Eject the second stick, then run the script. This took about 20 minutes on a 4-core i5-6400T:
+9. Check the copy. It must say `OK`:
 
    ```bash
-   sudo bash ~/Downloads/start-gui-installer.sh
+   echo "aaf92b4bc1bfa272b56fd8c88e6c524f63600832b5879524cffe03357b4fa50b  $HOME/Downloads/start-gui-installer.sh" | sha256sum -c
    ```
 
-4. When it says **Ready**, make sure swap is off. The script tries to do this too:
+10. Eject and unplug the second stick, then run the script and wait for **Ready**. This took about 20 minutes on a 4-core i5-6400T:
 
-   ```bash
-   sudo swapoff -a
-   ```
+    ```bash
+    sudo bash ~/Downloads/start-gui-installer.sh
+    ```
 
-   Then note the name of the disk you want to install to. Its `MOUNTPOINTS` should be empty:
+11. Make sure old swap is off. The script tries to do this too:
 
-   ```bash
-   lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS
-   ```
+    ```bash
+    sudo swapoff -a
+    ```
 
-5. Open **Install Gentoo** from the application menu.
-6. On **Select Stage**, open **Select Architecture** and choose **Live CD (unsafe)**, the last entry.
+12. Check your disk's name, and that its `MOUNTPOINTS` are empty:
 
-   > [!IMPORTANT]
-   > Don't choose `amd64`, even though your PC is amd64. That downloads a basic system with no desktop.
-   > The page must say **Selected: livecd** and **Status: LiveCD mode** before you continue.
+    ```bash
+    lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS
+    ```
 
-   This step is easy to get wrong. The entry is labelled "(unsafe)", but it is the one you want. Leave **Mirror Link** blank. The page should look like this:
+## Part 4: The installer
 
-   ![Select Stage page with Live CD (unsafe) chosen, showing Selected: livecd and Status: LiveCD mode](images/select-stage.jpg)
+13. Open **Install Gentoo** from the application menu, then set your location and keyboard.
+14. On **Select Stage**, open **Select Architecture** and choose **Live CD (unsafe)**, last in the list.
 
-7. On **Partitions**, check the disk name, then choose **Erase disk** and **Swap (no Hibernate)**. Leave encryption off.
-8. On **Users**, pick any username except `gentoo`. That account gets deleted.
-9. Check the **Summary** page, then click **Install Now**.
-10. When it finishes, restart, remove the USB stick and log in.
-11. Check that `sudo` works. It should ask for your password, then print `root`:
+    > [!IMPORTANT]
+    > Don't choose `amd64`, even though your PC is amd64. That downloads a basic system with no desktop.
+    > The page must say **Selected: livecd** and **Status: LiveCD mode** before you continue.
+
+    This step is easy to get wrong. The entry is labelled "(unsafe)", but it is the one you want. Leave **Mirror Link** blank. The page should look like this:
+
+    ![Select Stage page with Live CD (unsafe) chosen, showing Selected: livecd and Status: LiveCD mode](images/select-stage.jpg)
+
+15. On **Partitions**, pick the right disk, then choose **Erase disk** and **Swap (no Hibernate)**. Leave encryption off.
+16. On **Users**, enter your name and password. Don't use `gentoo` as the username, because that account gets deleted.
+17. Check the **Summary** page, then click **Install Now**. **This erases the disk.**
+
+## Part 5: First start
+
+18. When it's done, restart, unplug the USB stick and log in.
+19. Check `sudo`. It should ask for your password, then print `root`:
 
     ```bash
     sudo -k; sudo whoami
     ```
 
-If the install fails, take a photo of the error before you restart. Restarting clears the live system, so you would have to copy and run the script again.
+If the install fails, don't restart yet. Take a photo of the error first, because restarting means going back to step 5.
 
 ## What the script does
 

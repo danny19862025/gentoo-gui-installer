@@ -11,10 +11,11 @@ from pathlib import Path
 
 DOCS = Path("docs")
 LANGUAGES = {
-    "es": "Español", "fr": "Français", "de": "Deutsch", "pt": "Português",
+    "es": "Español", "fr": "Français", "de": "Deutsch", "pt": "Português (Brasil)",
     "fa": "فارسی", "ar": "العربية", "zh": "简体中文",
 }
 RIGHT_TO_LEFT = {"fa", "ar"}
+LANGUAGE_TAGS = {"pt": "pt-BR"}
 # Google Fonts has no design for these scripts here and is blocked in some countries.
 WITHOUT_GOOGLE_FONTS = {"fa", "ar", "zh"}
 TEXT = re.compile(r'<(\w+)([^>]*?) data-t="([^"]+)"([^>]*)>(.*?)</\1>', re.S)
@@ -82,13 +83,14 @@ def build(page, language, name):
     if language in WITHOUT_GOOGLE_FONTS:
         page = re.sub(r' *<link [^>]*https://fonts\.[^>]*>\n', "", page)
     page = page.replace(' aria-current="true">English', ">English")
-    page = page.replace(f'hreflang="{language}">{name}', f'hreflang="{language}" aria-current="true">{name}')
+    tag = LANGUAGE_TAGS.get(language, language)
+    page = page.replace(f'hreflang="{tag}">{name}', f'hreflang="{tag}" aria-current="true">{name}')
     page = page.replace('<span class="lang-name">English', f'<span class="lang-name">{name}')
     page = re.sub(r'(<link rel="canonical" href="[^"]+)"', rf'\1{language}/"', page)
     page = re.sub(r'(property="og:url" content="[^"]+)"', rf'\1{language}/"', page)
     page = re.sub(r'(src|href)="(?!https?:|#)(?:\./)?([^"]*)"', r'\1="../\2"', page)
     direction = ' dir="rtl"' if language in RIGHT_TO_LEFT else ""
-    return page.replace('<html lang="en">', f'<html lang="{language}"{direction}>')
+    return page.replace('<html lang="en">', f'<html lang="{tag}"{direction}>')
 
 
 def main():

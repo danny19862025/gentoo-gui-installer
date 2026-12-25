@@ -18,21 +18,47 @@ This is an unofficial project and is not affiliated with Gentoo.
 - 8 GB of RAM or more
 - An internet connection
 - A USB stick with the [Gentoo LiveGUI image](https://www.gentoo.org/downloads/) (amd64)
+- A second USB stick to carry the script
+
+## Make the USB stick
+
+Writing the image erases the USB stick.
+
+- **Windows:** use Rufus in **DD Image** mode. If Windows offers to format the stick afterwards, click **Cancel**.
+- **Linux:** find the stick with `lsblk -o NAME,SIZE,TRAN,MODEL`, then write to it. Replace `sdX` with its name. **The wrong name erases the wrong disk.**
+
+  ```bash
+  sudo dd if=YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress
+  ```
+
+Then copy `gui-installer/start-gui-installer.sh` onto the second stick.
 
 ## Install
 
 1. Boot the USB stick using its `UEFI:` entry. We turned Secure Boot off.
-2. Connect to the internet and copy `gui-installer/start-gui-installer.sh` to the live system.
-3. Run it. This took about 20 minutes on a 4-core i5-6400T:
+2. Connect to the internet. Open the second stick in the file manager, then open Konsole and copy the script:
 
    ```bash
-   sudo bash start-gui-installer.sh
+   mkdir -p ~/Downloads
+   cp /run/media/$USER/*/start-gui-installer.sh ~/Downloads/
+   ```
+
+3. Eject the second stick, then run the script. This took about 20 minutes on a 4-core i5-6400T:
+
+   ```bash
+   sudo bash ~/Downloads/start-gui-installer.sh
    ```
 
 4. When it says **Ready**, make sure swap is off. The script tries to do this too:
 
    ```bash
    sudo swapoff -a
+   ```
+
+   Then note the name of the disk you want to install to. Its `MOUNTPOINTS` should be empty:
+
+   ```bash
+   lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS
    ```
 
 5. Open **Install Gentoo** from the application menu.
@@ -46,10 +72,17 @@ This is an unofficial project and is not affiliated with Gentoo.
 
    ![Select Stage page with Live CD (unsafe) chosen, showing Selected: livecd and Status: LiveCD mode](images/select-stage.jpg)
 
-7. On **Partitions**, check the disk name, then choose **Erase disk** and **Swap (no Hibernate)**.
+7. On **Partitions**, check the disk name, then choose **Erase disk** and **Swap (no Hibernate)**. Leave encryption off.
 8. On **Users**, pick any username except `gentoo`. That account gets deleted.
 9. Check the **Summary** page, then click **Install Now**.
-10. When it finishes, restart and remove the USB stick.
+10. When it finishes, restart, remove the USB stick and log in.
+11. Check that `sudo` works. It should ask for your password, then print `root`:
+
+    ```bash
+    sudo -k; sudo whoami
+    ```
+
+If the install fails, take a photo of the error before you restart. Restarting clears the live system, so you would have to copy and run the script again.
 
 ## What the script does
 

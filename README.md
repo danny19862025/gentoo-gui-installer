@@ -42,6 +42,10 @@ This is an unofficial project and is not affiliated with Gentoo.
    > Don't choose `amd64`, even though your PC is amd64. That downloads a basic system with no desktop.
    > The page must say **Selected: livecd** and **Status: LiveCD mode** before you continue.
 
+   This step is easy to get wrong. The entry is labelled "(unsafe)", but it is the one you want. Leave **Mirror Link** blank. The page should look like this:
+
+   ![Select Stage page with Live CD (unsafe) chosen, showing Selected: livecd and Status: LiveCD mode](images/select-stage.jpg)
+
 7. On **Partitions**, check the disk name, then choose **Erase disk** and **Swap (no Hibernate)**.
 8. On **Users**, pick any username except `gentoo`. That account gets deleted.
 9. Check the **Summary** page, then click **Install Now**.

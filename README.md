@@ -2,6 +2,8 @@
 
 Install Gentoo with a graphical installer, straight from the official LiveGUI USB.
 
+**Website: [danny19862025.github.io/gentoo-gui-installer](https://danny19862025.github.io/gentoo-gui-installer/)**, the same guide with pictures, copy buttons and a checklist.
+
 The LiveGUI USB boots into KDE Plasma but has no installer. This script adds [Calamares](https://calamares.io), using Gentoo's own packages, so you can install from that system by clicking through a few pages.
 
 > [!WARNING]

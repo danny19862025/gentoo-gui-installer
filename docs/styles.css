@@ -66,7 +66,7 @@ h2 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.08; margin-bottom: 16px
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
 .brand svg { width: 21px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .nav-links { display: flex; }
-.nav-links a { padding: 8px 14px; border-radius: 999px; font-size: 13.5px; color: var(--ink-2); text-decoration: none; transition: color 180ms var(--ease), background-color 180ms var(--ease); }
+.nav-links a { padding: 8px 14px; white-space: nowrap; border-radius: 999px; font-size: 13.5px; color: var(--ink-2); text-decoration: none; transition: color 180ms var(--ease), background-color 180ms var(--ease); }
 .nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, 0.05); }
 
 .hero {
@@ -198,8 +198,10 @@ details p { max-width: 720px; padding-bottom: 20px; }
   .guide { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .toc { position: static; }
 }
-@media (max-width: 760px) {
+@media (max-width: 880px) {
   .nav-links { display: none; }
+}
+@media (max-width: 760px) {
   .section { padding-top: 80px; }
   .term, .scene-photo { transform: none; }
   .scene { padding-bottom: 90px; }

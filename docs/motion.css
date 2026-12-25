@@ -1,0 +1,40 @@
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > * { animation: rise 760ms var(--ease) backwards; }
+  .hero-copy > :nth-child(2) { animation-delay: 70ms; }
+  .hero-copy > :nth-child(3) { animation-delay: 140ms; }
+  .hero-copy > :nth-child(4) { animation-delay: 210ms; }
+  .hero-copy > :nth-child(5) { animation-delay: 280ms; }
+  .term { animation: settle 1000ms var(--ease) 120ms backwards; }
+  .scene-photo { animation: settle 1000ms var(--ease) 420ms backwards; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes settle { from { opacity: 0; transform: translateY(48px) rotateY(-24deg) rotateX(12deg); } }
+
+@media screen {
+  .word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+  .word-mask > span { display: inline-block; }
+  .reveal-words .word-mask > span { transform: translateY(115%); transition: transform 800ms var(--ease) calc(var(--i) * 55ms); }
+  .reveal-words.in .word-mask > span { transform: none; }
+
+  .reveal-up { opacity: 0; transform: translateY(24px); transition: opacity 640ms var(--ease) 120ms, transform 760ms var(--ease) 120ms; }
+  .reveal-up.in { opacity: 1; transform: none; }
+
+  .reveal-step > * { opacity: 0; transform: translateY(22px); transition: opacity 600ms var(--ease) 100ms, transform 700ms var(--ease) 100ms; }
+  .part > ol > .reveal-step::before { opacity: 0; transform: scale(0.6); transition: opacity 420ms var(--ease), transform 620ms var(--ease), background-color 200ms var(--ease); }
+  .reveal-step.in > * { opacity: 1; transform: none; }
+  .part > ol > .reveal-step.in::before { opacity: 1; transform: none; }
+
+  .reveal-wipe { clip-path: inset(0 100% 0 0 round 16px); transition: clip-path 1100ms var(--ease) 160ms; }
+  .reveal-wipe.in { clip-path: inset(0 0 0 0 round 16px); }
+
+  .reveal-group > * { opacity: 0; transform: translateY(18px); transition: opacity 560ms var(--ease) calc(var(--i) * 90ms), transform 680ms var(--ease) calc(var(--i) * 90ms); }
+  .compare.reveal-group > :first-child { transform: translateX(-28px); }
+  .compare.reveal-group > :last-child { transform: translateX(28px); }
+  .reveal-group.in > *, .compare.reveal-group.in > * { opacity: 1; transform: none; }
+
+  .reveal-flow .f-line { stroke-dasharray: 620; stroke-dashoffset: 620; transition: stroke-dashoffset 1200ms var(--ease) 100ms; }
+  .reveal-flow .f-hot { transition-delay: 900ms; }
+  .reveal-flow .f-node, .reveal-flow text { opacity: 0; transition: opacity 520ms var(--ease) calc(var(--i) * 200ms + 160ms); }
+  .reveal-flow.in .f-line { stroke-dashoffset: 0; }
+  .reveal-flow.in .f-node, .reveal-flow.in text { opacity: 1; }
+}

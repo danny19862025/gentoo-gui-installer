@@ -143,6 +143,7 @@ pre { max-width: 100%; }
 .cmd, .part li > pre { margin: 14px 0; border-radius: 12px; background: #0B0D12; border: 1px solid var(--line); }
 .cmd { display: flex; align-items: flex-start; }
 .cmd pre { flex: 1; min-width: 0; margin: 0; }
+.cmd pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 pre code { display: block; padding: 15px 18px; font-size: 13px; line-height: 1.75; color: #D7DCE6; overflow-x: auto; }
 .cmd button { flex: none; width: 74px; margin: 9px 9px 9px 0; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05); font-size: 13px; color: var(--ink-2); transition: color 180ms var(--ease), border-color 180ms var(--ease); }
 .cmd button:hover { color: var(--ink); border-color: var(--line-strong); }
@@ -211,6 +212,10 @@ details p { max-width: 720px; padding-bottom: 20px; }
   .done-box { top: 26px; }
   h4 { padding-right: 0; }
   .compare { grid-template-columns: 1fr; }
+  .cmd { flex-direction: column; }
+  .cmd pre { width: 100%; }
+  .cmd pre code { padding-bottom: 8px; }
+  .cmd button { align-self: flex-end; margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

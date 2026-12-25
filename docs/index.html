@@ -70,7 +70,7 @@
     <dl class="specs">
       <div><dt>PC</dt><dd>amd64, booted in UEFI mode</dd></div>
       <div><dt>Memory</dt><dd>8 GB of RAM or more</dd></div>
-      <div><dt>Bring</dt><dd>Two USB sticks and internet</dd></div>
+      <div><dt>Bring</dt><dd>One 8 GB USB stick and internet</dd></div>
       <div><dt>Script time</dt><dd>About 20 minutes on our i5-6400T</dd></div>
     </dl>
 
@@ -120,7 +120,7 @@
           <g class="f-label"><text x="90" y="162">Boot the USB stick</text><text x="290" y="162">Run the script</text><text x="490" y="162">Choose settings</text><text x="700" y="162">Install Now</text><text x="990" y="162">First start</text></g>
           <g class="f-sub"><text x="90" y="186">steps 1 to 5</text><text x="290" y="186">steps 6 to 12</text><text x="490" y="186">steps 13 to 16</text><text class="f-warn-text" x="700" y="186">step 17 erases the disk</text><text x="990" y="186">steps 18 and 19</text></g>
         </svg>
-        <figcaption>A restart before step 17 clears the live system, so you would copy and run the script again.</figcaption>
+        <figcaption>A restart before step 17 clears the live system, so you would boot the stick again from step 4, then download and run the script again.</figcaption>
       </figure>
     </section>
 
@@ -148,7 +148,7 @@
             <h3>Part 1: Make the USB stick</h3>
             <p class="part-note">Do this on another PC.</p>
             <ol start="1">
-              <li id="step-1" value="1"><h4>Download the LiveGUI ISO</h4><p>Get the <strong>LiveGUI</strong> image for amd64 from <a href="https://www.gentoo.org/downloads/">gentoo.org</a>. The minimal install image won't work with this script.</p></li>
+              <li id="step-1" value="1"><h4>Download the LiveGUI ISO</h4><p>Open <a href="https://distfiles.gentoo.org/releases/amd64/autobuilds/current-livegui-amd64/">Gentoo's LiveGUI folder</a> and pick the newest file that starts with <code>livegui-amd64</code> and ends in <code>.iso</code>. Gentoo's main downloads page doesn't mention LiveGUI. The minimal install image won't work with this script.</p></li>
               <li id="step-2" value="2"><h4>Write it to the USB stick</h4><p><strong>This erases the stick.</strong></p>
                 <h5>On Windows</h5>
                 <p>Use Rufus in <strong>DD Image</strong> mode. Click <strong>Cancel</strong> if Windows offers to format the stick afterwards.</p>
@@ -158,20 +158,14 @@
                 <p>Then write to it, replacing <code>sdX</code> with its name.</p>
                 <pre><code>sudo dd if=~/Downloads/YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress</code></pre>
                 <p class="note warn">The wrong name erases the wrong disk.</p></li>
-              <li id="step-3" value="3"><h4>Download the repo and copy the script</h4>
-                <h5>On Windows, or without git</h5>
-                <p><a href="https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip">Download the ZIP</a> and extract it. You can also click <strong>Code</strong>, then <strong>Download ZIP</strong>, on the <a href="https://github.com/danny19862025/gentoo-gui-installer">GitHub page</a>.</p>
-                <h5>With git</h5>
-                <pre><code>git clone https://github.com/danny19862025/gentoo-gui-installer.git</code></pre>
-                <p>Open the <code>gui-installer</code> folder inside the download and copy <code>start-gui-installer.sh</code> onto the second USB stick.</p>
-                <p class="note">Put it at the top level of the stick, not inside a folder, or the copy command in step 8 won't find it.</p></li>
             </ol>
           </section>
 
           <section class="part" id="part-2">
             <h3>Part 2: Boot the Gentoo USB stick</h3>
-            <ol start="4">
-              <li id="step-4" value="4"><h4>Pick the UEFI entry</h4><p>Turn off Secure Boot in the BIOS. Then open the boot menu and pick the stick's <code>UEFI:</code> entry. The menu key was F8 on our ASUS PC. Other brands use different keys.</p>
+            <ol start="3">
+              <li id="step-3" value="3"><h4>Turn off Secure Boot</h4><p>You'll find it in the BIOS settings.</p></li>
+              <li id="step-4" value="4"><h4>Pick the UEFI entry</h4><p>Open the boot menu and pick the stick's <code>UEFI:</code> entry. The menu key was F8 on our ASUS PC. Other brands use different keys.</p>
                 <figure class="mock">
                   <div class="mock-boot" role="img" aria-label="Boot menu with the entry starting UEFI: highlighted">
                     <p>Please select boot device</p>
@@ -188,12 +182,13 @@
             <ol start="6">
               <li id="step-6" value="6"><h4>Check UEFI mode</h4><p>This should list files:</p><pre><code>ls /sys/firmware/efi</code></pre></li>
               <li id="step-7" value="7"><h4>Check the internet</h4><p>Look for <code>0% packet loss</code>:</p><pre><code>ping -c 3 gentoo.org</code></pre></li>
-              <li id="step-8" value="8"><h4>Copy the script</h4><p>Open the second stick in the file manager, then run:</p><pre><code>mkdir -p ~/Downloads
-cp /run/media/$USER/*/start-gui-installer.sh ~/Downloads/</code></pre></li>
-              <li id="step-9" value="9"><h4>Check the copy</h4><p>It must say <code>OK</code>:</p><pre><code>echo "aaf92b4bc1bfa272b56fd8c88e6c524f63600832b5879524cffe03357b4fa50b  $HOME/Downloads/start-gui-installer.sh" | sha256sum -c</code></pre></li>
-              <li id="step-10" value="10"><h4>Run the script</h4><p>Eject and unplug the second stick. Then run the script and wait for <strong>Ready</strong>. This took about 20 minutes on our test PC.</p><pre><code>sudo bash ~/Downloads/start-gui-installer.sh</code></pre></li>
+              <li id="step-8" value="8"><h4>Download the script</h4><p>This gets it straight from the GitHub repo:</p><pre><code>mkdir -p ~/Downloads
+curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com/danny19862025/gentoo-gui-installer/main/gui-installer/start-gui-installer.sh</code></pre>
+                <p>If you'd rather have the whole repo, <a href="https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip">download the ZIP</a>, extract it, and copy <code>start-gui-installer.sh</code> from its <code>gui-installer</code> folder to <code>~/Downloads</code>.</p></li>
+              <li id="step-9" value="9"><h4>Check the download</h4><p>It must say <code>OK</code>:</p><pre><code>echo "aaf92b4bc1bfa272b56fd8c88e6c524f63600832b5879524cffe03357b4fa50b  $HOME/Downloads/start-gui-installer.sh" | sha256sum -c</code></pre></li>
+              <li id="step-10" value="10"><h4>Run the script</h4><p>Run the script and wait for <strong>Ready</strong>. This took about 20 minutes on our test PC.</p><pre><code>sudo bash ~/Downloads/start-gui-installer.sh</code></pre></li>
               <li id="step-11" value="11"><h4>Make sure old swap is off</h4><p>The script tries to do this too. If swap stays on, <strong>Erase disk</strong> may be missing later.</p><pre><code>sudo swapoff -a</code></pre></li>
-              <li id="step-12" value="12"><h4>Find your disk</h4><p>Note its name, and check that its <code>MOUNTPOINTS</code> are empty:</p><pre><code>lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS</code></pre></li>
+              <li id="step-12" value="12"><h4>Find your disk</h4><p>Note its name, and check that its <code>MOUNTPOINTS</code> are empty. SATA disks have names like <code>sda</code>. NVMe disks have names like <code>nvme0n1</code>.</p><pre><code>lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS</code></pre></li>
             </ol>
           </section>
 
@@ -213,7 +208,7 @@ cp /run/media/$USER/*/start-gui-installer.sh ~/Downloads/</code></pre></li>
               <li id="step-15" value="15"><h4>Pick the right disk</h4><p>On <strong>Partitions</strong>, pick the disk you noted in step 12. Then choose <strong>Erase disk</strong> and <strong>Swap (no Hibernate)</strong>. Leave encryption off.</p>
                 <figure class="mock">
                   <div class="mock-win" role="img" aria-label="Partitions page with a disk picked, Erase disk selected, Swap (no Hibernate) chosen, and encryption unticked">
-                    <p class="field"><span>Storage device</span><b>Your disk (/dev/sdX)</b></p>
+                    <p class="field"><span>Storage device</span><b>Your disk from step 12</b></p>
                     <p class="radio on">Erase disk</p>
                     <p class="field"><span>Swap</span><b>Swap (no Hibernate)</b></p>
                     <p class="tick">Encrypt system</p>
@@ -231,7 +226,7 @@ cp /run/media/$USER/*/start-gui-installer.sh ~/Downloads/</code></pre></li>
               <li id="step-18" value="18"><h4>Restart</h4><p>When it's done, restart, unplug the USB stick and log in.</p></li>
               <li id="step-19" value="19"><h4>Check sudo</h4><p>It should ask for your password, then print <code>root</code>:</p><pre><code>sudo -k; sudo whoami</code></pre></li>
             </ol>
-            <p class="note">If the install fails, don't restart yet. Take a photo of the error first, because restarting means going back to step 5.</p>
+            <p class="note">If the install fails, don't restart yet. Take a photo of the error first, because restarting means booting the USB stick again, from <a href="#step-4">step 4</a>.</p>
           </section>
         </div>
       </div>
@@ -262,7 +257,7 @@ cp /run/media/$USER/*/start-gui-installer.sh ~/Downloads/</code></pre></li>
         <details><summary>"Wrong stage selected" or "can't read /etc/sudoers"</summary><p>Live CD wasn't selected. Start the installer again and choose <strong>Live CD (unsafe)</strong>, as in <a href="#step-14">step 14</a>. The disk has already been erased by the time this message appears.</p></details>
         <details><summary>It boots to a text login with no desktop</summary><p>Same cause. Install again with <strong>Live CD (unsafe)</strong>.</p></details>
         <details><summary>"Erase disk" is missing</summary><p>Cancel the installer, run <code>sudo swapoff -a</code>, then open it again.</p></details>
-        <details><summary>The script is gone after a restart</summary><p>The live system runs in memory. Copy the script over again, from <a href="#step-8">step 8</a>.</p></details>
+        <details><summary>The script is gone after a restart</summary><p>The live system runs in memory. Download it again, from <a href="#step-8">step 8</a>.</p></details>
         <details><summary>The USB stick isn't in the boot menu</summary><p>Ours had a corrupt primary GPT. The cause isn't proven, but we suspect Windows changed it. Compare the stick with the <code>.sha256</code> file published next to the ISO, using the ISO's size in bytes for <code>ISO_SIZE</code>. If they differ, write the image again.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
         <details><summary>What about gentoo-install.sh?</summary><p>That's a separate text-based installer in the same repo. <strong>It erases the disk you choose, and it has not been tested.</strong></p></details>
       </div>

@@ -19,12 +19,11 @@ This is an unofficial project and is not affiliated with Gentoo.
 - A 64-bit Intel or AMD PC that boots in UEFI mode
 - 8 GB of RAM or more
 - An internet connection
-- A USB stick with the [Gentoo LiveGUI image](https://www.gentoo.org/downloads/) (amd64)
-- A second USB stick to carry the script
+- A USB stick of 8 GB or more for the Gentoo LiveGUI image (amd64)
 
 ## Part 1: Make the USB stick (on another PC)
 
-1. Download the LiveGUI (amd64) ISO from [gentoo.org](https://www.gentoo.org/downloads/).
+1. Download the LiveGUI ISO from [Gentoo's LiveGUI folder](https://distfiles.gentoo.org/releases/amd64/autobuilds/current-livegui-amd64/). Pick the newest file that starts with `livegui-amd64` and ends in `.iso`. Gentoo's main downloads page doesn't mention LiveGUI.
 2. Write it to the USB stick. **This erases the stick.**
 
    - **Windows:** use Rufus in **DD Image** mode. Click **Cancel** if Windows offers to format the stick afterwards.
@@ -40,20 +39,10 @@ This is an unofficial project and is not affiliated with Gentoo.
      sudo dd if=~/Downloads/YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress
      ```
 
-3. Download this repo and copy the script onto a second USB stick.
-
-   - **Windows, or no git:** [download the ZIP](https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip) and extract it. You can also click **Code > Download ZIP** at the top of the GitHub page.
-   - **With git:**
-
-     ```bash
-     git clone https://github.com/danny19862025/gentoo-gui-installer.git
-     ```
-
-   Open the `gui-installer` folder inside the download and copy `start-gui-installer.sh` onto the stick. Put it at the top level of the stick, not inside a folder, or the copy command in step 8 won't find it.
-
 ## Part 2: Boot the Gentoo USB stick
 
-4. Turn off Secure Boot in the BIOS. Then open the boot menu and pick the stick's `UEFI:` entry. The boot menu key was F8 on our ASUS PC; other brands use different keys.
+3. Turn off Secure Boot in the BIOS.
+4. Open the boot menu and pick the stick's `UEFI:` entry. The boot menu key was F8 on our ASUS PC; other brands use different keys.
 5. Connect to Wi-Fi or plug in a cable, then open Konsole.
 
 ## Part 3: Terminal commands
@@ -70,20 +59,22 @@ This is an unofficial project and is not affiliated with Gentoo.
    ping -c 3 gentoo.org
    ```
 
-8. Open the second USB stick in the file manager, then copy the script:
+8. Download the script from this repo:
 
    ```bash
    mkdir -p ~/Downloads
-   cp /run/media/$USER/*/start-gui-installer.sh ~/Downloads/
+   curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com/danny19862025/gentoo-gui-installer/main/gui-installer/start-gui-installer.sh
    ```
 
-9. Check the copy. It must say `OK`:
+   If you'd rather have the whole repo, [download the ZIP](https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip), extract it, and copy `start-gui-installer.sh` from its `gui-installer` folder to `~/Downloads`.
+
+9. Check the download. It must say `OK`:
 
    ```bash
    echo "aaf92b4bc1bfa272b56fd8c88e6c524f63600832b5879524cffe03357b4fa50b  $HOME/Downloads/start-gui-installer.sh" | sha256sum -c
    ```
 
-10. Eject and unplug the second stick, then run the script and wait for **Ready**. This took about 20 minutes on a 4-core i5-6400T:
+10. Run the script and wait for **Ready**. This took about 20 minutes on a 4-core i5-6400T:
 
     ```bash
     sudo bash ~/Downloads/start-gui-installer.sh
@@ -95,7 +86,7 @@ This is an unofficial project and is not affiliated with Gentoo.
     sudo swapoff -a
     ```
 
-12. Check your disk's name, and that its `MOUNTPOINTS` are empty:
+12. Check your disk's name, and that its `MOUNTPOINTS` are empty. SATA disks have names like `sda`. NVMe disks have names like `nvme0n1`.
 
     ```bash
     lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS
@@ -127,7 +118,7 @@ This is an unofficial project and is not affiliated with Gentoo.
     sudo -k; sudo whoami
     ```
 
-If the install fails, don't restart yet. Take a photo of the error first, because restarting means going back to step 5.
+If the install fails, don't restart yet. Take a photo of the error first, because restarting means booting the USB stick again, from step 4.
 
 ## What the script does
 
@@ -149,7 +140,7 @@ Everything it installs is kept in memory, so you have to run it again if you res
 | `Wrong stage selected` or `sed: can't read /etc/sudoers` | The wrong stage was selected. Start again and choose **Live CD (unsafe)**. |
 | It boots to a text login with no desktop | Same cause. Install again with **Live CD (unsafe)**. |
 | **Erase disk** is missing | Cancel the installer, run `sudo swapoff -a`, then open it again. |
-| The script is gone after a restart | The live system runs in memory. Copy the script over again. |
+| The script is gone after a restart | The live system runs in memory. Download it again, from step 8. |
 | The USB stick isn't in the boot menu | Ours had a corrupt primary GPT. The cause isn't proven, but we suspect Windows changed it. Check the stick as shown below. |
 
 To check the stick, compare its checksum with the `.sha256` file published next to the ISO. Replace `/dev/sdX` with your USB stick and `ISO_SIZE` with the ISO's size in bytes:

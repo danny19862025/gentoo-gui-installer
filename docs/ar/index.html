@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gentoo GUI Installer: دليل التثبيت خطوة بخطوة</title>
+  <meta name="description" content="ثبّت جنتو مع KDE Plasma والحزم الثنائية. سكربت غير رسمي يضيف المثبّت الرسومي Calamares إلى نظام Gentoo LiveGUI أثناء تشغيله، مع دليل من 19 خطوة من ذاكرة USB فارغة حتى أول تسجيل دخول.">
+  <meta name="theme-color" content="#090A0D">
+  <meta property="og:title" content="Gentoo GUI Installer">
+  <meta property="og:description" content="جنتو مع KDE Plasma والحزم الثنائية، تثبيت من نافذة. دليل من 19 خطوة.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danny19862025.github.io/gentoo-gui-installer/ar/">
+  <link rel="canonical" href="https://danny19862025.github.io/gentoo-gui-installer/ar/">
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/gentoo-gui-installer/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/gentoo-gui-installer/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/gentoo-gui-installer/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/gentoo-gui-installer/de/">
+  <link rel="alternate" hreflang="pt" href="https://danny19862025.github.io/gentoo-gui-installer/pt/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/gentoo-gui-installer/fa/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/gentoo-gui-installer/ar/">
+  <link rel="alternate" hreflang="zh" href="https://danny19862025.github.io/gentoo-gui-installer/zh/">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../stack.css">
+  <link rel="stylesheet" href="../motion.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">الانتقال إلى المحتوى</a>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="brand">
+      <a href="https://www.gentoo.org/" class="brand-logo"><img src="../assets/gentoo-signet.svg" alt="موقع جنتو"></a>
+      <a href="#top">Gentoo GUI Installer</a>
+    </div>
+    <div class="nav-links">
+      <a href="#layers">كيف يعمل</a>
+      <a href="#guide">الدليل</a>
+      <a href="#results">نتائج الاختبار</a>
+      <a href="#help">حل المشكلات</a>
+      <a href="https://github.com/danny19862025/gentoo-gui-installer">GitHub</a>
+    </div>
+    <details class="lang">
+      <summary aria-label="اللغة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">العربية</span></summary>
+      <ul>
+        <li><a href="../" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li>
+        <li><a href="../ar/" lang="ar" hreflang="ar" aria-current="true">العربية</a></li>
+        <li><a href="../zh/" lang="zh" hreflang="zh">简体中文</a></li>
+      </ul>
+    </details>
+    <a href="#part-1" class="btn btn-primary btn-nav">ابدأ الدليل</a>
+  </nav>
+
+  <main id="main">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>ثبّت جنتو<br><span>ببضع نقرات.</span></h1>
+        <p class="lede">تُقلع ذاكرة Gentoo LiveGUI إلى سطح مكتب KDE Plasma، لكنها لا تتضمن مثبّتًا. يضيف هذا السكربت Calamares إليها لتثبّت من نافذة بدل كتابة كل خطوة. صُمّم لإعداد <strong>جنتو مع KDE Plasma</strong> باستخدام <strong>الحزم الثنائية</strong> الجاهزة من جنتو حيثما توفرت.</p>
+        <div class="cta-row">
+          <a href="#part-1" class="btn btn-primary">ابدأ الخطوات الـ 19</a>
+          <a href="https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip" class="btn btn-ghost">نزّل المستودع</a>
+        </div>
+        <p class="danger-line"><strong>التثبيت يمحو القرص الذي تختاره.</strong> انسخ احتياطيًا أولًا كل ما تريد الاحتفاظ به.</p>
+      </div>
+      <div class="scene">
+        <div class="term" role="img" aria-label="طرفية تعرض رسائل تقدم السكربت وتنتهي بكلمة Ready">
+          <div class="term-bar">Konsole</div>
+          <pre aria-hidden="true"><b>$</b> sudo bash ~/Downloads/start-gui-installer.sh
+
+<i>&gt;&gt;&gt;</i> Downloading Gentoo's package list
+<i>&gt;&gt;&gt;</i> Installing Calamares (it has to be
+    compiled, so this takes a while)
+<i>&gt;&gt;&gt;</i> Applying settings
+<i>&gt;&gt;&gt;</i> Turning off swap
+<i>&gt;&gt;&gt;</i> Ready. Open 'Install Gentoo' from the
+    application menu.</pre>
+        </div>
+        <figure class="scene-photo">
+          <img src="../assets/select-stage.webp" width="1333" height="768" alt="صفحة Select Stage في المثبّت مع اختيار Live CD (unsafe)">
+        </figure>
+      </div>
+    </header>
+
+    <dl class="specs">
+      <div><dt>الحاسوب</dt><dd>amd64، مُقلَع بوضع UEFI</dd></div>
+      <div><dt>الذاكرة</dt><dd>8 غيغابايت من الرام أو أكثر</dd></div>
+      <div><dt>تحتاج إلى</dt><dd>ذاكرة USB بسعة 8 غيغابايت وإنترنت</dd></div>
+      <div><dt>يُعدّ</dt><dd>KDE Plasma والحزم الثنائية</dd></div>
+    </dl>
+
+    <section class="sf" id="layers" aria-label="خمس طبقات، من ذاكرة USB إلى قرصك">
+      <div class="panel">
+        <div class="slot"></div>
+        <div class="list">
+          <span class="rail" aria-hidden="true"></span>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="cap" aria-hidden="true"></span>
+          <ol></ol>
+        </div>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage">
+          <svg class="grain" aria-hidden="true">
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.7 0"/>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#grain)"/>
+          </svg>
+          <div class="glow" aria-hidden="true"></div>
+          <canvas role="img" aria-label="عرض لخمس طبقات: ذاكرة USB، النظام الحي، السكربت، Calamares، قرصك"></canvas>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bars-row"><ol></ol></div>
+        <div class="now" aria-hidden="true"><span class="n mono"></span><span class="t"></span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <div class="section-head">
+        <h2>قرصك في أمان حتى نقرة واحدة.</h2>
+        <p class="lede">يعمل السكربت في ذاكرة النظام الحي. لا يبدأ المحو إلا عندما تضغط Install Now في المثبّت.</p>
+      </div>
+      <figure class="flow" tabindex="0">
+        <svg viewBox="0 0 1080 250" role="img" aria-labelledby="flowTitle">
+          <title id="flowTitle">أقلع من ذاكرة USB، شغّل السكربت، اختر الإعدادات، ثم يمحو Install Now القرص، ثم التشغيل الأول.</title>
+          <path class="f-line" d="M90 92H700"/><path class="f-line f-hot" d="M700 92H990"/>
+          <g class="f-node"><circle cx="90" cy="92" r="38"/><path d="M80 78h20v10H80zM76 88h28v20H76z"/></g>
+          <g class="f-node"><circle cx="290" cy="92" r="38"/><path d="m276 82 10 10-10 10M291 103h14"/></g>
+          <g class="f-node"><circle cx="490" cy="92" r="38"/><path d="M474 78h32v28h-32zM474 86h32M481 96h9"/></g>
+          <g class="f-node f-warn"><circle cx="700" cy="92" r="38"/><path d="M684 82c0-8 32-8 32 0v20c0 8-32 8-32 0zM684 82c0 8 32 8 32 0"/></g>
+          <g class="f-node"><circle cx="990" cy="92" r="38"/><path d="M972 78h36v23h-36zM984 109h12"/></g>
+          <g class="f-label"><text x="90" y="162">الإقلاع من USB</text><text x="290" y="162">تشغيل السكربت</text><text x="490" y="162">اختيار الإعدادات</text><text x="700" y="162">Install Now</text><text x="990" y="162">التشغيل الأول</text></g>
+          <g class="f-sub"><text x="90" y="186">الخطوات 1 إلى 5</text><text x="290" y="186">الخطوات 6 إلى 12</text><text x="490" y="186">الخطوات 13 إلى 16</text><text class="f-warn-text" x="700" y="186">الخطوة 17 تمحو القرص</text><text x="990" y="186">الخطوتان 18 و19</text></g>
+        </svg>
+        <figcaption>إعادة التشغيل قبل الخطوة 17 تمسح النظام الحي. عندها عليك الإقلاع من ذاكرة USB مجددًا من الخطوة 4، ثم تنزيل السكربت وتشغيله مرة أخرى.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="guide">
+      <div class="section-head">
+        <h2>من ذاكرة USB فارغة إلى أول تسجيل دخول.</h2>
+        <p class="lede">افتح هذه الصفحة على هاتفك أثناء العمل على الحاسوب. تُحفظ علاماتك في هذا المتصفح فقط.</p>
+      </div>
+      <div class="guide">
+        <aside class="toc" aria-label="أجزاء الدليل">
+          <a href="#part-1"><span>1</span>إعداد ذاكرة USB</a>
+          <a href="#part-2"><span>2</span>الإقلاع منها</a>
+          <a href="#part-3"><span>3</span>أوامر الطرفية</a>
+          <a href="#part-4"><span>4</span>المثبّت</a>
+          <a href="#part-5"><span>5</span>التشغيل الأول</a>
+          <div class="progress" id="progress" hidden>
+            <p>أُنجز <strong id="progressCount">0</strong> من 19</p>
+            <progress id="progressBar" max="19" value="0" aria-label="الخطوات المنجزة"></progress>
+            <button type="button" id="progressReset">مسح العلامات</button>
+          </div>
+        </aside>
+
+        <div class="parts">
+          <section class="part" id="part-1">
+            <h3>الجزء 1: إعداد ذاكرة USB</h3>
+            <p class="part-note">نفّذ هذا الجزء على حاسوب آخر.</p>
+            <ol start="1">
+              <li id="step-1" value="1"><h4>نزّل ملف ISO الخاص بـ LiveGUI</h4><p>افتح <a href="https://distfiles.gentoo.org/releases/amd64/autobuilds/current-livegui-amd64/">مجلد LiveGUI من جنتو</a> واختر أحدث ملف يبدأ اسمه بـ <code>livegui-amd64</code> وينتهي بـ <code>.iso</code>. لا تذكر صفحة التنزيل الرئيسية لجنتو LiveGUI. صورة التثبيت المصغّرة (minimal) لا تعمل مع هذا السكربت.</p></li>
+              <li id="step-2" value="2"><h4>اكتبه على ذاكرة USB</h4><p><strong>هذا يمحو ذاكرة USB.</strong></p>
+                <h5>على ويندوز</h5>
+                <p>استخدم Rufus في وضع <strong>DD Image</strong>. اضغط <strong>Cancel</strong> (إلغاء) إذا عرض ويندوز تهيئة الذاكرة بعد ذلك.</p>
+                <h5>على لينكس</h5>
+                <p>حدّد ذاكرة USB أولًا:</p>
+                <pre><code>lsblk -o NAME,SIZE,TRAN,MODEL</code></pre>
+                <p>ثم اكتب عليها، مع استبدال <code>sdX</code> باسمها.</p>
+                <pre><code>sudo dd if=~/Downloads/YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress</code></pre>
+                <p class="note warn">الاسم الخطأ يمحو القرص الخطأ.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-2">
+            <h3>الجزء 2: الإقلاع من ذاكرة جنتو</h3>
+            <ol start="3">
+              <li id="step-3" value="3"><h4>عطّل Secure Boot</h4><p>تجده في إعدادات BIOS.</p></li>
+              <li id="step-4" value="4"><h4>اختر خيار UEFI</h4><p>افتح قائمة الإقلاع واختر خيار <code>UEFI:</code> الخاص بذاكرة USB. كان مفتاح القائمة F8 على حاسوبنا من ASUS. تستخدم الشركات الأخرى مفاتيح مختلفة.</p>
+                <figure class="mock">
+                  <div class="mock-boot" role="img" aria-label="قائمة إقلاع مع تحديد الخيار الذي يبدأ بـ UEFI:">
+                    <p>Please select boot device</p>
+                    <ul><li>Internal disk</li><li>USB stick</li><li class="on">UEFI: USB stick</li></ul>
+                  </div>
+                  <figcaption>هذا رسم وليس لقطة شاشة. ستبدو قائمتك مختلفة.</figcaption>
+                </figure></li>
+              <li id="step-5" value="5"><h4>اتصل بالإنترنت</h4><p>اتصل بشبكة Wi-Fi أو وصّل كابلًا، ثم افتح Konsole.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-3">
+            <h3>الجزء 3: أوامر الطرفية</h3>
+            <ol start="6">
+              <li id="step-6" value="6"><h4>تحقق من وضع UEFI</h4><p>يجب أن يعرض هذا الأمر قائمة ملفات:</p><pre><code>ls /sys/firmware/efi</code></pre></li>
+              <li id="step-7" value="7"><h4>تحقق من الإنترنت</h4><p>ابحث عن <code>0% packet loss</code>:</p><pre><code>ping -c 3 gentoo.org</code></pre></li>
+              <li id="step-8" value="8"><h4>نزّل السكربت</h4><p>ينزّله هذا الأمر مباشرة من مستودع GitHub:</p><pre><code>mkdir -p ~/Downloads
+curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com/danny19862025/gentoo-gui-installer/main/gui-installer/start-gui-installer.sh</code></pre>
+                <p>إذا كنت تفضّل المستودع كاملًا، <a href="https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip">نزّل ملف ZIP</a> وفك ضغطه وانسخ <code>start-gui-installer.sh</code> من مجلد <code>gui-installer</code> إلى <code>~/Downloads</code>.</p></li>
+              <li id="step-9" value="9"><h4>تحقق من التنزيل</h4><p>يجب أن تظهر <code>OK</code>:</p><pre><code>echo "aaf92b4bc1bfa272b56fd8c88e6c524f63600832b5879524cffe03357b4fa50b  $HOME/Downloads/start-gui-installer.sh" | sha256sum -c</code></pre></li>
+              <li id="step-10" value="10"><h4>شغّل السكربت</h4><p>شغّل السكربت وانتظر ظهور <strong>Ready</strong>. استغرق ذلك نحو 20 دقيقة على حاسوب الاختبار لدينا.</p><pre><code>sudo bash ~/Downloads/start-gui-installer.sh</code></pre></li>
+              <li id="step-11" value="11"><h4>تأكد من إيقاف swap القديم</h4><p>يحاول السكربت فعل ذلك أيضًا. إذا بقي swap مفعّلًا فقد لا يظهر خيار <strong>Erase disk</strong> لاحقًا.</p><pre><code>sudo swapoff -a</code></pre></li>
+              <li id="step-12" value="12"><h4>حدّد قرصك</h4><p>دوّن اسمه وتأكد من أن خانة <code>MOUNTPOINTS</code> فارغة. أسماء أقراص SATA مثل <code>sda</code>، وأسماء أقراص NVMe مثل <code>nvme0n1</code>.</p><pre><code>lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS</code></pre></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-4">
+            <h3>الجزء 4: المثبّت</h3>
+            <ol start="13">
+              <li id="step-13" value="13"><h4>افتح Install Gentoo</h4><p>تجده في قائمة التطبيقات. اضبط موقعك ولوحة المفاتيح.</p></li>
+              <li id="step-14" value="14" class="key-step"><h4>اختر <bdi>Live CD (unsafe)</bdi></h4><p>من السهل الخطأ في هذه الخطوة. في صفحة <strong>Select Stage</strong>، افتح <strong>Select Architecture</strong> واختر <strong>Live CD (unsafe)</strong>، وهو الأخير في القائمة. اترك <strong>Mirror Link</strong> فارغًا. العنوان الظاهر فيه مجرد تلميح.</p>
+                <figure class="photo">
+                  <img src="../assets/select-stage.webp" width="1333" height="768" loading="lazy" alt="رسم لصفحة Select Stage. الخيار Select Architecture مضبوط على Live CD (unsafe). وتحته: Selected: livecd وStatus: LiveCD mode.">
+                  <figcaption>أُعيد رسم الصورة بالذكاء الاصطناعي من صورة لحاسوب الاختبار لدينا، لذا ستبدو نافذتك مختلفة قليلًا. لكن يجب أن تعرض <strong>Selected: livecd</strong> و <strong>Status: LiveCD mode</strong>.</figcaption>
+                </figure>
+                <div class="compare">
+                  <div class="good"><h5><span class="yes">نعم:</span> <bdi>Live CD (unsafe)</bdi></h5><p>ينسخ نظام KDE الذي تستخدمه الآن. وجود كلمة «unsafe» أمر طبيعي.</p></div>
+                  <div class="bad"><h5><span class="no">لا:</span> <bdi>amd64</bdi></h5><p>ينزّل نظامًا أساسيًا دون سطح مكتب ودون sudo، حتى لو كان حاسوبك amd64.</p></div>
+                </div></li>
+              <li id="step-15" value="15"><h4>اختر القرص الصحيح</h4><p>في صفحة <strong>Partitions</strong>، اختر القرص الذي دوّنته في الخطوة 12. ثم اختر <strong>Erase disk</strong> و <strong>Swap (no Hibernate)</strong>. اترك التشفير غير مفعّل.</p>
+                <figure class="mock">
+                  <div class="mock-win" role="img" aria-label="صفحة Partitions مع قرص محدد وخيار Erase disk وخيار Swap (no Hibernate) والتشفير غير مفعّل">
+                    <p class="field"><span>Storage device</span><b>قرصك من الخطوة 12</b></p>
+                    <p class="radio on">Erase disk</p>
+                    <p class="field"><span>Swap</span><b>Swap (no Hibernate)</b></p>
+                    <p class="tick">Encrypt system</p>
+                  </div>
+                  <figcaption>هذا رسم وليس لقطة شاشة. يوضح الخيارات المطلوبة.</figcaption>
+                </figure></li>
+              <li id="step-16" value="16"><h4>أنشئ المستخدم</h4><p>أدخل اسمك وكلمة مرور. لا تستخدم <code>gentoo</code> اسمًا للمستخدم، لأن هذا الحساب يُحذف.</p></li>
+              <li id="step-17" value="17"><h4>راجع Summary ثم اضغط Install Now</h4><p>اقرأ صفحة <strong>Summary</strong> وتحقق من اسم القرص مرة أخيرة.</p><p class="note warn">زر Install Now يمحو القرص.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-5">
+            <h3>الجزء 5: التشغيل الأول</h3>
+            <ol start="18">
+              <li id="step-18" value="18"><h4>أعد التشغيل</h4><p>عند الانتهاء، أعد التشغيل وافصل ذاكرة USB وسجّل الدخول.</p></li>
+              <li id="step-19" value="19"><h4>تحقق من sudo</h4><p>يجب أن يطلب كلمة مرورك ثم يطبع <code>root</code>:</p><pre><code>sudo -k; sudo whoami</code></pre></li>
+            </ol>
+            <p class="note">إذا فشل التثبيت، فلا تُعد التشغيل فورًا. التقط أولًا صورة للخطأ، لأن إعادة التشغيل تعني الإقلاع من ذاكرة USB مجددًا بدءًا من <a href="#step-4">الخطوة 4</a>.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="results">
+      <div class="section-head">
+        <h2>ما اختبرناه حتى الآن.</h2>
+        <p class="lede">حاسوب واحد: Intel i5-6400T، رام 15 غيغابايت، Intel HD 530، قرص WD SATA SSD بسعة 240 غيغابايت، مع <code>livegui-amd64-20261220T170102Z</code>. شُغّل السكربت مرتين ووصل إلى «Ready» في المرتين.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="نتائج التثبيت">
+        <table>
+          <thead><tr><th scope="col">التثبيت</th><th scope="col">Stage</th><th scope="col">النتيجة</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>خيار خاطئ، وليس Live CD</td><td>فشل: <code>sed: can't read /etc/sudoers</code></td></tr>
+            <tr><td>2</td><td>نفسه، مع حل مؤقت</td><td>أقلع بالوضع النصي فقط: دون KDE ودون sudo ودون كلمة مرور root صالحة</td></tr>
+            <tr><td>3</td><td>خيار amd64 stage3</td><td>فشل بنفس خطأ التثبيت 1</td></tr>
+            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>غير مؤكد</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">استخدمت هذه الاختبارات إصدارًا سابقًا من السكربت. رسالة الخيار الخاطئ والإيقاف التلقائي لـ swap والتعليمات الجديدة على الشاشة لم تُشغَّل بعد على ذاكرة LiveGUI. لم يُختبر التشفير ولا الإقلاع المزدوج ولا الأجهزة الأخرى.</p>
+    </section>
+
+    <section class="section wrap" id="help">
+      <div class="section-head"><h2>إذا حدث خطأ ما.</h2></div>
+      <div class="faq">
+        <details><summary><bdi>"Wrong stage selected"</bdi> أو <bdi>"can't read /etc/sudoers"</bdi></summary><p>لم يُحدَّد Live CD. ابدأ المثبّت من جديد واختر <strong>Live CD (unsafe)</strong> كما في <a href="#step-14">الخطوة 14</a>. عند ظهور هذه الرسالة يكون القرص قد مُحي بالفعل.</p></details>
+        <details><summary>يُقلع إلى تسجيل دخول نصي دون سطح مكتب</summary><p>السبب نفسه. ثبّت مجددًا باستخدام <strong>Live CD (unsafe)</strong>.</p></details>
+        <details><summary>خيار <bdi>"Erase disk"</bdi> غير ظاهر</summary><p>ألغِ المثبّت، وشغّل <code>sudo swapoff -a</code>، ثم افتحه مجددًا.</p></details>
+        <details><summary>اختفى السكربت بعد إعادة التشغيل</summary><p>يعمل النظام الحي من الذاكرة. نزّل السكربت مجددًا بدءًا من <a href="#step-8">الخطوة 8</a>.</p></details>
+        <details><summary>ذاكرة USB غير موجودة في قائمة الإقلاع</summary><p>كان جدول GPT الأساسي تالفًا في ذاكرتنا. السبب غير مثبت، لكننا نشك في أن ويندوز عدّله. قارن الذاكرة بملف <code>.sha256</code> المنشور بجانب ISO، وضع حجم ISO بالبايت مكان <code>ISO_SIZE</code>. إذا اختلفا، فاكتب الصورة مرة أخرى.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
+        <details><summary>ماذا عن <bdi>gentoo-install.sh</bdi>؟</summary><p>إنه مثبّت نصي منفصل في المستودع نفسه. <strong>يمحو القرص الذي تختاره، ولم يُختبر.</strong></p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>مبني على <a href="https://www.gentoo.org/">Gentoo Linux</a> و<a href="https://calamares.io/">Calamares</a> و<a href="https://github.com/StefanCristian/calamares-gentoo-livecd">calamares-gentoo-livecd</a> من StefanCristian و<a href="https://github.com/TableFlipper9/calamares">رقع جنتو لـ Calamares</a> من TableFlipper9. عرض الطبقات مقتبس من <a href="https://instalanding.ai/components/agent-layer-stack">Agent Layer Stack</a> من InstaLanding.ai (MIT).</p>
+    <p>مشروع غير رسمي، غير تابع لجنتو ولا معتمد منه. Gentoo علامة تجارية لمؤسسة Gentoo Foundation, Inc. حقوق شعار جنتو محفوظة لـ Gentoo Foundation و Lennart Andre Rolland، ويُستخدم دون تعديل بموجب <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. كل ما عدا ذلك: <a href="https://github.com/danny19862025/gentoo-gui-installer/blob/main/LICENSE">رخصة MIT</a>.</p>
+  </footer>
+  <script type="application/json" id="ui-text">
+{
+ "copy": "نسخ",
+ "copied": "تم النسخ",
+ "selected": "تم التحديد",
+ "done": "تم",
+ "stepDone": "تمت الخطوة {n}",
+ "play": "تشغيل الجولة",
+ "pause": "إيقاف الجولة مؤقتًا",
+ "intro": {
+  "head": "خمس طبقات حتى *قرصك*.",
+  "body": "لا يُمحى قرص حاسوبك إلا في الطبقة الأخيرة. تابع الجولة أو اختر طبقة."
+ },
+ "layers": [
+  {
+   "title": "ذاكرة USB",
+   "head": "تبدأ الرحلة من *ذاكرة USB*.",
+   "body": "تكتب صورة Gentoo LiveGUI الرسمية على ذاكرة USB ثم تُقلع الحاسوب منها.",
+   "metric": "الخطوات 1 إلى 5"
+  },
+  {
+   "title": "النظام الحي",
+   "head": "يعمل جنتو من *الذاكرة*.",
+   "body": "تحصل على سطح مكتب KDE Plasma للعمل عليه. إعادة التشغيل تمسح كل ما تضيفه إليه.",
+   "metric": "الخطوات 6 إلى 9"
+  },
+  {
+   "title": "السكربت",
+   "head": "يضيف السكربت *المثبّت*.",
+   "body": "يثبّت Calamares ويضبط إعداداته ويوقف swap القديم.",
+   "metric": "نحو 20 دقيقة على حاسوب الاختبار لدينا"
+  },
+  {
+   "title": "Calamares",
+   "head": "تختار من *نافذة*.",
+   "body": "اختر <bdi>Live CD (unsafe)</bdi> والقرص الصحيح واسم المستخدم. ثم راجع صفحة Summary.",
+   "metric": "الخطوات 13 إلى 16"
+  },
+  {
+   "title": "قرصك",
+   "head": "الآن فقط *يُمحى* القرص.",
+   "body": "يمحو Install Now القرص الذي اخترته وينسخ النظام الحي إليه. لم نؤكد بعد نتيجة تعمل.",
+   "metric": "الخطوة 17"
+  }
+ ]
+}
+  </script>
+  <script src="../app.js"></script>
+  <script src="../stack.js"></script>
+  <script src="../motion.js"></script>
+</body>
+</html>

@@ -1,3 +1,4 @@
+const uiText = JSON.parse(document.getElementById('ui-text').textContent);
 const STORE_KEY = 'gentoo-gui-installer-steps';
 const steps = [...document.querySelectorAll('.part > ol > li')];
 
@@ -37,14 +38,14 @@ for (const step of steps) {
   label.className = 'done-box';
   const box = document.createElement('input');
   box.type = 'checkbox';
-  box.setAttribute('aria-label', `Step ${step.value} done`);
+  box.setAttribute('aria-label', uiText.stepDone.replace('{n}', step.value));
   box.addEventListener('change', () => {
     if (box.checked) done.add(step.id);
     else done.delete(step.id);
     saveDone();
     render();
   });
-  label.append(box, 'Done');
+  label.append(box, uiText.done);
   step.append(label);
 }
 
@@ -61,18 +62,18 @@ for (const code of document.querySelectorAll('pre > code')) {
   block.className = 'cmd';
   const button = document.createElement('button');
   button.type = 'button';
-  button.textContent = 'Copy';
+  button.textContent = uiText.copy;
   button.setAttribute('aria-live', 'polite');
   button.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(code.textContent);
-      button.textContent = 'Copied';
+      button.textContent = uiText.copied;
     } catch (error) {
       console.warn('Copy failed:', error);
       getSelection().selectAllChildren(code);
-      button.textContent = 'Selected';
+      button.textContent = uiText.selected;
     }
-    setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+    setTimeout(() => { button.textContent = uiText.copy; }, 1600);
   });
   const pre = code.parentElement;
   pre.tabIndex = 0;

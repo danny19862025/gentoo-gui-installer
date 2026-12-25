@@ -185,4 +185,4 @@ This is the only PC it has been tested on. Encryption, dual boot and other hardw
 
 ## Licence
 
-[MIT](LICENSE), except the Gentoo logo in `docs/assets/gentoo-signet.svg`, which is copyright Gentoo Foundation and Lennart Andre Rolland, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/).
+[MIT](LICENSE), except the Gentoo logo in `docs/assets/gentoo-signet.svg`, which is copyright Gentoo Foundation and Lennart Andre Rolland, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). The Vazirmatn font in `docs/assets` is under the [SIL Open Font License](docs/assets/vazirmatn-OFL.txt).

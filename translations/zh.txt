@@ -1,0 +1,174 @@
+meta.desc | 安装带 KDE Plasma 和二进制软件包的 Gentoo。这个非官方脚本为正在运行的 Gentoo LiveGUI 添加 Calamares 图形安装程序，并附有 19 步指南，从空白 U 盘一直到首次登录。
+meta.og | 带 KDE Plasma 和二进制软件包的 Gentoo，在窗口中完成安装。共 19 步。
+top.title | Gentoo GUI Installer：分步安装指南
+ui.skip | 跳到正文
+nav.layers | 工作原理
+nav.guide | 指南
+nav.results | 测试结果
+nav.help | 疑难解答
+nav.start | 开始
+a.lang | 语言
+a.logo | Gentoo 网站
+a.terminal | 终端显示脚本的进度信息，最后出现 Ready
+a.stage | 安装程序的 Select Stage 页面，已选择 Live CD (unsafe)
+a.layers | 五个层次，从 U 盘到您的硬盘
+a.stack | 五层分解图：U 盘、Live 系统、脚本、Calamares、您的硬盘
+a.toc | 指南各部分
+a.steps | 已完成的步骤
+a.boot | 启动菜单，以 UEFI: 开头的条目处于选中状态
+a.stage2 | Select Stage 页面的示意图。Select Architecture 设为 Live CD (unsafe)。下方显示 Selected: livecd 和 Status: LiveCD mode。
+a.partitions | Partitions 页面：已选硬盘，选中 Erase disk 和 Swap (no Hibernate)，未勾选加密
+a.results | 安装结果
+top.h1 | 点几下鼠标<br><span>就能安装 Gentoo。</span>
+top.p2 | Gentoo LiveGUI U 盘可以启动到 KDE Plasma，但不带安装程序。这个脚本为它添加 Calamares，让您在窗口中安装，而不必逐条输入命令。它的目标是安装<strong>带 KDE Plasma 的 Gentoo</strong>，并尽可能使用 Gentoo 预编译的<strong>二进制软件包</strong>。
+top.a | 开始这 19 步
+top.a2 | 下载仓库
+top.p3 | <strong>安装会清除您选择的硬盘。</strong>请先备份所有想保留的内容。
+top.dt | 电脑
+top.dd | amd64，以 UEFI 模式启动
+top.dt2 | 内存
+top.dd2 | 8 GB 或更多
+top.dt3 | 需要准备
+top.dd3 | 一个 8 GB 的 U 盘和网络连接
+top.dt4 | 安装内容
+top.dd4 | KDE Plasma 和二进制软件包
+how.h2 | 在最后一次点击之前，您的硬盘是安全的。
+how.p | 脚本在 Live 系统的内存中运行。只有当您在安装程序中点击 Install Now 时，才会开始清除硬盘。
+how.title | 从 U 盘启动，运行脚本，选择设置，然后 Install Now 清除硬盘，最后首次启动。
+how.text | 从 U 盘启动
+how.text2 | 运行脚本
+how.text3 | 选择设置
+how.text5 | 首次启动
+how.text6 | 第 1 至 5 步
+how.text7 | 第 6 至 12 步
+how.text8 | 第 13 至 16 步
+how.text9 | 第 17 步清除硬盘
+how.text10 | 第 18 和 19 步
+how.figcaption | 如果在第 17 步之前重启，Live 系统中的内容会丢失。您需要从第 4 步重新用 U 盘启动，再次下载并运行脚本。
+guide.h2 | 从空白 U 盘到首次登录。
+guide.p | 操作电脑时，可以在手机上打开本页面。勾选记录只保存在当前浏览器中。
+guide.a | <span>1</span>制作 U 盘
+guide.a2 | <span>2</span>从 U 盘启动
+guide.a3 | <span>3</span>终端命令
+guide.a4 | <span>4</span>安装程序
+guide.a5 | <span>5</span>首次启动
+ui.progress | 已完成 <strong id="progressCount">0</strong> / 19
+ui.clear | 清除勾选
+part-1.h3 | 第 1 部分：制作 U 盘
+part-1.p | 请在另一台电脑上操作。
+step-1.h4 | 下载 LiveGUI ISO
+step-1.p | 打开 <a>Gentoo 的 LiveGUI 文件夹</a>，选择以 <code>livegui-amd64</code> 开头、以 <code>.iso</code> 结尾的最新文件。Gentoo 的主下载页面没有提到 LiveGUI。minimal 安装镜像不能用于此脚本。
+step-2.h4 | 写入 U 盘
+step-2.p | <strong>这会清除 U 盘中的内容。</strong>
+step-2.h5 | 在 Windows 上
+step-2.p2 | 使用 Rufus 的 <strong>DD Image</strong> 模式。如果之后 Windows 提示格式化 U 盘，请点击 <strong>Cancel</strong>（取消）。
+step-2.h52 | 在 Linux 上
+step-2.p3 | 先找到 U 盘：
+step-2.p4 | 然后写入，把 <code>sdX</code> 换成它的名称。
+step-2.p5 | 名称写错会清除错误的硬盘。
+part-2.h3 | 第 2 部分：从 Gentoo U 盘启动
+step-3.h4 | 关闭 Secure Boot
+step-3.p | 可以在 BIOS 设置中找到。
+step-4.h4 | 选择 UEFI 条目
+step-4.p | 打开启动菜单，选择 U 盘的 <code>UEFI:</code> 条目。我们的华硕电脑使用 F8 键打开该菜单，其他品牌的按键不同。
+step-4.figcaption | 这是示意图，不是截图。您的菜单会有所不同。
+step-5.h4 | 连接网络
+step-5.p | 连接 Wi-Fi 或插上网线，然后打开 Konsole。
+part-3.h3 | 第 3 部分：终端命令
+step-6.h4 | 检查 UEFI 模式
+step-6.p | 应该会列出一些文件：
+step-7.h4 | 检查网络
+step-7.p | 查找 <code>0% packet loss</code>：
+step-8.h4 | 下载脚本
+step-8.p | 直接从 GitHub 仓库下载：
+step-8.p2 | 如果想要整个仓库，请<a>下载 ZIP</a> 并解压，然后把 <code>gui-installer</code> 文件夹中的 <code>start-gui-installer.sh</code> 复制到 <code>~/Downloads</code>。
+step-9.h4 | 检查下载的文件
+step-9.p | 必须显示 <code>OK</code>：
+step-10.h4 | 运行脚本
+step-10.p | 运行脚本并等待出现 <strong>Ready</strong>。在我们的测试电脑上大约用了 20 分钟。
+step-11.h4 | 确认旧的 swap 已关闭
+step-11.p | 脚本也会尝试关闭它。如果 swap 仍在使用，之后可能看不到 <strong>Erase disk</strong>。
+step-12.h4 | 找到您的硬盘
+step-12.p | 记下它的名称，并确认 <code>MOUNTPOINTS</code> 一栏为空。SATA 硬盘的名称类似 <code>sda</code>，NVMe 硬盘的名称类似 <code>nvme0n1</code>。
+part-4.h3 | 第 4 部分：安装程序
+step-13.h4 | 打开 Install Gentoo
+step-13.p | 它在应用程序菜单中。设置您的位置和键盘。
+step-14.h4 | 选择 Live CD (unsafe)
+step-14.p | 这一步很容易选错。在 <strong>Select Stage</strong> 页面打开 <strong>Select Architecture</strong>，选择列表中最后一项 <strong>Live CD (unsafe)</strong>。<strong>Mirror Link</strong> 请留空，其中显示的地址只是提示。
+step-14.figcaption | 此图由 AI 根据我们测试电脑的照片重绘，您的窗口会略有不同，但必须显示 <strong>Selected: livecd</strong> 和 <strong>Status: LiveCD mode</strong>。
+step-14.h5 | <span class="yes">选这个：</span>Live CD (unsafe)
+step-14.p2 | 复制您正在运行的 KDE 系统。出现“unsafe”字样是正常的。
+step-14.h52 | <span class="no">不要选：</span>amd64
+step-14.p3 | 即使您的电脑是 amd64，它也只会下载一个没有桌面、没有 sudo 的基本系统。
+step-15.h4 | 选择正确的硬盘
+step-15.p | 在 <strong>Partitions</strong> 页面选择您在第 12 步记下的硬盘。然后选择 <strong>Erase disk</strong> 和 <strong>Swap (no Hibernate)</strong>。不要启用加密。
+step-15.b | 第 12 步记下的硬盘
+step-15.figcaption | 这是示意图，不是截图，用来说明需要选择的选项。
+step-16.h4 | 创建用户
+step-16.p | 输入您的姓名和密码。不要使用 <code>gentoo</code> 作为用户名，因为该账户会被删除。
+step-17.h4 | 检查 Summary，然后点击 Install Now
+step-17.p | 阅读 <strong>Summary</strong> 页面，最后核对一次硬盘名称。
+step-17.p2 | Install Now 会清除硬盘。
+part-5.h3 | 第 5 部分：首次启动
+step-18.h4 | 重启
+step-18.p | 完成后重启，拔下 U 盘并登录。
+step-19.h4 | 检查 sudo
+step-19.p | 它应该询问您的密码，然后输出 <code>root</code>：
+step-19.p2 | 如果安装失败，请先不要重启。先拍下错误信息，因为重启后必须从<a>第 4 步</a>重新用 U 盘启动。
+results.h2 | 目前的测试情况。
+results.p | 一台电脑：Intel i5-6400T、15 GB 内存、Intel HD 530、240 GB WD SATA SSD，使用 <code>livegui-amd64-20261220T170102Z</code>。脚本运行了两次，两次都到达“Ready”。
+results.th | 安装
+results.th2 | Stage
+results.th3 | 结果
+results.td | 选错 stage，不是 Live CD
+results.td2 | 失败：<code>sed: can't read /etc/sudoers</code>
+results.td3 | 同上，使用临时解决办法
+results.td4 | 只能启动到文本模式：没有 KDE，没有 sudo，root 密码不可用
+results.td5 | amd64 stage3
+results.td6 | 失败，错误与第 1 次安装相同
+results.td8 | <strong>未确认</strong>
+results.p2 | 这些测试使用的是较早版本的脚本。选错 stage 的提示、自动关闭 swap 和新的屏幕说明尚未在 LiveGUI U 盘上运行过。加密、双系统和其他硬件均未测试。
+help.h2 | 如果出现问题。
+help.summary | "Wrong stage selected" 或 "can't read /etc/sudoers"
+help.p | 没有选择 Live CD。重新启动安装程序，按照<a>第 14 步</a>选择 <strong>Live CD (unsafe)</strong>。出现此消息时，硬盘已经被清除。
+help.summary2 | 启动后只有文本登录，没有桌面
+help.p2 | 原因相同。请选择 <strong>Live CD (unsafe)</strong> 重新安装。
+help.summary3 | 看不到 "Erase disk"
+help.p3 | 取消安装程序，运行 <code>sudo swapoff -a</code>，然后重新打开。
+help.summary4 | 重启后脚本不见了
+help.p4 | Live 系统在内存中运行。请从<a>第 8 步</a>重新下载。
+help.summary5 | 启动菜单中没有 U 盘
+help.p5 | 我们的 U 盘主 GPT 已损坏。原因尚未证实，我们怀疑是 Windows 修改了它。请将 U 盘与 ISO 旁边发布的 <code>.sha256</code> 文件进行比较，并把 <code>ISO_SIZE</code> 换成 ISO 的字节大小。如果不一致，请重新写入镜像。
+help.summary6 | gentoo-install.sh 是什么？
+help.p6 | 它是同一仓库中另一个独立的文本安装程序。<strong>它会清除您选择的硬盘，并且尚未经过测试。</strong>
+foot.built | 基于 <a>Gentoo Linux</a>、<a>Calamares</a>、StefanCristian 的 <a>calamares-gentoo-livecd</a> 以及 TableFlipper9 的 <a>Calamares Gentoo 补丁</a>。分层视图改编自 InstaLanding.ai 的 <a>Agent Layer Stack</a>（MIT）。
+foot.legal | 非官方项目，与 Gentoo 没有关联，也未获得其认可。Gentoo 是 Gentoo Foundation, Inc. 的商标。Gentoo 徽标版权归 Gentoo Foundation 和 Lennart Andre Rolland 所有，按 <a>CC BY-SA 2.5</a> 许可未经修改使用。其他内容：<a>MIT 许可证</a>。
+ui.copy | 复制
+ui.copied | 已复制
+ui.selected | 已选中
+ui.done | 完成
+ui.stepDone | 第 {n} 步已完成
+ui.play | 播放演示
+ui.pause | 暂停演示
+ui.intro.head | 五个层次，直到您的*硬盘*。
+ui.intro.body | 直到最后一层，您电脑的硬盘才会被清除。跟随演示，或选择一个层次。
+ui.layers.1.title | U 盘
+ui.layers.1.head | 一切从 *U 盘*开始。
+ui.layers.1.body | 把官方 Gentoo LiveGUI 镜像写入 U 盘，然后用它启动电脑。
+ui.layers.1.metric | 第 1 至 5 步
+ui.layers.2.title | Live 系统
+ui.layers.2.head | Gentoo 在*内存*中运行。
+ui.layers.2.body | 您会得到一个可用的 KDE Plasma 桌面。重启会清除您添加的所有内容。
+ui.layers.2.metric | 第 6 至 9 步
+ui.layers.3.title | 脚本
+ui.layers.3.head | 脚本添加*安装程序*。
+ui.layers.3.body | 它会安装 Calamares、调整设置并关闭旧的 swap。
+ui.layers.3.metric | 在我们的测试电脑上约 20 分钟
+ui.layers.4.title | Calamares
+ui.layers.4.head | 您在*窗口*中选择。
+ui.layers.4.body | 选择 Live CD (unsafe)、正确的硬盘和您的用户名，然后检查 Summary 页面。
+ui.layers.4.metric | 第 13 至 16 步
+ui.layers.5.title | 您的硬盘
+ui.layers.5.head | 直到此时硬盘才会被*清除*。
+ui.layers.5.body | Install Now 会清除您选择的硬盘，并把 Live 系统复制到上面。我们尚未确认可正常使用的结果。
+ui.layers.5.metric | 第 17 步

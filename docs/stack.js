@@ -5,20 +5,15 @@
 'use strict';
 
 /* Content */
-const INTRO = { head: 'Five layers down to your *disk*.',
-  body: 'Your PC\u2019s disk isn\u2019t erased until the last one. Follow the tour, or pick a layer.' };
+const TEXT = JSON.parse(document.getElementById('ui-text').textContent);
+const INTRO = TEXT.intro;
 const LAYERS = [
-  { title: 'USB stick', tag: 'LiveGUI image', pattern: 'dots', head: 'It starts on a *USB stick*.',
-    body: 'You write the official Gentoo LiveGUI image to a stick, then boot the PC from it.', metric: 'Steps 1 to 5' },
-  { title: 'Live system', tag: 'KDE Plasma', pattern: 'grid', head: 'Gentoo runs from *memory*.',
-    body: 'You get a KDE Plasma desktop to work from. A restart clears everything you add to it.', metric: 'Steps 6 to 9' },
-  { title: 'The script', tag: 'start-gui-installer.sh', pattern: 'circuit', head: 'The script adds the *installer*.',
-    body: 'It installs Calamares, adjusts its settings and turns off old swap.', metric: 'About 20 minutes on our test PC' },
-  { title: 'Calamares', tag: 'Install Gentoo', pattern: 'stripes', head: 'You choose in a *window*.',
-    body: 'Pick Live CD (unsafe), the right disk and your username. Then check the Summary page.', metric: 'Steps 13 to 16' },
-  { title: 'Your disk', tag: 'Install Now', pattern: 'grid', head: 'Only now is the disk *erased*.',
-    body: 'Install Now erases the disk you chose and copies the live system onto it. We haven\u2019t confirmed a working result yet.', metric: 'Step 17' }
-];
+  { tag: 'LiveGUI image', pattern: 'dots' },
+  { tag: 'KDE Plasma', pattern: 'grid' },
+  { tag: 'start-gui-installer.sh', pattern: 'circuit' },
+  { tag: 'Install Gentoo', pattern: 'stripes' },
+  { tag: 'Install Now', pattern: 'grid' }
+].map((layer, i) => ({ ...layer, ...TEXT.layers[i] }));
 const N = LAYERS.length;
 const INTERVAL = 5;                                   // seconds per stop on the tour
 const CAM = { tilt: 34, rotation: 40, sway: 5, parallax: 3 };
@@ -128,7 +123,7 @@ function render() {
   now.children[1].textContent = LAYERS[Math.max(0, q)].title;
   for (const b of pauses) {
     b.setAttribute('aria-pressed', held());
-    b.setAttribute('aria-label', held() ? 'Play the tour' : 'Pause the tour');
+    b.setAttribute('aria-label', held() ? TEXT.play : TEXT.pause);
   }
 }
 function hover(i, src, reading = true) { S.hoverSrc = src; S.hover = i; if (reading) S.reading = true; render(); }

@@ -1,0 +1,174 @@
+meta.desc | Instala Gentoo con KDE Plasma y paquetes binarios. Un script no oficial que añade el instalador gráfico Calamares a un Gentoo LiveGUI en marcha, con una guía de 19 pasos desde la memoria USB vacía hasta el primer inicio de sesión.
+meta.og | Gentoo con KDE Plasma y paquetes binarios, instalado desde una ventana. Una guía de 19 pasos.
+top.title | Gentoo GUI Installer: guía de instalación paso a paso
+ui.skip | Saltar al contenido
+nav.layers | Cómo funciona
+nav.guide | Guía
+nav.results | Pruebas
+nav.help | Problemas
+nav.start | Empezar
+a.lang | Idioma
+a.logo | Sitio web de Gentoo
+a.terminal | Terminal con los mensajes de progreso del script, que terminan en Ready
+a.stage | Página Select Stage del instalador con Live CD (unsafe) elegido
+a.layers | Cinco capas, de la memoria USB a tu disco
+a.stack | Vista en capas: memoria USB, sistema en vivo, el script, Calamares, tu disco
+a.toc | Partes de la guía
+a.steps | Pasos hechos
+a.boot | Menú de arranque con la entrada que empieza por UEFI: resaltada
+a.stage2 | Dibujo de la página Select Stage. Select Architecture está en Live CD (unsafe). Debajo: Selected: livecd y Status: LiveCD mode.
+a.partitions | Página Partitions con un disco elegido, Erase disk seleccionado, Swap (no Hibernate) y el cifrado sin marcar
+a.results | Resultados de las instalaciones
+top.h1 | Instala Gentoo<br><span>a base de clics.</span>
+top.p2 | La memoria USB Gentoo LiveGUI arranca con KDE Plasma, pero no trae instalador. Este script le añade Calamares para que instales desde una ventana en lugar de escribir cada paso. Está hecho para configurar <strong>Gentoo con KDE Plasma</strong>, usando los <strong>paquetes binarios</strong> ya compilados de Gentoo cuando existen.
+top.a | Empezar los 19 pasos
+top.a2 | Descargar el repositorio
+top.p3 | <strong>La instalación borra el disco que elijas.</strong> Haz antes una copia de todo lo que quieras conservar.
+top.dt | PC
+top.dd | amd64, arrancado en modo UEFI
+top.dt2 | Memoria
+top.dd2 | 8 GB de RAM o más
+top.dt3 | Necesitas
+top.dd3 | Una memoria USB de 8 GB e internet
+top.dt4 | Configura
+top.dd4 | KDE Plasma y paquetes binarios
+how.h2 | Tu disco está a salvo hasta un clic.
+how.p | El script trabaja en la memoria del sistema en vivo. El borrado solo empieza cuando pulsas Install Now en el instalador.
+how.title | Arranca desde el USB, ejecuta el script, elige los ajustes; después Install Now borra el disco y llega el primer arranque.
+how.text | Arrancar el USB
+how.text2 | Ejecutar el script
+how.text3 | Elegir ajustes
+how.text5 | Primer arranque
+how.text6 | pasos 1 a 5
+how.text7 | pasos 6 a 12
+how.text8 | pasos 13 a 16
+how.text9 | el paso 17 borra el disco
+how.text10 | pasos 18 y 19
+how.figcaption | Si reinicias antes del paso 17, el sistema en vivo se borra: tendrías que arrancar otra vez el USB desde el paso 4 y volver a descargar y ejecutar el script.
+guide.h2 | De una memoria USB vacía al primer inicio de sesión.
+guide.p | Abre esta página en el móvil mientras trabajas en el PC. Tus marcas se guardan solo en este navegador.
+guide.a | <span>1</span>Crear la memoria USB
+guide.a2 | <span>2</span>Arrancarla
+guide.a3 | <span>3</span>Comandos de terminal
+guide.a4 | <span>4</span>El instalador
+guide.a5 | <span>5</span>Primer arranque
+ui.progress | <strong id="progressCount">0</strong> de 19 hechos
+ui.clear | Borrar marcas
+part-1.h3 | Parte 1: Crear la memoria USB
+part-1.p | Hazlo en otro PC.
+step-1.h4 | Descarga la ISO LiveGUI
+step-1.p | Abre <a>la carpeta LiveGUI de Gentoo</a> y elige el archivo más reciente que empiece por <code>livegui-amd64</code> y termine en <code>.iso</code>. La página principal de descargas de Gentoo no menciona LiveGUI. La imagen de instalación mínima no funciona con este script.
+step-2.h4 | Grábala en la memoria USB
+step-2.p | <strong>Esto borra la memoria USB.</strong>
+step-2.h5 | En Windows
+step-2.p2 | Usa Rufus en modo <strong>DD Image</strong>. Pulsa <strong>Cancel</strong> (Cancelar) si Windows ofrece formatear la memoria después.
+step-2.h52 | En Linux
+step-2.p3 | Primero localiza la memoria USB:
+step-2.p4 | Después grábala, cambiando <code>sdX</code> por su nombre.
+step-2.p5 | Un nombre equivocado borra el disco equivocado.
+part-2.h3 | Parte 2: Arrancar la memoria USB de Gentoo
+step-3.h4 | Desactiva Secure Boot
+step-3.p | Está en los ajustes de la BIOS.
+step-4.h4 | Elige la entrada UEFI
+step-4.p | Abre el menú de arranque y elige la entrada <code>UEFI:</code> de la memoria USB. En nuestro PC ASUS la tecla del menú era F8. Otras marcas usan otras teclas.
+step-4.figcaption | Es un dibujo, no una captura. Tu menú será distinto.
+step-5.h4 | Conéctate a internet
+step-5.p | Conéctate al wifi o enchufa un cable y abre Konsole.
+part-3.h3 | Parte 3: Comandos de terminal
+step-6.h4 | Comprueba el modo UEFI
+step-6.p | Debería mostrar una lista de archivos:
+step-7.h4 | Comprueba internet
+step-7.p | Busca <code>0% packet loss</code>:
+step-8.h4 | Descarga el script
+step-8.p | Lo descarga directamente del repositorio de GitHub:
+step-8.p2 | Si prefieres el repositorio completo, <a>descarga el ZIP</a>, extráelo y copia <code>start-gui-installer.sh</code> de su carpeta <code>gui-installer</code> a <code>~/Downloads</code>.
+step-9.h4 | Comprueba la descarga
+step-9.p | Debe decir <code>OK</code>:
+step-10.h4 | Ejecuta el script
+step-10.p | Ejecuta el script y espera a <strong>Ready</strong>. En nuestro PC de pruebas tardó unos 20 minutos.
+step-11.h4 | Asegúrate de que el swap antiguo esté apagado
+step-11.p | El script también intenta hacerlo. Si el swap sigue activo, puede que después no aparezca <strong>Erase disk</strong>.
+step-12.h4 | Localiza tu disco
+step-12.p | Anota su nombre y comprueba que sus <code>MOUNTPOINTS</code> estén vacíos. Los discos SATA tienen nombres como <code>sda</code>. Los NVMe, como <code>nvme0n1</code>.
+part-4.h3 | Parte 4: El instalador
+step-13.h4 | Abre Install Gentoo
+step-13.p | Está en el menú de aplicaciones. Elige tu ubicación y tu teclado.
+step-14.h4 | Elige Live CD (unsafe)
+step-14.p | Este es el paso en el que es fácil equivocarse. En <strong>Select Stage</strong>, abre <strong>Select Architecture</strong> y elige <strong>Live CD (unsafe)</strong>, la última de la lista. Deja <strong>Mirror Link</strong> en blanco. La dirección que aparece es solo una pista.
+step-14.figcaption | Redibujado con IA a partir de una foto de nuestro PC de pruebas, así que tu ventana será algo distinta. Aun así debe decir <strong>Selected: livecd</strong> y <strong>Status: LiveCD mode</strong>.
+step-14.h5 | <span class="yes">Sí:</span> Live CD (unsafe)
+step-14.p2 | Copia el sistema KDE que estás usando ahora. La etiqueta «unsafe» es normal.
+step-14.h52 | <span class="no">No:</span> amd64
+step-14.p3 | Descarga un sistema básico sin escritorio y sin sudo, aunque tu PC sea amd64.
+step-15.h4 | Elige el disco correcto
+step-15.p | En <strong>Partitions</strong>, elige el disco que anotaste en el paso 12. Después elige <strong>Erase disk</strong> y <strong>Swap (no Hibernate)</strong>. Deja el cifrado desactivado.
+step-15.b | Tu disco del paso 12
+step-15.figcaption | Es un dibujo, no una captura. Muestra las opciones que debes elegir.
+step-16.h4 | Crea tu usuario
+step-16.p | Escribe tu nombre y una contraseña. No uses <code>gentoo</code> como nombre de usuario, porque esa cuenta se elimina.
+step-17.h4 | Revisa Summary y pulsa Install Now
+step-17.p | Lee la página <strong>Summary</strong> y comprueba el nombre del disco por última vez.
+step-17.p2 | Install Now borra el disco.
+part-5.h3 | Parte 5: Primer arranque
+step-18.h4 | Reinicia
+step-18.p | Cuando termine, reinicia, quita la memoria USB e inicia sesión.
+step-19.h4 | Comprueba sudo
+step-19.p | Debería pedir tu contraseña y mostrar <code>root</code>:
+step-19.p2 | Si la instalación falla, no reinicies todavía. Haz antes una foto del error, porque reiniciar significa volver a arrancar el USB desde <a>el paso 4</a>.
+results.h2 | Lo que hemos probado hasta ahora.
+results.p | Un solo PC: Intel i5-6400T, 15 GB de RAM, Intel HD 530, SSD SATA WD de 240 GB, con <code>livegui-amd64-20261220T170102Z</code>. El script se ejecutó dos veces y llegó a «Ready» en ambas.
+results.th | Instalación
+results.th2 | Stage
+results.th3 | Resultado
+results.td | Stage equivocado, no Live CD
+results.td2 | Falló: <code>sed: can't read /etc/sudoers</code>
+results.td3 | El mismo, con un arreglo temporal
+results.td4 | Arrancó solo en modo texto: sin KDE, sin sudo y sin contraseña de root válida
+results.td5 | amd64 stage3
+results.td6 | Falló con el mismo error que la instalación 1
+results.td8 | <strong>Sin confirmar</strong>
+results.p2 | Estas pruebas usaron una versión anterior del script. El aviso de stage equivocado, el apagado automático del swap y las nuevas instrucciones en pantalla aún no se han ejecutado en una memoria USB LiveGUI. El cifrado, el arranque dual y otros equipos no se han probado.
+help.h2 | Si algo sale mal.
+help.summary | "Wrong stage selected" o "can't read /etc/sudoers"
+help.p | No se eligió Live CD. Vuelve a iniciar el instalador y elige <strong>Live CD (unsafe)</strong>, como en <a>el paso 14</a>. Cuando aparece este mensaje, el disco ya se ha borrado.
+help.summary2 | Arranca en modo texto, sin escritorio
+help.p2 | La causa es la misma. Instala de nuevo con <strong>Live CD (unsafe)</strong>.
+help.summary3 | No aparece "Erase disk"
+help.p3 | Cancela el instalador, ejecuta <code>sudo swapoff -a</code> y ábrelo de nuevo.
+help.summary4 | El script desaparece tras reiniciar
+help.p4 | El sistema en vivo funciona en memoria. Descárgalo otra vez desde <a>el paso 8</a>.
+help.summary5 | La memoria USB no aparece en el menú de arranque
+help.p5 | La nuestra tenía dañada la GPT principal. La causa no está demostrada, pero sospechamos que Windows la modificó. Compara la memoria con el archivo <code>.sha256</code> publicado junto a la ISO, poniendo el tamaño de la ISO en bytes en lugar de <code>ISO_SIZE</code>. Si no coinciden, graba la imagen de nuevo.
+help.summary6 | ¿Y gentoo-install.sh?
+help.p6 | Es un instalador de texto aparte, en el mismo repositorio. <strong>Borra el disco que elijas y no se ha probado.</strong>
+foot.built | Basado en <a>Gentoo Linux</a>, <a>Calamares</a>, <a>calamares-gentoo-livecd</a> de StefanCristian y los <a>parches de Gentoo para Calamares</a> de TableFlipper9. La vista de capas es una adaptación de <a>Agent Layer Stack</a>, de InstaLanding.ai (MIT).
+foot.legal | Proyecto no oficial, sin afiliación con Gentoo ni su respaldo. Gentoo es una marca registrada de Gentoo Foundation, Inc. El logotipo de Gentoo tiene copyright de Gentoo Foundation y Lennart Andre Rolland, y se usa sin cambios bajo <a>CC BY-SA 2.5</a>. Todo lo demás: <a>licencia MIT</a>.
+ui.copy | Copiar
+ui.copied | Copiado
+ui.selected | Marcado
+ui.done | Hecho
+ui.stepDone | Paso {n} hecho
+ui.play | Reproducir el recorrido
+ui.pause | Pausar el recorrido
+ui.intro.head | Cinco capas hasta tu *disco*.
+ui.intro.body | El disco de tu PC no se borra hasta la última. Sigue el recorrido o elige una capa.
+ui.layers.1.title | Memoria USB
+ui.layers.1.head | Todo empieza en una *memoria USB*.
+ui.layers.1.body | Grabas la imagen oficial Gentoo LiveGUI en una memoria USB y arrancas el PC con ella.
+ui.layers.1.metric | Pasos 1 a 5
+ui.layers.2.title | Sistema en vivo
+ui.layers.2.head | Gentoo funciona desde la *memoria*.
+ui.layers.2.body | Tienes un escritorio KDE Plasma para trabajar. Al reiniciar se borra todo lo que le añadas.
+ui.layers.2.metric | Pasos 6 a 9
+ui.layers.3.title | El script
+ui.layers.3.head | El script añade el *instalador*.
+ui.layers.3.body | Instala Calamares, ajusta su configuración y apaga el swap antiguo.
+ui.layers.3.metric | Unos 20 minutos en nuestro PC de pruebas
+ui.layers.4.title | Calamares
+ui.layers.4.head | Eliges en una *ventana*.
+ui.layers.4.body | Elige Live CD (unsafe), el disco correcto y tu nombre de usuario. Después revisa la página Summary.
+ui.layers.4.metric | Pasos 13 a 16
+ui.layers.5.title | Tu disco
+ui.layers.5.head | Solo ahora se *borra* el disco.
+ui.layers.5.body | Install Now borra el disco elegido y copia en él el sistema en vivo. Aún no hemos confirmado un resultado que funcione.
+ui.layers.5.metric | Paso 17

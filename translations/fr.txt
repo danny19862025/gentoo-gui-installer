@@ -1,0 +1,174 @@
+meta.desc | Installez Gentoo avec KDE Plasma et des paquets binaires. Un script non officiel qui ajoute l'installateur graphique Calamares à un Gentoo LiveGUI en cours d'exécution, avec un guide en 19 étapes, de la clé USB vide à la première connexion.
+meta.og | Gentoo avec KDE Plasma et des paquets binaires, installé depuis une fenêtre. Un guide en 19 étapes.
+top.title | Gentoo GUI Installer : guide d'installation pas à pas
+ui.skip | Aller au contenu
+nav.layers | Fonctionnement
+nav.guide | Guide
+nav.results | Tests
+nav.help | Dépannage
+nav.start | Commencer
+a.lang | Langue
+a.logo | Site web de Gentoo
+a.terminal | Terminal affichant la progression du script jusqu'à Ready
+a.stage | Page Select Stage de l'installateur avec Live CD (unsafe) choisi
+a.layers | Cinq couches, de la clé USB à votre disque
+a.stack | Vue éclatée de cinq couches : clé USB, système live, le script, Calamares, votre disque
+a.toc | Parties du guide
+a.steps | Étapes terminées
+a.boot | Menu de démarrage avec l'entrée commençant par UEFI: sélectionnée
+a.stage2 | Dessin de la page Select Stage. Select Architecture est réglé sur Live CD (unsafe). En dessous : Selected: livecd et Status: LiveCD mode.
+a.partitions | Page Partitions avec un disque choisi, Erase disk sélectionné, Swap (no Hibernate) et le chiffrement décoché
+a.results | Résultats des installations
+top.h1 | Installez Gentoo<br><span>en quelques clics.</span>
+top.p2 | La clé USB Gentoo LiveGUI démarre sur KDE Plasma, mais sans installateur. Ce script y ajoute Calamares : vous installez depuis une fenêtre au lieu de taper chaque étape. Il est conçu pour mettre en place <strong>Gentoo avec KDE Plasma</strong>, en utilisant les <strong>paquets binaires</strong> précompilés de Gentoo quand ils existent.
+top.a | Commencer les 19 étapes
+top.a2 | Télécharger le dépôt
+top.p3 | <strong>L'installation efface le disque que vous choisissez.</strong> Sauvegardez d'abord tout ce que vous voulez garder.
+top.dt | PC
+top.dd | amd64, démarré en mode UEFI
+top.dt2 | Mémoire
+top.dd2 | 8 Go de RAM ou plus
+top.dt3 | À prévoir
+top.dd3 | Une clé USB de 8 Go et internet
+top.dt4 | Met en place
+top.dd4 | KDE Plasma et paquets binaires
+how.h2 | Votre disque est protégé jusqu'au dernier clic.
+how.p | Le script travaille dans la mémoire du système live. L'effacement ne commence que lorsque vous cliquez sur Install Now dans l'installateur.
+how.title | Démarrez sur la clé USB, lancez le script, choisissez les réglages, puis Install Now efface le disque, et enfin le premier démarrage.
+how.text | Démarrer sur la clé
+how.text2 | Lancer le script
+how.text3 | Choisir les réglages
+how.text5 | Premier démarrage
+how.text6 | étapes 1 à 5
+how.text7 | étapes 6 à 12
+how.text8 | étapes 13 à 16
+how.text9 | l'étape 17 efface le disque
+how.text10 | étapes 18 et 19
+how.figcaption | Un redémarrage avant l'étape 17 efface le système live : il faudrait redémarrer sur la clé à partir de l'étape 4, puis télécharger et relancer le script.
+guide.h2 | D'une clé USB vide à la première connexion.
+guide.p | Ouvrez cette page sur votre téléphone pendant que vous travaillez sur le PC. Vos coches sont enregistrées dans ce navigateur uniquement.
+guide.a | <span>1</span>Créer la clé USB
+guide.a2 | <span>2</span>Démarrer dessus
+guide.a3 | <span>3</span>Commandes du terminal
+guide.a4 | <span>4</span>L'installateur
+guide.a5 | <span>5</span>Premier démarrage
+ui.progress | <strong id="progressCount">0</strong> sur 19 terminées
+ui.clear | Effacer les coches
+part-1.h3 | Partie 1 : Créer la clé USB
+part-1.p | À faire sur un autre PC.
+step-1.h4 | Téléchargez l'ISO LiveGUI
+step-1.p | Ouvrez <a>le dossier LiveGUI de Gentoo</a> et choisissez le fichier le plus récent dont le nom commence par <code>livegui-amd64</code> et finit par <code>.iso</code>. La page de téléchargement principale de Gentoo ne mentionne pas LiveGUI. L'image d'installation minimale ne fonctionne pas avec ce script.
+step-2.h4 | Écrivez-la sur la clé USB
+step-2.p | <strong>Cela efface la clé.</strong>
+step-2.h5 | Sous Windows
+step-2.p2 | Utilisez Rufus en mode <strong>DD Image</strong>. Cliquez sur <strong>Cancel</strong> (Annuler) si Windows propose ensuite de formater la clé.
+step-2.h52 | Sous Linux
+step-2.p3 | Repérez d'abord la clé :
+step-2.p4 | Puis écrivez dessus, en remplaçant <code>sdX</code> par son nom.
+step-2.p5 | Un mauvais nom efface le mauvais disque.
+part-2.h3 | Partie 2 : Démarrer sur la clé USB Gentoo
+step-3.h4 | Désactivez Secure Boot
+step-3.p | Il se trouve dans les réglages du BIOS.
+step-4.h4 | Choisissez l'entrée UEFI
+step-4.p | Ouvrez le menu de démarrage et choisissez l'entrée <code>UEFI:</code> de la clé. Sur notre PC ASUS, la touche du menu était F8. Les autres marques utilisent d'autres touches.
+step-4.figcaption | C'est un dessin, pas une capture d'écran. Votre menu sera différent.
+step-5.h4 | Connectez-vous à internet
+step-5.p | Connectez-vous au Wi-Fi ou branchez un câble, puis ouvrez Konsole.
+part-3.h3 | Partie 3 : Commandes du terminal
+step-6.h4 | Vérifiez le mode UEFI
+step-6.p | Cette commande doit lister des fichiers :
+step-7.h4 | Vérifiez internet
+step-7.p | Cherchez <code>0% packet loss</code> :
+step-8.h4 | Téléchargez le script
+step-8.p | Cette commande le récupère directement depuis le dépôt GitHub :
+step-8.p2 | Si vous préférez le dépôt complet, <a>téléchargez le ZIP</a>, extrayez-le et copiez <code>start-gui-installer.sh</code> de son dossier <code>gui-installer</code> vers <code>~/Downloads</code>.
+step-9.h4 | Vérifiez le téléchargement
+step-9.p | Le résultat doit être <code>OK</code> :
+step-10.h4 | Lancez le script
+step-10.p | Lancez le script et attendez <strong>Ready</strong>. Cela a pris environ 20 minutes sur notre PC de test.
+step-11.h4 | Assurez-vous que l'ancien swap est désactivé
+step-11.p | Le script essaie aussi de le faire. Si le swap reste actif, <strong>Erase disk</strong> risque de ne pas apparaître ensuite.
+step-12.h4 | Repérez votre disque
+step-12.p | Notez son nom et vérifiez que ses <code>MOUNTPOINTS</code> sont vides. Les disques SATA ont des noms comme <code>sda</code>. Les disques NVMe ont des noms comme <code>nvme0n1</code>.
+part-4.h3 | Partie 4 : L'installateur
+step-13.h4 | Ouvrez Install Gentoo
+step-13.p | Il se trouve dans le menu des applications. Réglez votre emplacement et votre clavier.
+step-14.h4 | Choisissez Live CD (unsafe)
+step-14.p | C'est l'étape où il est facile de se tromper. Sur <strong>Select Stage</strong>, ouvrez <strong>Select Architecture</strong> et choisissez <strong>Live CD (unsafe)</strong>, en dernier dans la liste. Laissez <strong>Mirror Link</strong> vide. L'adresse affichée n'est qu'une indication.
+step-14.figcaption | Image redessinée par IA d'après une photo de notre PC de test : votre fenêtre sera un peu différente. Elle doit tout de même afficher <strong>Selected: livecd</strong> et <strong>Status: LiveCD mode</strong>.
+step-14.h5 | <span class="yes">Oui :</span> Live CD (unsafe)
+step-14.p2 | Copie le système KDE que vous utilisez en ce moment. La mention « unsafe » est normale.
+step-14.h52 | <span class="no">Non :</span> amd64
+step-14.p3 | Télécharge un système de base sans bureau ni sudo, même si votre PC est amd64.
+step-15.h4 | Choisissez le bon disque
+step-15.p | Sur <strong>Partitions</strong>, choisissez le disque noté à l'étape 12. Choisissez ensuite <strong>Erase disk</strong> et <strong>Swap (no Hibernate)</strong>. Laissez le chiffrement désactivé.
+step-15.b | Votre disque de l'étape 12
+step-15.figcaption | C'est un dessin, pas une capture d'écran. Il montre les choix à faire.
+step-16.h4 | Créez votre utilisateur
+step-16.p | Saisissez votre nom et un mot de passe. N'utilisez pas <code>gentoo</code> comme nom d'utilisateur, car ce compte est supprimé.
+step-17.h4 | Vérifiez Summary, puis Install Now
+step-17.p | Lisez la page <strong>Summary</strong> et vérifiez une dernière fois le nom du disque.
+step-17.p2 | Install Now efface le disque.
+part-5.h3 | Partie 5 : Premier démarrage
+step-18.h4 | Redémarrez
+step-18.p | Une fois terminé, redémarrez, retirez la clé USB et connectez-vous.
+step-19.h4 | Vérifiez sudo
+step-19.p | La commande doit demander votre mot de passe, puis afficher <code>root</code> :
+step-19.p2 | Si l'installation échoue, ne redémarrez pas tout de suite. Prenez d'abord l'erreur en photo, car redémarrer oblige à repartir de la clé USB, à <a>l'étape 4</a>.
+results.h2 | Ce que nous avons testé jusqu'ici.
+results.p | Un seul PC : Intel i5-6400T, 15 Go de RAM, Intel HD 530, SSD SATA WD de 240 Go, avec <code>livegui-amd64-20261220T170102Z</code>. Le script a été lancé deux fois et a atteint « Ready » les deux fois.
+results.th | Installation
+results.th2 | Stage
+results.th3 | Résultat
+results.td | Mauvais stage, pas Live CD
+results.td2 | Échec : <code>sed: can't read /etc/sudoers</code>
+results.td3 | Le même, avec un contournement temporaire
+results.td4 | A démarré en mode texte seulement : pas de KDE, pas de sudo, pas de mot de passe root valide
+results.td5 | amd64 stage3
+results.td6 | Échec avec la même erreur que l'installation 1
+results.td8 | <strong>Non confirmé</strong>
+results.p2 | Ces tests utilisaient une version antérieure du script. Le message de mauvais stage, la désactivation automatique du swap et les nouvelles instructions à l'écran n'ont pas encore été exécutés sur une clé LiveGUI. Le chiffrement, le double démarrage et les autres matériels n'ont pas été testés.
+help.h2 | En cas de problème.
+help.summary | "Wrong stage selected" ou "can't read /etc/sudoers"
+help.p | Live CD n'a pas été sélectionné. Relancez l'installateur et choisissez <strong>Live CD (unsafe)</strong>, comme à <a>l'étape 14</a>. Quand ce message apparaît, le disque a déjà été effacé.
+help.summary2 | Le PC démarre en mode texte, sans bureau
+help.p2 | Même cause. Réinstallez avec <strong>Live CD (unsafe)</strong>.
+help.summary3 | "Erase disk" n'apparaît pas
+help.p3 | Annulez l'installateur, lancez <code>sudo swapoff -a</code>, puis rouvrez-le.
+help.summary4 | Le script a disparu après un redémarrage
+help.p4 | Le système live fonctionne en mémoire. Téléchargez-le à nouveau, à partir de <a>l'étape 8</a>.
+help.summary5 | La clé USB n'est pas dans le menu de démarrage
+help.p5 | La GPT principale de la nôtre était corrompue. La cause n'est pas prouvée, mais nous soupçonnons Windows de l'avoir modifiée. Comparez la clé au fichier <code>.sha256</code> publié à côté de l'ISO, en mettant la taille de l'ISO en octets à la place de <code>ISO_SIZE</code>. En cas de différence, réécrivez l'image.
+help.summary6 | Et gentoo-install.sh ?
+help.p6 | C'est un installateur en mode texte séparé, dans le même dépôt. <strong>Il efface le disque que vous choisissez et n'a pas été testé.</strong>
+foot.built | S'appuie sur <a>Gentoo Linux</a>, <a>Calamares</a>, <a>calamares-gentoo-livecd</a> de StefanCristian et les <a>correctifs Gentoo pour Calamares</a> de TableFlipper9. La vue en couches est adaptée de <a>Agent Layer Stack</a> par InstaLanding.ai (MIT).
+foot.legal | Projet non officiel, ni affilié à Gentoo ni approuvé par Gentoo. Gentoo est une marque de Gentoo Foundation, Inc. Le logo Gentoo est sous copyright de Gentoo Foundation et Lennart Andre Rolland, utilisé sans modification sous <a>CC BY-SA 2.5</a>. Tout le reste : <a>licence MIT</a>.
+ui.copy | Copier
+ui.copied | Copié
+ui.selected | Marqué
+ui.done | Fait
+ui.stepDone | Étape {n} terminée
+ui.play | Lancer la visite
+ui.pause | Mettre la visite en pause
+ui.intro.head | Cinq couches jusqu'à votre *disque*.
+ui.intro.body | Le disque de votre PC n'est effacé qu'à la dernière. Suivez la visite ou choisissez une couche.
+ui.layers.1.title | Clé USB
+ui.layers.1.head | Tout commence sur une *clé USB*.
+ui.layers.1.body | Vous écrivez l'image officielle Gentoo LiveGUI sur une clé, puis vous démarrez le PC dessus.
+ui.layers.1.metric | Étapes 1 à 5
+ui.layers.2.title | Système live
+ui.layers.2.head | Gentoo tourne en *mémoire*.
+ui.layers.2.body | Vous disposez d'un bureau KDE Plasma pour travailler. Un redémarrage efface tout ce que vous y ajoutez.
+ui.layers.2.metric | Étapes 6 à 9
+ui.layers.3.title | Le script
+ui.layers.3.head | Le script ajoute l'*installateur*.
+ui.layers.3.body | Il installe Calamares, ajuste ses réglages et désactive l'ancien swap.
+ui.layers.3.metric | Environ 20 minutes sur notre PC de test
+ui.layers.4.title | Calamares
+ui.layers.4.head | Vous choisissez dans une *fenêtre*.
+ui.layers.4.body | Choisissez Live CD (unsafe), le bon disque et votre nom d'utilisateur. Vérifiez ensuite la page Summary.
+ui.layers.4.metric | Étapes 13 à 16
+ui.layers.5.title | Votre disque
+ui.layers.5.head | Le disque n'est *effacé* que maintenant.
+ui.layers.5.body | Install Now efface le disque choisi et y copie le système live. Nous n'avons pas encore confirmé de résultat fonctionnel.
+ui.layers.5.metric | Étape 17

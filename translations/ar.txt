@@ -1,0 +1,174 @@
+meta.desc | ثبّت جنتو مع KDE Plasma والحزم الثنائية. سكربت غير رسمي يضيف المثبّت الرسومي Calamares إلى نظام Gentoo LiveGUI أثناء تشغيله، مع دليل من 19 خطوة من ذاكرة USB فارغة حتى أول تسجيل دخول.
+meta.og | جنتو مع KDE Plasma والحزم الثنائية، تثبيت من نافذة. دليل من 19 خطوة.
+top.title | Gentoo GUI Installer: دليل التثبيت خطوة بخطوة
+ui.skip | الانتقال إلى المحتوى
+nav.layers | كيف يعمل
+nav.guide | الدليل
+nav.results | نتائج الاختبار
+nav.help | حل المشكلات
+nav.start | ابدأ الدليل
+a.lang | اللغة
+a.logo | موقع جنتو
+a.terminal | طرفية تعرض رسائل تقدم السكربت وتنتهي بكلمة Ready
+a.stage | صفحة Select Stage في المثبّت مع اختيار Live CD (unsafe)
+a.layers | خمس طبقات، من ذاكرة USB إلى قرصك
+a.stack | عرض لخمس طبقات: ذاكرة USB، النظام الحي، السكربت، Calamares، قرصك
+a.toc | أجزاء الدليل
+a.steps | الخطوات المنجزة
+a.boot | قائمة إقلاع مع تحديد الخيار الذي يبدأ بـ UEFI:
+a.stage2 | رسم لصفحة Select Stage. الخيار Select Architecture مضبوط على Live CD (unsafe). وتحته: Selected: livecd وStatus: LiveCD mode.
+a.partitions | صفحة Partitions مع قرص محدد وخيار Erase disk وخيار Swap (no Hibernate) والتشفير غير مفعّل
+a.results | نتائج التثبيت
+top.h1 | ثبّت جنتو<br><span>ببضع نقرات.</span>
+top.p2 | تُقلع ذاكرة Gentoo LiveGUI إلى سطح مكتب KDE Plasma، لكنها لا تتضمن مثبّتًا. يضيف هذا السكربت Calamares إليها لتثبّت من نافذة بدل كتابة كل خطوة. صُمّم لإعداد <strong>جنتو مع KDE Plasma</strong> باستخدام <strong>الحزم الثنائية</strong> الجاهزة من جنتو حيثما توفرت.
+top.a | ابدأ الخطوات الـ 19
+top.a2 | نزّل المستودع
+top.p3 | <strong>التثبيت يمحو القرص الذي تختاره.</strong> انسخ احتياطيًا أولًا كل ما تريد الاحتفاظ به.
+top.dt | الحاسوب
+top.dd | amd64، مُقلَع بوضع UEFI
+top.dt2 | الذاكرة
+top.dd2 | 8 غيغابايت من الرام أو أكثر
+top.dt3 | تحتاج إلى
+top.dd3 | ذاكرة USB بسعة 8 غيغابايت وإنترنت
+top.dt4 | يُعدّ
+top.dd4 | KDE Plasma والحزم الثنائية
+how.h2 | قرصك في أمان حتى نقرة واحدة.
+how.p | يعمل السكربت في ذاكرة النظام الحي. لا يبدأ المحو إلا عندما تضغط Install Now في المثبّت.
+how.title | أقلع من ذاكرة USB، شغّل السكربت، اختر الإعدادات، ثم يمحو Install Now القرص، ثم التشغيل الأول.
+how.text | الإقلاع من USB
+how.text2 | تشغيل السكربت
+how.text3 | اختيار الإعدادات
+how.text5 | التشغيل الأول
+how.text6 | الخطوات 1 إلى 5
+how.text7 | الخطوات 6 إلى 12
+how.text8 | الخطوات 13 إلى 16
+how.text9 | الخطوة 17 تمحو القرص
+how.text10 | الخطوتان 18 و19
+how.figcaption | إعادة التشغيل قبل الخطوة 17 تمسح النظام الحي. عندها عليك الإقلاع من ذاكرة USB مجددًا من الخطوة 4، ثم تنزيل السكربت وتشغيله مرة أخرى.
+guide.h2 | من ذاكرة USB فارغة إلى أول تسجيل دخول.
+guide.p | افتح هذه الصفحة على هاتفك أثناء العمل على الحاسوب. تُحفظ علاماتك في هذا المتصفح فقط.
+guide.a | <span>1</span>إعداد ذاكرة USB
+guide.a2 | <span>2</span>الإقلاع منها
+guide.a3 | <span>3</span>أوامر الطرفية
+guide.a4 | <span>4</span>المثبّت
+guide.a5 | <span>5</span>التشغيل الأول
+ui.progress | أُنجز <strong id="progressCount">0</strong> من 19
+ui.clear | مسح العلامات
+part-1.h3 | الجزء 1: إعداد ذاكرة USB
+part-1.p | نفّذ هذا الجزء على حاسوب آخر.
+step-1.h4 | نزّل ملف ISO الخاص بـ LiveGUI
+step-1.p | افتح <a>مجلد LiveGUI من جنتو</a> واختر أحدث ملف يبدأ اسمه بـ <code>livegui-amd64</code> وينتهي بـ <code>.iso</code>. لا تذكر صفحة التنزيل الرئيسية لجنتو LiveGUI. صورة التثبيت المصغّرة (minimal) لا تعمل مع هذا السكربت.
+step-2.h4 | اكتبه على ذاكرة USB
+step-2.p | <strong>هذا يمحو ذاكرة USB.</strong>
+step-2.h5 | على ويندوز
+step-2.p2 | استخدم Rufus في وضع <strong>DD Image</strong>. اضغط <strong>Cancel</strong> (إلغاء) إذا عرض ويندوز تهيئة الذاكرة بعد ذلك.
+step-2.h52 | على لينكس
+step-2.p3 | حدّد ذاكرة USB أولًا:
+step-2.p4 | ثم اكتب عليها، مع استبدال <code>sdX</code> باسمها.
+step-2.p5 | الاسم الخطأ يمحو القرص الخطأ.
+part-2.h3 | الجزء 2: الإقلاع من ذاكرة جنتو
+step-3.h4 | عطّل Secure Boot
+step-3.p | تجده في إعدادات BIOS.
+step-4.h4 | اختر خيار UEFI
+step-4.p | افتح قائمة الإقلاع واختر خيار <code>UEFI:</code> الخاص بذاكرة USB. كان مفتاح القائمة F8 على حاسوبنا من ASUS. تستخدم الشركات الأخرى مفاتيح مختلفة.
+step-4.figcaption | هذا رسم وليس لقطة شاشة. ستبدو قائمتك مختلفة.
+step-5.h4 | اتصل بالإنترنت
+step-5.p | اتصل بشبكة Wi-Fi أو وصّل كابلًا، ثم افتح Konsole.
+part-3.h3 | الجزء 3: أوامر الطرفية
+step-6.h4 | تحقق من وضع UEFI
+step-6.p | يجب أن يعرض هذا الأمر قائمة ملفات:
+step-7.h4 | تحقق من الإنترنت
+step-7.p | ابحث عن <code>0% packet loss</code>:
+step-8.h4 | نزّل السكربت
+step-8.p | ينزّله هذا الأمر مباشرة من مستودع GitHub:
+step-8.p2 | إذا كنت تفضّل المستودع كاملًا، <a>نزّل ملف ZIP</a> وفك ضغطه وانسخ <code>start-gui-installer.sh</code> من مجلد <code>gui-installer</code> إلى <code>~/Downloads</code>.
+step-9.h4 | تحقق من التنزيل
+step-9.p | يجب أن تظهر <code>OK</code>:
+step-10.h4 | شغّل السكربت
+step-10.p | شغّل السكربت وانتظر ظهور <strong>Ready</strong>. استغرق ذلك نحو 20 دقيقة على حاسوب الاختبار لدينا.
+step-11.h4 | تأكد من إيقاف swap القديم
+step-11.p | يحاول السكربت فعل ذلك أيضًا. إذا بقي swap مفعّلًا فقد لا يظهر خيار <strong>Erase disk</strong> لاحقًا.
+step-12.h4 | حدّد قرصك
+step-12.p | دوّن اسمه وتأكد من أن خانة <code>MOUNTPOINTS</code> فارغة. أسماء أقراص SATA مثل <code>sda</code>، وأسماء أقراص NVMe مثل <code>nvme0n1</code>.
+part-4.h3 | الجزء 4: المثبّت
+step-13.h4 | افتح Install Gentoo
+step-13.p | تجده في قائمة التطبيقات. اضبط موقعك ولوحة المفاتيح.
+step-14.h4 | اختر <bdi>Live CD (unsafe)</bdi>
+step-14.p | من السهل الخطأ في هذه الخطوة. في صفحة <strong>Select Stage</strong>، افتح <strong>Select Architecture</strong> واختر <strong>Live CD (unsafe)</strong>، وهو الأخير في القائمة. اترك <strong>Mirror Link</strong> فارغًا. العنوان الظاهر فيه مجرد تلميح.
+step-14.figcaption | أُعيد رسم الصورة بالذكاء الاصطناعي من صورة لحاسوب الاختبار لدينا، لذا ستبدو نافذتك مختلفة قليلًا. لكن يجب أن تعرض <strong>Selected: livecd</strong> و <strong>Status: LiveCD mode</strong>.
+step-14.h5 | <span class="yes">نعم:</span> <bdi>Live CD (unsafe)</bdi>
+step-14.p2 | ينسخ نظام KDE الذي تستخدمه الآن. وجود كلمة «unsafe» أمر طبيعي.
+step-14.h52 | <span class="no">لا:</span> <bdi>amd64</bdi>
+step-14.p3 | ينزّل نظامًا أساسيًا دون سطح مكتب ودون sudo، حتى لو كان حاسوبك amd64.
+step-15.h4 | اختر القرص الصحيح
+step-15.p | في صفحة <strong>Partitions</strong>، اختر القرص الذي دوّنته في الخطوة 12. ثم اختر <strong>Erase disk</strong> و <strong>Swap (no Hibernate)</strong>. اترك التشفير غير مفعّل.
+step-15.b | قرصك من الخطوة 12
+step-15.figcaption | هذا رسم وليس لقطة شاشة. يوضح الخيارات المطلوبة.
+step-16.h4 | أنشئ المستخدم
+step-16.p | أدخل اسمك وكلمة مرور. لا تستخدم <code>gentoo</code> اسمًا للمستخدم، لأن هذا الحساب يُحذف.
+step-17.h4 | راجع Summary ثم اضغط Install Now
+step-17.p | اقرأ صفحة <strong>Summary</strong> وتحقق من اسم القرص مرة أخيرة.
+step-17.p2 | زر Install Now يمحو القرص.
+part-5.h3 | الجزء 5: التشغيل الأول
+step-18.h4 | أعد التشغيل
+step-18.p | عند الانتهاء، أعد التشغيل وافصل ذاكرة USB وسجّل الدخول.
+step-19.h4 | تحقق من sudo
+step-19.p | يجب أن يطلب كلمة مرورك ثم يطبع <code>root</code>:
+step-19.p2 | إذا فشل التثبيت، فلا تُعد التشغيل فورًا. التقط أولًا صورة للخطأ، لأن إعادة التشغيل تعني الإقلاع من ذاكرة USB مجددًا بدءًا من <a>الخطوة 4</a>.
+results.h2 | ما اختبرناه حتى الآن.
+results.p | حاسوب واحد: Intel i5-6400T، رام 15 غيغابايت، Intel HD 530، قرص WD SATA SSD بسعة 240 غيغابايت، مع <code>livegui-amd64-20261220T170102Z</code>. شُغّل السكربت مرتين ووصل إلى «Ready» في المرتين.
+results.th | التثبيت
+results.th2 | Stage
+results.th3 | النتيجة
+results.td | خيار خاطئ، وليس Live CD
+results.td2 | فشل: <code>sed: can't read /etc/sudoers</code>
+results.td3 | نفسه، مع حل مؤقت
+results.td4 | أقلع بالوضع النصي فقط: دون KDE ودون sudo ودون كلمة مرور root صالحة
+results.td5 | خيار amd64 stage3
+results.td6 | فشل بنفس خطأ التثبيت 1
+results.td8 | <strong>غير مؤكد</strong>
+results.p2 | استخدمت هذه الاختبارات إصدارًا سابقًا من السكربت. رسالة الخيار الخاطئ والإيقاف التلقائي لـ swap والتعليمات الجديدة على الشاشة لم تُشغَّل بعد على ذاكرة LiveGUI. لم يُختبر التشفير ولا الإقلاع المزدوج ولا الأجهزة الأخرى.
+help.h2 | إذا حدث خطأ ما.
+help.summary | <bdi>"Wrong stage selected"</bdi> أو <bdi>"can't read /etc/sudoers"</bdi>
+help.p | لم يُحدَّد Live CD. ابدأ المثبّت من جديد واختر <strong>Live CD (unsafe)</strong> كما في <a>الخطوة 14</a>. عند ظهور هذه الرسالة يكون القرص قد مُحي بالفعل.
+help.summary2 | يُقلع إلى تسجيل دخول نصي دون سطح مكتب
+help.p2 | السبب نفسه. ثبّت مجددًا باستخدام <strong>Live CD (unsafe)</strong>.
+help.summary3 | خيار <bdi>"Erase disk"</bdi> غير ظاهر
+help.p3 | ألغِ المثبّت، وشغّل <code>sudo swapoff -a</code>، ثم افتحه مجددًا.
+help.summary4 | اختفى السكربت بعد إعادة التشغيل
+help.p4 | يعمل النظام الحي من الذاكرة. نزّل السكربت مجددًا بدءًا من <a>الخطوة 8</a>.
+help.summary5 | ذاكرة USB غير موجودة في قائمة الإقلاع
+help.p5 | كان جدول GPT الأساسي تالفًا في ذاكرتنا. السبب غير مثبت، لكننا نشك في أن ويندوز عدّله. قارن الذاكرة بملف <code>.sha256</code> المنشور بجانب ISO، وضع حجم ISO بالبايت مكان <code>ISO_SIZE</code>. إذا اختلفا، فاكتب الصورة مرة أخرى.
+help.summary6 | ماذا عن <bdi>gentoo-install.sh</bdi>؟
+help.p6 | إنه مثبّت نصي منفصل في المستودع نفسه. <strong>يمحو القرص الذي تختاره، ولم يُختبر.</strong>
+foot.built | مبني على <a>Gentoo Linux</a> و<a>Calamares</a> و<a>calamares-gentoo-livecd</a> من StefanCristian و<a>رقع جنتو لـ Calamares</a> من TableFlipper9. عرض الطبقات مقتبس من <a>Agent Layer Stack</a> من InstaLanding.ai (MIT).
+foot.legal | مشروع غير رسمي، غير تابع لجنتو ولا معتمد منه. Gentoo علامة تجارية لمؤسسة Gentoo Foundation, Inc. حقوق شعار جنتو محفوظة لـ Gentoo Foundation و Lennart Andre Rolland، ويُستخدم دون تعديل بموجب <a>CC BY-SA 2.5</a>. كل ما عدا ذلك: <a>رخصة MIT</a>.
+ui.copy | نسخ
+ui.copied | تم النسخ
+ui.selected | تم التحديد
+ui.done | تم
+ui.stepDone | تمت الخطوة {n}
+ui.play | تشغيل الجولة
+ui.pause | إيقاف الجولة مؤقتًا
+ui.intro.head | خمس طبقات حتى *قرصك*.
+ui.intro.body | لا يُمحى قرص حاسوبك إلا في الطبقة الأخيرة. تابع الجولة أو اختر طبقة.
+ui.layers.1.title | ذاكرة USB
+ui.layers.1.head | تبدأ الرحلة من *ذاكرة USB*.
+ui.layers.1.body | تكتب صورة Gentoo LiveGUI الرسمية على ذاكرة USB ثم تُقلع الحاسوب منها.
+ui.layers.1.metric | الخطوات 1 إلى 5
+ui.layers.2.title | النظام الحي
+ui.layers.2.head | يعمل جنتو من *الذاكرة*.
+ui.layers.2.body | تحصل على سطح مكتب KDE Plasma للعمل عليه. إعادة التشغيل تمسح كل ما تضيفه إليه.
+ui.layers.2.metric | الخطوات 6 إلى 9
+ui.layers.3.title | السكربت
+ui.layers.3.head | يضيف السكربت *المثبّت*.
+ui.layers.3.body | يثبّت Calamares ويضبط إعداداته ويوقف swap القديم.
+ui.layers.3.metric | نحو 20 دقيقة على حاسوب الاختبار لدينا
+ui.layers.4.title | Calamares
+ui.layers.4.head | تختار من *نافذة*.
+ui.layers.4.body | اختر <bdi>Live CD (unsafe)</bdi> والقرص الصحيح واسم المستخدم. ثم راجع صفحة Summary.
+ui.layers.4.metric | الخطوات 13 إلى 16
+ui.layers.5.title | قرصك
+ui.layers.5.head | الآن فقط *يُمحى* القرص.
+ui.layers.5.body | يمحو Install Now القرص الذي اخترته وينسخ النظام الحي إليه. لم نؤكد بعد نتيجة تعمل.
+ui.layers.5.metric | الخطوة 17

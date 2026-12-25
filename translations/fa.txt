@@ -1,0 +1,174 @@
+meta.desc | نصب جنتو با KDE Plasma و بسته‌های باینری. اسکریپتی غیررسمی که نصب‌کنندهٔ گرافیکی Calamares را به Gentoo LiveGUI در حال اجرا اضافه می‌کند، همراه با راهنمای 19 مرحله‌ای از فلش خالی تا اولین ورود.
+meta.og | جنتو با KDE Plasma و بسته‌های باینری، نصب از داخل یک پنجره. راهنمای 19 مرحله‌ای.
+top.title | Gentoo GUI Installer: راهنمای نصب گام‌به‌گام
+ui.skip | رفتن به محتوا
+nav.layers | روش کار
+nav.guide | راهنما
+nav.results | نتایج آزمایش
+nav.help | رفع اشکال
+nav.start | شروع راهنما
+a.lang | زبان
+a.logo | وب‌سایت جنتو
+a.terminal | ترمینالی که پیام‌های پیشرفت اسکریپت را تا رسیدن به Ready نشان می‌دهد
+a.stage | صفحهٔ Select Stage نصب‌کننده با گزینهٔ Live CD (unsafe)
+a.layers | پنج لایه، از فلش USB تا دیسک شما
+a.stack | نمای باز پنج لایه: فلش USB، سیستم زنده، اسکریپت، Calamares، دیسک شما
+a.toc | بخش‌های راهنما
+a.steps | مراحل انجام‌شده
+a.boot | منوی بوت با گزینهٔ انتخاب‌شده‌ای که با UEFI: شروع می‌شود
+a.stage2 | طرح صفحهٔ Select Stage. گزینهٔ Select Architecture روی Live CD (unsafe) است. زیر آن نوشته شده Selected: livecd و Status: LiveCD mode.
+a.partitions | صفحهٔ Partitions با دیسک انتخاب‌شده، گزینهٔ Erase disk، گزینهٔ Swap (no Hibernate) و رمزگذاری خاموش
+a.results | نتایج نصب
+top.h1 | نصب جنتو<br><span>فقط با چند کلیک.</span>
+top.p2 | فلش Gentoo LiveGUI با میزکار KDE Plasma بالا می‌آید، اما نصب‌کننده ندارد. این اسکریپت Calamares را به آن اضافه می‌کند تا به‌جای تایپ کردن تک‌تک مراحل، از داخل یک پنجره نصب کنید. هدف آن راه‌اندازی <strong>جنتو با KDE Plasma</strong> است و هر جا ممکن باشد از <strong>بسته‌های باینری</strong> آمادهٔ جنتو استفاده می‌کند.
+top.a | شروع 19 مرحله
+top.a2 | دانلود مخزن
+top.p3 | <strong>نصب، دیسکی را که انتخاب می‌کنید پاک می‌کند.</strong> اول از هر چیزی که می‌خواهید نگه دارید نسخهٔ پشتیبان بگیرید.
+top.dt | کامپیوتر
+top.dd | amd64، بوت‌شده در حالت UEFI
+top.dt2 | حافظه
+top.dd2 | 8 گیگابایت رم یا بیشتر
+top.dt3 | لازم دارید
+top.dd3 | یک فلش 8 گیگابایتی و اینترنت
+top.dt4 | راه‌اندازی می‌کند
+top.dd4 | KDE Plasma و بسته‌های باینری
+how.h2 | دیسک شما تا آخرین کلیک در امان است.
+how.p | اسکریپت در حافظهٔ سیستم زنده کار می‌کند. پاک شدن دیسک فقط وقتی شروع می‌شود که در نصب‌کننده Install Now را بزنید.
+how.title | با فلش بوت کنید، اسکریپت را اجرا کنید، تنظیمات را انتخاب کنید، سپس Install Now دیسک را پاک می‌کند و بعد اولین راه‌اندازی.
+how.text | بوت با فلش
+how.text2 | اجرای اسکریپت
+how.text3 | انتخاب تنظیمات
+how.text5 | اولین راه‌اندازی
+how.text6 | مراحل 1 تا 5
+how.text7 | مراحل 6 تا 12
+how.text8 | مراحل 13 تا 16
+how.text9 | مرحلهٔ 17 دیسک را پاک می‌کند
+how.text10 | مراحل 18 و 19
+how.figcaption | اگر پیش از مرحلهٔ 17 کامپیوتر را ری‌استارت کنید، سیستم زنده پاک می‌شود. باید از مرحلهٔ 4 دوباره با فلش بوت کنید و اسکریپت را دوباره دانلود و اجرا کنید.
+guide.h2 | از فلش خالی تا اولین ورود.
+guide.p | هنگام کار با کامپیوتر، این صفحه را روی گوشی باز کنید. تیک‌های شما فقط در همین مرورگر ذخیره می‌شوند.
+guide.a | <span>1</span>ساخت فلش
+guide.a2 | <span>2</span>بوت کردن
+guide.a3 | <span>3</span>دستورهای ترمینال
+guide.a4 | <span>4</span>نصب‌کننده
+guide.a5 | <span>5</span>اولین راه‌اندازی
+ui.progress | <strong id="progressCount">0</strong> از 19 مرحله انجام شد
+ui.clear | پاک کردن تیک‌ها
+part-1.h3 | بخش 1: ساخت فلش USB
+part-1.p | این بخش را روی یک کامپیوتر دیگر انجام دهید.
+step-1.h4 | دانلود فایل ISO نسخهٔ LiveGUI
+step-1.p | <a>پوشهٔ LiveGUI جنتو</a> را باز کنید و جدیدترین فایلی را بردارید که نامش با <code>livegui-amd64</code> شروع و به <code>.iso</code> ختم می‌شود. صفحهٔ اصلی دانلود جنتو نامی از LiveGUI نمی‌برد. ایمیج نصب minimal با این اسکریپت کار نمی‌کند.
+step-2.h4 | نوشتن آن روی فلش
+step-2.p | <strong>این کار فلش را پاک می‌کند.</strong>
+step-2.h5 | در ویندوز
+step-2.p2 | از Rufus در حالت <strong>DD Image</strong> استفاده کنید. اگر بعد از آن ویندوز پیشنهاد فرمت کردن فلش را داد، <strong>Cancel</strong> را بزنید.
+step-2.h52 | در لینوکس
+step-2.p3 | اول فلش را پیدا کنید:
+step-2.p4 | سپس روی آن بنویسید و به‌جای <code>sdX</code> نام فلش را بگذارید.
+step-2.p5 | نام اشتباه، دیسک اشتباه را پاک می‌کند.
+part-2.h3 | بخش 2: بوت با فلش جنتو
+step-3.h4 | خاموش کردن Secure Boot
+step-3.p | آن را در تنظیمات BIOS پیدا می‌کنید.
+step-4.h4 | انتخاب گزینهٔ UEFI
+step-4.p | منوی بوت را باز کنید و گزینهٔ <code>UEFI:</code> مربوط به فلش را انتخاب کنید. روی کامپیوتر ASUS ما کلید این منو F8 بود. برندهای دیگر کلیدهای متفاوتی دارند.
+step-4.figcaption | این طرح است، نه عکس صفحه. منوی شما متفاوت خواهد بود.
+step-5.h4 | اتصال به اینترنت
+step-5.p | به وای‌فای وصل شوید یا کابل شبکه را بزنید، سپس Konsole را باز کنید.
+part-3.h3 | بخش 3: دستورهای ترمینال
+step-6.h4 | بررسی حالت UEFI
+step-6.p | این دستور باید چند فایل را فهرست کند:
+step-7.h4 | بررسی اینترنت
+step-7.p | دنبال <code>0% packet loss</code> بگردید:
+step-8.h4 | دانلود اسکریپت
+step-8.p | این دستور آن را مستقیم از مخزن GitHub می‌گیرد:
+step-8.p2 | اگر کل مخزن را می‌خواهید، <a>فایل ZIP را دانلود کنید</a>، آن را باز کنید و <code>start-gui-installer.sh</code> را از پوشهٔ <code>gui-installer</code> به <code>~/Downloads</code> کپی کنید.
+step-9.h4 | بررسی فایل دانلودشده
+step-9.p | باید بنویسد <code>OK</code>:
+step-10.h4 | اجرای اسکریپت
+step-10.p | اسکریپت را اجرا کنید و منتظر <strong>Ready</strong> بمانید. روی کامپیوتر آزمایشی ما حدود 20 دقیقه طول کشید.
+step-11.h4 | مطمئن شوید swap قدیمی خاموش است
+step-11.p | اسکریپت هم این کار را انجام می‌دهد. اگر swap روشن بماند، ممکن است بعداً گزینهٔ <strong>Erase disk</strong> دیده نشود.
+step-12.h4 | پیدا کردن دیسک
+step-12.p | نام دیسک را یادداشت کنید و مطمئن شوید ستون <code>MOUNTPOINTS</code> آن خالی است. نام دیسک‌های SATA شبیه <code>sda</code> و نام دیسک‌های NVMe شبیه <code>nvme0n1</code> است.
+part-4.h3 | بخش 4: نصب‌کننده
+step-13.h4 | باز کردن Install Gentoo
+step-13.p | آن را در منوی برنامه‌ها پیدا می‌کنید. مکان و صفحه‌کلید خود را تنظیم کنید.
+step-14.h4 | انتخاب <bdi>Live CD (unsafe)</bdi>
+step-14.p | در این مرحله اشتباه کردن آسان است. در صفحهٔ <strong>Select Stage</strong>، فهرست <strong>Select Architecture</strong> را باز کنید و <strong>Live CD (unsafe)</strong> را که آخرین گزینه است انتخاب کنید. <strong>Mirror Link</strong> را خالی بگذارید. نشانی‌ای که در آن دیده می‌شود فقط راهنماست.
+step-14.figcaption | این تصویر با هوش مصنوعی از روی عکس کامپیوتر آزمایشی ما بازسازی شده، پس پنجرهٔ شما کمی متفاوت خواهد بود. اما باید حتماً <strong>Selected: livecd</strong> و <strong>Status: LiveCD mode</strong> را نشان دهد.
+step-14.h5 | <span class="yes">بله:</span> <bdi>Live CD (unsafe)</bdi>
+step-14.p2 | همان سیستم KDE را که اکنون اجرا می‌کنید کپی می‌کند. برچسب «unsafe» طبیعی است.
+step-14.h52 | <span class="no">خیر:</span> <bdi>amd64</bdi>
+step-14.p3 | یک سیستم پایه بدون میزکار و بدون sudo دانلود می‌کند، حتی اگر کامپیوتر شما amd64 باشد.
+step-15.h4 | انتخاب دیسک درست
+step-15.p | در صفحهٔ <strong>Partitions</strong>، دیسکی را که در مرحلهٔ 12 یادداشت کردید انتخاب کنید. سپس <strong>Erase disk</strong> و <strong>Swap (no Hibernate)</strong> را انتخاب کنید. رمزگذاری را خاموش بگذارید.
+step-15.b | دیسک شما از مرحلهٔ 12
+step-15.figcaption | این طرح است، نه عکس صفحه. انتخاب‌های لازم را نشان می‌دهد.
+step-16.h4 | ساخت کاربر
+step-16.p | نام و گذرواژهٔ خود را وارد کنید. از <code>gentoo</code> به‌عنوان نام کاربری استفاده نکنید، چون آن حساب حذف می‌شود.
+step-17.h4 | بررسی Summary و سپس Install Now
+step-17.p | صفحهٔ <strong>Summary</strong> را بخوانید و نام دیسک را برای آخرین بار بررسی کنید.
+step-17.p2 | دکمهٔ Install Now دیسک را پاک می‌کند.
+part-5.h3 | بخش 5: اولین راه‌اندازی
+step-18.h4 | ری‌استارت
+step-18.p | وقتی کار تمام شد، ری‌استارت کنید، فلش را جدا کنید و وارد شوید.
+step-19.h4 | بررسی sudo
+step-19.p | باید گذرواژهٔ شما را بپرسد و سپس <code>root</code> را چاپ کند:
+step-19.p2 | اگر نصب ناموفق بود، فوراً ری‌استارت نکنید. اول از خطا عکس بگیرید، چون با ری‌استارت باید دوباره از <a>مرحلهٔ 4</a> با فلش بوت کنید.
+results.h2 | آنچه تا حالا آزمایش کرده‌ایم.
+results.p | یک کامپیوتر: Intel i5-6400T، رم 15 گیگابایت، Intel HD 530، اس‌اس‌دی 240 گیگابایتی WD SATA، با <code>livegui-amd64-20261220T170102Z</code>. اسکریپت دو بار اجرا شد و هر دو بار به «Ready» رسید.
+results.th | نصب
+results.th2 | Stage
+results.th3 | نتیجه
+results.td | گزینهٔ اشتباه، نه Live CD
+results.td2 | ناموفق: <code>sed: can't read /etc/sudoers</code>
+results.td3 | همان، با یک راه‌حل موقت
+results.td4 | فقط در حالت متنی بالا آمد: بدون KDE، بدون sudo، بدون گذرواژهٔ root سالم
+results.td5 | گزینهٔ amd64 stage3
+results.td6 | ناموفق، با همان خطای نصب 1
+results.td8 | <strong>تأیید نشده</strong>
+results.p2 | این آزمایش‌ها با نسخهٔ قبلی اسکریپت انجام شدند. پیام انتخاب اشتباه، خاموش کردن خودکار swap و راهنمای جدید روی صفحه هنوز روی فلش LiveGUI اجرا نشده‌اند. رمزگذاری، نصب کنار سیستم‌عامل دیگر و سخت‌افزارهای دیگر آزمایش نشده‌اند.
+help.h2 | اگر مشکلی پیش آمد.
+help.summary | <bdi>"Wrong stage selected"</bdi> یا <bdi>"can't read /etc/sudoers"</bdi>
+help.p | گزینهٔ Live CD انتخاب نشده بود. نصب‌کننده را دوباره شروع کنید و مانند <a>مرحلهٔ 14</a> گزینهٔ <strong>Live CD (unsafe)</strong> را انتخاب کنید. وقتی این پیام ظاهر می‌شود، دیسک پیش از آن پاک شده است.
+help.summary2 | به ورود متنی بوت می‌شود و میزکار ندارد
+help.p2 | علت همان است. دوباره با <strong>Live CD (unsafe)</strong> نصب کنید.
+help.summary3 | گزینهٔ <bdi>"Erase disk"</bdi> دیده نمی‌شود
+help.p3 | نصب‌کننده را لغو کنید، <code>sudo swapoff -a</code> را اجرا کنید و دوباره آن را باز کنید.
+help.summary4 | اسکریپت بعد از ری‌استارت ناپدید شده است
+help.p4 | سیستم زنده در حافظه اجرا می‌شود. اسکریپت را از <a>مرحلهٔ 8</a> دوباره دانلود کنید.
+help.summary5 | فلش در منوی بوت نیست
+help.p5 | در مورد ما، GPT اصلی فلش خراب بود. علت ثابت نشده، اما حدس می‌زنیم ویندوز آن را تغییر داده است. فلش را با فایل <code>.sha256</code> که کنار ISO منتشر شده مقایسه کنید و به‌جای <code>ISO_SIZE</code> حجم ISO را به بایت بگذارید. اگر متفاوت بودند، ایمیج را دوباره بنویسید.
+help.summary6 | فایل <bdi>gentoo-install.sh</bdi> چیست؟
+help.p6 | یک نصب‌کنندهٔ متنی جداگانه در همین مخزن است. <strong>دیسکی را که انتخاب می‌کنید پاک می‌کند و آزمایش نشده است.</strong>
+foot.built | ساخته‌شده بر پایهٔ <a>Gentoo Linux</a>، <a>Calamares</a>، <a>calamares-gentoo-livecd</a> از StefanCristian و <a>وصله‌های جنتو برای Calamares</a> از TableFlipper9. نمای لایه‌ها از <a>Agent Layer Stack</a> ساختهٔ InstaLanding.ai (MIT) اقتباس شده است.
+foot.legal | این پروژه غیررسمی است و وابسته به جنتو یا مورد تأیید آن نیست. Gentoo علامت تجاری Gentoo Foundation, Inc. است. حق نشر لوگوی جنتو متعلق به Gentoo Foundation و Lennart Andre Rolland است و بدون تغییر تحت مجوز <a>CC BY-SA 2.5</a> استفاده شده است. بقیهٔ موارد: <a>مجوز MIT</a>.
+ui.copy | کپی
+ui.copied | کپی شد
+ui.selected | انتخاب شد
+ui.done | انجام شد
+ui.stepDone | مرحلهٔ {n} انجام شد
+ui.play | پخش تور
+ui.pause | توقف تور
+ui.intro.head | پنج لایه تا *دیسک* شما.
+ui.intro.body | دیسک کامپیوتر شما تا لایهٔ آخر پاک نمی‌شود. تور را دنبال کنید یا یک لایه را انتخاب کنید.
+ui.layers.1.title | فلش USB
+ui.layers.1.head | همه چیز از یک *فلش* شروع می‌شود.
+ui.layers.1.body | ایمیج رسمی Gentoo LiveGUI را روی فلش می‌نویسید و کامپیوتر را با آن بوت می‌کنید.
+ui.layers.1.metric | مراحل 1 تا 5
+ui.layers.2.title | سیستم زنده
+ui.layers.2.head | جنتو از *حافظه* اجرا می‌شود.
+ui.layers.2.body | یک میزکار KDE Plasma برای کار دارید. با ری‌استارت، هر چه به آن اضافه کرده‌اید پاک می‌شود.
+ui.layers.2.metric | مراحل 6 تا 9
+ui.layers.3.title | اسکریپت
+ui.layers.3.head | اسکریپت *نصب‌کننده* را اضافه می‌کند.
+ui.layers.3.body | Calamares را نصب می‌کند، تنظیمات آن را اصلاح می‌کند و swap قدیمی را خاموش می‌کند.
+ui.layers.3.metric | حدود 20 دقیقه روی کامپیوتر آزمایشی ما
+ui.layers.4.title | Calamares
+ui.layers.4.head | در یک *پنجره* انتخاب می‌کنید.
+ui.layers.4.body | گزینهٔ <bdi>Live CD (unsafe)</bdi>، دیسک درست و نام کاربری خود را انتخاب کنید. سپس صفحهٔ Summary را بررسی کنید.
+ui.layers.4.metric | مراحل 13 تا 16
+ui.layers.5.title | دیسک شما
+ui.layers.5.head | فقط حالا دیسک *پاک* می‌شود.
+ui.layers.5.body | دکمهٔ Install Now دیسک انتخابی شما را پاک می‌کند و سیستم زنده را روی آن کپی می‌کند. هنوز نتیجهٔ سالمی را تأیید نکرده‌ایم.
+ui.layers.5.metric | مرحلهٔ 17

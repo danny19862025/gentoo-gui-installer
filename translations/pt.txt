@@ -1,0 +1,174 @@
+meta.desc | Instale o Gentoo com KDE Plasma e pacotes binários. Um script não oficial que adiciona o instalador gráfico Calamares a um Gentoo LiveGUI em execução, com um guia de 19 passos, do pendrive vazio ao primeiro login.
+meta.og | Gentoo com KDE Plasma e pacotes binários, instalado por uma janela. Um guia de 19 passos.
+top.title | Gentoo GUI Installer: guia de instalação passo a passo
+ui.skip | Pular para o conteúdo
+nav.layers | Como funciona
+nav.guide | Guia
+nav.results | Testes
+nav.help | Problemas
+nav.start | Começar
+a.lang | Idioma
+a.logo | Site do Gentoo
+a.terminal | Terminal com as mensagens de progresso do script, terminando em Ready
+a.stage | Página Select Stage do instalador com Live CD (unsafe) escolhido
+a.layers | Cinco camadas, do pendrive ao seu disco
+a.stack | Vista em camadas: pendrive, sistema live, o script, Calamares, seu disco
+a.toc | Partes do guia
+a.steps | Passos concluídos
+a.boot | Menu de boot com a entrada que começa com UEFI: destacada
+a.stage2 | Desenho da página Select Stage. Select Architecture está em Live CD (unsafe). Abaixo: Selected: livecd e Status: LiveCD mode.
+a.partitions | Página Partitions com um disco escolhido, Erase disk selecionado, Swap (no Hibernate) e a criptografia desmarcada
+a.results | Resultados das instalações
+top.h1 | Instale o Gentoo<br><span>com alguns cliques.</span>
+top.p2 | O pendrive Gentoo LiveGUI inicia o KDE Plasma, mas não traz um instalador. Este script adiciona o Calamares para você instalar por uma janela, em vez de digitar cada passo. Ele foi feito para configurar o <strong>Gentoo com KDE Plasma</strong>, usando os <strong>pacotes binários</strong> prontos do Gentoo quando disponíveis.
+top.a | Começar os 19 passos
+top.a2 | Baixar o repositório
+top.p3 | <strong>A instalação apaga o disco que você escolher.</strong> Antes, faça backup de tudo o que quiser manter.
+top.dt | PC
+top.dd | amd64, iniciado em modo UEFI
+top.dt2 | Memória
+top.dd2 | 8 GB de RAM ou mais
+top.dt3 | Você precisa de
+top.dd3 | Um pendrive de 8 GB e internet
+top.dt4 | Configura
+top.dd4 | KDE Plasma e pacotes binários
+how.h2 | Seu disco está seguro até um clique.
+how.p | O script trabalha na memória do sistema live. O disco só começa a ser apagado quando você clica em Install Now no instalador.
+how.title | Inicie pelo pendrive, execute o script, escolha as configurações; depois o Install Now apaga o disco e vem a primeira inicialização.
+how.text | Iniciar pelo pendrive
+how.text2 | Executar o script
+how.text3 | Escolher opções
+how.text5 | Primeiro início
+how.text6 | passos 1 a 5
+how.text7 | passos 6 a 12
+how.text8 | passos 13 a 16
+how.text9 | o passo 17 apaga o disco
+how.text10 | passos 18 e 19
+how.figcaption | Reiniciar antes do passo 17 limpa o sistema live. Você teria que iniciar pelo pendrive de novo, a partir do passo 4, e baixar e executar o script outra vez.
+guide.h2 | De um pendrive vazio ao primeiro login.
+guide.p | Abra esta página no celular enquanto trabalha no PC. Suas marcações ficam salvas apenas neste navegador.
+guide.a | <span>1</span>Criar o pendrive
+guide.a2 | <span>2</span>Iniciar por ele
+guide.a3 | <span>3</span>Comandos do terminal
+guide.a4 | <span>4</span>O instalador
+guide.a5 | <span>5</span>Primeiro início
+ui.progress | <strong id="progressCount">0</strong> de 19 concluídos
+ui.clear | Limpar marcações
+part-1.h3 | Parte 1: Criar o pendrive
+part-1.p | Faça isto em outro PC.
+step-1.h4 | Baixe a ISO LiveGUI
+step-1.p | Abra <a>a pasta LiveGUI do Gentoo</a> e escolha o arquivo mais recente que começa com <code>livegui-amd64</code> e termina em <code>.iso</code>. A página principal de downloads do Gentoo não menciona o LiveGUI. A imagem de instalação mínima não funciona com este script.
+step-2.h4 | Grave no pendrive
+step-2.p | <strong>Isto apaga o pendrive.</strong>
+step-2.h5 | No Windows
+step-2.p2 | Use o Rufus no modo <strong>DD Image</strong>. Clique em <strong>Cancel</strong> (Cancelar) se o Windows oferecer para formatar o pendrive depois.
+step-2.h52 | No Linux
+step-2.p3 | Primeiro encontre o pendrive:
+step-2.p4 | Depois grave nele, trocando <code>sdX</code> pelo nome dele.
+step-2.p5 | O nome errado apaga o disco errado.
+part-2.h3 | Parte 2: Iniciar pelo pendrive do Gentoo
+step-3.h4 | Desative o Secure Boot
+step-3.p | Ele fica nas configurações da BIOS.
+step-4.h4 | Escolha a entrada UEFI
+step-4.p | Abra o menu de boot e escolha a entrada <code>UEFI:</code> do pendrive. No nosso PC ASUS, a tecla do menu era F8. Outras marcas usam teclas diferentes.
+step-4.figcaption | É um desenho, não uma captura de tela. Seu menu será diferente.
+step-5.h4 | Conecte-se à internet
+step-5.p | Conecte-se ao Wi-Fi ou ligue um cabo e abra o Konsole.
+part-3.h3 | Parte 3: Comandos do terminal
+step-6.h4 | Verifique o modo UEFI
+step-6.p | Isto deve listar arquivos:
+step-7.h4 | Verifique a internet
+step-7.p | Procure por <code>0% packet loss</code>:
+step-8.h4 | Baixe o script
+step-8.p | Isto o baixa direto do repositório no GitHub:
+step-8.p2 | Se preferir o repositório inteiro, <a>baixe o ZIP</a>, extraia e copie <code>start-gui-installer.sh</code> da pasta <code>gui-installer</code> para <code>~/Downloads</code>.
+step-9.h4 | Verifique o download
+step-9.p | Deve aparecer <code>OK</code>:
+step-10.h4 | Execute o script
+step-10.p | Execute o script e espere por <strong>Ready</strong>. No nosso PC de teste levou cerca de 20 minutos.
+step-11.h4 | Confirme que o swap antigo está desligado
+step-11.p | O script também tenta fazer isso. Se o swap continuar ativo, a opção <strong>Erase disk</strong> pode não aparecer depois.
+step-12.h4 | Encontre seu disco
+step-12.p | Anote o nome dele e confira se os <code>MOUNTPOINTS</code> estão vazios. Discos SATA têm nomes como <code>sda</code>. Discos NVMe têm nomes como <code>nvme0n1</code>.
+part-4.h3 | Parte 4: O instalador
+step-13.h4 | Abra o Install Gentoo
+step-13.p | Ele está no menu de aplicativos. Defina sua localização e seu teclado.
+step-14.h4 | Escolha Live CD (unsafe)
+step-14.p | Este é o passo em que é fácil errar. Em <strong>Select Stage</strong>, abra <strong>Select Architecture</strong> e escolha <strong>Live CD (unsafe)</strong>, o último da lista. Deixe <strong>Mirror Link</strong> em branco. O endereço mostrado ali é só uma dica.
+step-14.figcaption | Redesenhado com IA a partir de uma foto do nosso PC de teste, então sua janela será um pouco diferente. Mesmo assim, ela deve mostrar <strong>Selected: livecd</strong> e <strong>Status: LiveCD mode</strong>.
+step-14.h5 | <span class="yes">Sim:</span> Live CD (unsafe)
+step-14.p2 | Copia o sistema KDE que você está usando agora. O rótulo "unsafe" é normal.
+step-14.h52 | <span class="no">Não:</span> amd64
+step-14.p3 | Baixa um sistema básico sem área de trabalho e sem sudo, mesmo que seu PC seja amd64.
+step-15.h4 | Escolha o disco certo
+step-15.p | Em <strong>Partitions</strong>, escolha o disco que você anotou no passo 12. Depois escolha <strong>Erase disk</strong> e <strong>Swap (no Hibernate)</strong>. Deixe a criptografia desativada.
+step-15.b | Seu disco do passo 12
+step-15.figcaption | É um desenho, não uma captura de tela. Mostra as escolhas a fazer.
+step-16.h4 | Crie seu usuário
+step-16.p | Digite seu nome e uma senha. Não use <code>gentoo</code> como nome de usuário, porque essa conta é excluída.
+step-17.h4 | Confira o Summary e clique em Install Now
+step-17.p | Leia a página <strong>Summary</strong> e confira o nome do disco uma última vez.
+step-17.p2 | O Install Now apaga o disco.
+part-5.h3 | Parte 5: Primeiro início
+step-18.h4 | Reinicie
+step-18.p | Quando terminar, reinicie, retire o pendrive e faça login.
+step-19.h4 | Verifique o sudo
+step-19.p | Ele deve pedir sua senha e depois mostrar <code>root</code>:
+step-19.p2 | Se a instalação falhar, não reinicie ainda. Primeiro tire uma foto do erro, porque reiniciar significa iniciar pelo pendrive de novo, a partir do <a>passo 4</a>.
+results.h2 | O que testamos até agora.
+results.p | Um PC: Intel i5-6400T, 15 GB de RAM, Intel HD 530, SSD SATA WD de 240 GB, com <code>livegui-amd64-20261220T170102Z</code>. O script foi executado duas vezes e chegou a "Ready" nas duas.
+results.th | Instalação
+results.th2 | Stage
+results.th3 | Resultado
+results.td | Stage errado, não Live CD
+results.td2 | Falhou: <code>sed: can't read /etc/sudoers</code>
+results.td3 | O mesmo, com uma solução temporária
+results.td4 | Iniciou só em modo texto: sem KDE, sem sudo e sem senha de root válida
+results.td5 | amd64 stage3
+results.td6 | Falhou com o mesmo erro da instalação 1
+results.td8 | <strong>Não confirmado</strong>
+results.p2 | Estes testes usaram uma versão anterior do script. O aviso de stage errado, o desligamento automático do swap e as novas instruções na tela ainda não foram executados em um pendrive LiveGUI. Criptografia, dual boot e outros equipamentos não foram testados.
+help.h2 | Se algo der errado.
+help.summary | "Wrong stage selected" ou "can't read /etc/sudoers"
+help.p | Live CD não foi selecionado. Inicie o instalador de novo e escolha <strong>Live CD (unsafe)</strong>, como no <a>passo 14</a>. Quando esta mensagem aparece, o disco já foi apagado.
+help.summary2 | Inicia em um login de texto, sem área de trabalho
+help.p2 | A causa é a mesma. Instale de novo com <strong>Live CD (unsafe)</strong>.
+help.summary3 | "Erase disk" não aparece
+help.p3 | Cancele o instalador, execute <code>sudo swapoff -a</code> e abra-o de novo.
+help.summary4 | O script sumiu depois de reiniciar
+help.p4 | O sistema live roda na memória. Baixe-o de novo, a partir do <a>passo 8</a>.
+help.summary5 | O pendrive não está no menu de boot
+help.p5 | O nosso estava com a GPT principal corrompida. A causa não foi comprovada, mas suspeitamos que o Windows a alterou. Compare o pendrive com o arquivo <code>.sha256</code> publicado ao lado da ISO, usando o tamanho da ISO em bytes no lugar de <code>ISO_SIZE</code>. Se forem diferentes, grave a imagem de novo.
+help.summary6 | E o gentoo-install.sh?
+help.p6 | É um instalador de texto separado, no mesmo repositório. <strong>Ele apaga o disco que você escolher e não foi testado.</strong>
+foot.built | Baseado em <a>Gentoo Linux</a>, <a>Calamares</a>, <a>calamares-gentoo-livecd</a> de StefanCristian e nos <a>patches do Gentoo para o Calamares</a> de TableFlipper9. A vista em camadas é adaptada de <a>Agent Layer Stack</a>, de InstaLanding.ai (MIT).
+foot.legal | Projeto não oficial, sem afiliação com o Gentoo nem endosso dele. Gentoo é uma marca registrada da Gentoo Foundation, Inc. O logotipo do Gentoo tem copyright de Gentoo Foundation e Lennart Andre Rolland e é usado sem alterações sob <a>CC BY-SA 2.5</a>. Todo o resto: <a>licença MIT</a>.
+ui.copy | Copiar
+ui.copied | Copiado
+ui.selected | Marcado
+ui.done | Feito
+ui.stepDone | Passo {n} concluído
+ui.play | Iniciar o tour
+ui.pause | Pausar o tour
+ui.intro.head | Cinco camadas até o seu *disco*.
+ui.intro.body | O disco do seu PC só é apagado na última. Siga o tour ou escolha uma camada.
+ui.layers.1.title | Pendrive
+ui.layers.1.head | Tudo começa em um *pendrive*.
+ui.layers.1.body | Você grava a imagem oficial Gentoo LiveGUI em um pendrive e inicia o PC por ele.
+ui.layers.1.metric | Passos 1 a 5
+ui.layers.2.title | Sistema live
+ui.layers.2.head | O Gentoo roda na *memória*.
+ui.layers.2.body | Você tem uma área de trabalho KDE Plasma para usar. Reiniciar apaga tudo o que você adicionar.
+ui.layers.2.metric | Passos 6 a 9
+ui.layers.3.title | O script
+ui.layers.3.head | O script adiciona o *instalador*.
+ui.layers.3.body | Ele instala o Calamares, ajusta as configurações e desliga o swap antigo.
+ui.layers.3.metric | Cerca de 20 minutos no nosso PC de teste
+ui.layers.4.title | Calamares
+ui.layers.4.head | Você escolhe em uma *janela*.
+ui.layers.4.body | Escolha Live CD (unsafe), o disco certo e seu nome de usuário. Depois confira a página Summary.
+ui.layers.4.metric | Passos 13 a 16
+ui.layers.5.title | Seu disco
+ui.layers.5.head | Só agora o disco é *apagado*.
+ui.layers.5.body | O Install Now apaga o disco escolhido e copia o sistema live para ele. Ainda não confirmamos um resultado funcional.
+ui.layers.5.metric | Passo 17

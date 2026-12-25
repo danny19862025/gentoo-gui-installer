@@ -1,0 +1,174 @@
+meta.desc | Gentoo mit KDE Plasma und Binärpaketen installieren. Ein inoffizielles Skript, das den grafischen Installer Calamares zu einem laufenden Gentoo LiveGUI hinzufügt, mit einer Anleitung in 19 Schritten vom leeren USB-Stick bis zur ersten Anmeldung.
+meta.og | Gentoo mit KDE Plasma und Binärpaketen, installiert aus einem Fenster. Eine Anleitung in 19 Schritten.
+top.title | Gentoo GUI Installer: Installationsanleitung Schritt für Schritt
+ui.skip | Zum Inhalt springen
+nav.layers | So geht's
+nav.guide | Anleitung
+nav.results | Tests
+nav.help | Probleme
+nav.start | Loslegen
+a.lang | Sprache
+a.logo | Gentoo-Website
+a.terminal | Terminal mit den Fortschrittsmeldungen des Skripts bis Ready
+a.stage | Seite Select Stage des Installers mit ausgewähltem Live CD (unsafe)
+a.layers | Fünf Ebenen, vom USB-Stick bis zu deiner Festplatte
+a.stack | Explosionsansicht mit fünf Ebenen: USB-Stick, Live-System, das Skript, Calamares, deine Festplatte
+a.toc | Teile der Anleitung
+a.steps | Erledigte Schritte
+a.boot | Bootmenü mit markiertem Eintrag, der mit UEFI: beginnt
+a.stage2 | Zeichnung der Seite Select Stage. Select Architecture steht auf Live CD (unsafe). Darunter: Selected: livecd und Status: LiveCD mode.
+a.partitions | Seite Partitions mit gewählter Festplatte, Erase disk, Swap (no Hibernate) und deaktivierter Verschlüsselung
+a.results | Ergebnisse der Installationen
+top.h1 | Gentoo installieren,<br><span>Klick für Klick.</span>
+top.p2 | Der Gentoo-LiveGUI-Stick startet KDE Plasma, bringt aber keinen Installer mit. Dieses Skript fügt Calamares hinzu, damit du aus einem Fenster installierst, statt jeden Schritt einzutippen. Es soll <strong>Gentoo mit KDE Plasma</strong> einrichten und nutzt dafür, wo vorhanden, die fertigen <strong>Binärpakete</strong> von Gentoo.
+top.a | Die 19 Schritte starten
+top.a2 | Repository herunterladen
+top.p3 | <strong>Die Installation löscht die Festplatte, die du auswählst.</strong> Sichere vorher alles, was du behalten willst.
+top.dt | PC
+top.dd | amd64, im UEFI-Modus gestartet
+top.dt2 | Arbeitsspeicher
+top.dd2 | 8 GB RAM oder mehr
+top.dt3 | Du brauchst
+top.dd3 | Einen USB-Stick mit 8 GB und Internet
+top.dt4 | Richtet ein
+top.dd4 | KDE Plasma und Binärpakete
+how.h2 | Deine Festplatte ist bis zu einem Klick sicher.
+how.p | Das Skript arbeitet im Speicher des Live-Systems. Gelöscht wird erst, wenn du im Installer auf Install Now klickst.
+how.title | Vom USB-Stick starten, Skript ausführen, Einstellungen wählen, dann löscht Install Now die Festplatte, danach der erste Start.
+how.text | Vom Stick starten
+how.text2 | Skript ausführen
+how.text3 | Einstellungen wählen
+how.text5 | Erster Start
+how.text6 | Schritte 1 bis 5
+how.text7 | Schritte 6 bis 12
+how.text8 | Schritte 13 bis 16
+how.text9 | Schritt 17 löscht die Platte
+how.text10 | Schritte 18 und 19
+how.figcaption | Ein Neustart vor Schritt 17 leert das Live-System. Du müsstest dann ab Schritt 4 wieder vom Stick starten und das Skript erneut herunterladen und ausführen.
+guide.h2 | Vom leeren USB-Stick bis zur ersten Anmeldung.
+guide.p | Öffne diese Seite auf dem Handy, während du am PC arbeitest. Deine Häkchen werden nur in diesem Browser gespeichert.
+guide.a | <span>1</span>USB-Stick erstellen
+guide.a2 | <span>2</span>Vom Stick starten
+guide.a3 | <span>3</span>Terminal-Befehle
+guide.a4 | <span>4</span>Der Installer
+guide.a5 | <span>5</span>Erster Start
+ui.progress | <strong id="progressCount">0</strong> von 19 erledigt
+ui.clear | Häkchen löschen
+part-1.h3 | Teil 1: USB-Stick erstellen
+part-1.p | Mach das an einem anderen PC.
+step-1.h4 | LiveGUI-ISO herunterladen
+step-1.p | Öffne <a>den LiveGUI-Ordner von Gentoo</a> und nimm die neueste Datei, die mit <code>livegui-amd64</code> beginnt und auf <code>.iso</code> endet. Die normale Download-Seite von Gentoo erwähnt LiveGUI nicht. Das minimale Installations-Image funktioniert mit diesem Skript nicht.
+step-2.h4 | Auf den USB-Stick schreiben
+step-2.p | <strong>Das löscht den Stick.</strong>
+step-2.h5 | Unter Windows
+step-2.p2 | Nutze Rufus im Modus <strong>DD Image</strong>. Klicke auf <strong>Cancel</strong> (Abbrechen), falls Windows den Stick danach formatieren will.
+step-2.h52 | Unter Linux
+step-2.p3 | Finde zuerst den Stick:
+step-2.p4 | Schreibe dann darauf und ersetze <code>sdX</code> durch seinen Namen.
+step-2.p5 | Ein falscher Name löscht die falsche Festplatte.
+part-2.h3 | Teil 2: Vom Gentoo-Stick starten
+step-3.h4 | Secure Boot ausschalten
+step-3.p | Du findest es in den BIOS-Einstellungen.
+step-4.h4 | Den UEFI-Eintrag wählen
+step-4.p | Öffne das Bootmenü und wähle den Eintrag <code>UEFI:</code> des Sticks. Auf unserem ASUS-PC war die Taste dafür F8. Andere Hersteller verwenden andere Tasten.
+step-4.figcaption | Zeichnung, kein Screenshot. Dein Menü sieht anders aus.
+step-5.h4 | Mit dem Internet verbinden
+step-5.p | Verbinde dich mit dem WLAN oder stecke ein Kabel ein und öffne dann Konsole.
+part-3.h3 | Teil 3: Terminal-Befehle
+step-6.h4 | UEFI-Modus prüfen
+step-6.p | Das sollte Dateien auflisten:
+step-7.h4 | Internet prüfen
+step-7.p | Achte auf <code>0% packet loss</code>:
+step-8.h4 | Skript herunterladen
+step-8.p | Das holt es direkt aus dem GitHub-Repository:
+step-8.p2 | Wenn du lieber das ganze Repository möchtest, <a>lade das ZIP herunter</a>, entpacke es und kopiere <code>start-gui-installer.sh</code> aus dem Ordner <code>gui-installer</code> nach <code>~/Downloads</code>.
+step-9.h4 | Download prüfen
+step-9.p | Es muss <code>OK</code> erscheinen:
+step-10.h4 | Skript ausführen
+step-10.p | Führe das Skript aus und warte auf <strong>Ready</strong>. Auf unserem Test-PC dauerte das etwa 20 Minuten.
+step-11.h4 | Sicherstellen, dass alter Swap aus ist
+step-11.p | Das versucht auch das Skript. Bleibt Swap aktiv, fehlt später möglicherweise <strong>Erase disk</strong>.
+step-12.h4 | Deine Festplatte finden
+step-12.p | Notiere ihren Namen und prüfe, dass ihre <code>MOUNTPOINTS</code> leer sind. SATA-Laufwerke heißen zum Beispiel <code>sda</code>, NVMe-Laufwerke zum Beispiel <code>nvme0n1</code>.
+part-4.h3 | Teil 4: Der Installer
+step-13.h4 | Install Gentoo öffnen
+step-13.p | Du findest es im Anwendungsmenü. Stelle Standort und Tastatur ein.
+step-14.h4 | Live CD (unsafe) wählen
+step-14.p | Bei diesem Schritt vertut man sich leicht. Öffne auf <strong>Select Stage</strong> die Liste <strong>Select Architecture</strong> und wähle <strong>Live CD (unsafe)</strong>, den letzten Eintrag. Lass <strong>Mirror Link</strong> leer. Die angezeigte Adresse ist nur ein Hinweis.
+step-14.figcaption | Mit KI nach einem Foto unseres Test-PCs neu gezeichnet, dein Fenster sieht also etwas anders aus. Es muss trotzdem <strong>Selected: livecd</strong> und <strong>Status: LiveCD mode</strong> anzeigen.
+step-14.h5 | <span class="yes">Ja:</span> Live CD (unsafe)
+step-14.p2 | Kopiert das KDE-System, das du gerade benutzt. Der Zusatz „unsafe“ ist normal.
+step-14.h52 | <span class="no">Nein:</span> amd64
+step-14.p3 | Lädt ein Basissystem ohne Desktop und ohne sudo herunter, auch wenn dein PC amd64 ist.
+step-15.h4 | Die richtige Festplatte wählen
+step-15.p | Wähle auf <strong>Partitions</strong> die Festplatte aus Schritt 12. Wähle dann <strong>Erase disk</strong> und <strong>Swap (no Hibernate)</strong>. Lass die Verschlüsselung aus.
+step-15.b | Deine Festplatte aus Schritt 12
+step-15.figcaption | Zeichnung, kein Screenshot. Sie zeigt, was du auswählen musst.
+step-16.h4 | Benutzer anlegen
+step-16.p | Gib deinen Namen und ein Passwort ein. Nimm nicht <code>gentoo</code> als Benutzernamen, denn dieses Konto wird gelöscht.
+step-17.h4 | Summary prüfen, dann Install Now
+step-17.p | Lies die Seite <strong>Summary</strong> und prüfe ein letztes Mal den Namen der Festplatte.
+step-17.p2 | Install Now löscht die Festplatte.
+part-5.h3 | Teil 5: Erster Start
+step-18.h4 | Neu starten
+step-18.p | Wenn alles fertig ist, starte neu, zieh den USB-Stick ab und melde dich an.
+step-19.h4 | sudo prüfen
+step-19.p | Es sollte nach deinem Passwort fragen und dann <code>root</code> ausgeben:
+step-19.p2 | Wenn die Installation fehlschlägt, starte noch nicht neu. Fotografiere zuerst den Fehler, denn nach einem Neustart musst du wieder ab <a>Schritt 4</a> vom USB-Stick starten.
+results.h2 | Was wir bisher getestet haben.
+results.p | Ein PC: Intel i5-6400T, 15 GB RAM, Intel HD 530, 240-GB-SATA-SSD von WD, mit <code>livegui-amd64-20261220T170102Z</code>. Das Skript lief zweimal und erreichte beide Male „Ready“.
+results.th | Installation
+results.th2 | Stage
+results.th3 | Ergebnis
+results.td | Falsche Stage, nicht Live CD
+results.td2 | Fehlgeschlagen: <code>sed: can't read /etc/sudoers</code>
+results.td3 | Dieselbe, mit vorübergehender Umgehung
+results.td4 | Startete nur im Textmodus: kein KDE, kein sudo, kein funktionierendes root-Passwort
+results.td5 | amd64 stage3
+results.td6 | Fehlgeschlagen mit demselben Fehler wie Installation 1
+results.td8 | <strong>Nicht bestätigt</strong>
+results.p2 | Diese Tests liefen mit einer früheren Version des Skripts. Die Meldung bei falscher Stage, das automatische Abschalten von Swap und die neuen Hinweise auf dem Bildschirm wurden noch nicht auf einem LiveGUI-Stick ausgeführt. Verschlüsselung, Dual-Boot und andere Hardware sind nicht getestet.
+help.h2 | Wenn etwas schiefgeht.
+help.summary | "Wrong stage selected" oder "can't read /etc/sudoers"
+help.p | Live CD war nicht ausgewählt. Starte den Installer erneut und wähle <strong>Live CD (unsafe)</strong>, wie in <a>Schritt 14</a>. Wenn diese Meldung erscheint, ist die Festplatte bereits gelöscht.
+help.summary2 | Es startet nur eine Textanmeldung ohne Desktop
+help.p2 | Dieselbe Ursache. Installiere erneut mit <strong>Live CD (unsafe)</strong>.
+help.summary3 | "Erase disk" fehlt
+help.p3 | Brich den Installer ab, führe <code>sudo swapoff -a</code> aus und öffne ihn wieder.
+help.summary4 | Das Skript ist nach einem Neustart weg
+help.p4 | Das Live-System läuft im Arbeitsspeicher. Lade es ab <a>Schritt 8</a> erneut herunter.
+help.summary5 | Der USB-Stick fehlt im Bootmenü
+help.p5 | Bei unserem war die primäre GPT beschädigt. Die Ursache ist nicht bewiesen, wir vermuten eine Änderung durch Windows. Vergleiche den Stick mit der Datei <code>.sha256</code> neben der ISO und setze für <code>ISO_SIZE</code> die Größe der ISO in Byte ein. Bei Abweichungen schreibe das Image neu.
+help.summary6 | Was ist mit gentoo-install.sh?
+help.p6 | Das ist ein separater Text-Installer im selben Repository. <strong>Er löscht die Festplatte, die du auswählst, und wurde nicht getestet.</strong>
+foot.built | Baut auf <a>Gentoo Linux</a>, <a>Calamares</a>, <a>calamares-gentoo-livecd</a> von StefanCristian und den <a>Gentoo-Patches für Calamares</a> von TableFlipper9 auf. Die Ebenenansicht basiert auf <a>Agent Layer Stack</a> von InstaLanding.ai (MIT).
+foot.legal | Inoffizielles Projekt, weder mit Gentoo verbunden noch von Gentoo unterstützt. Gentoo ist eine Marke der Gentoo Foundation, Inc. Das Gentoo-Logo ist urheberrechtlich geschützt für Gentoo Foundation und Lennart Andre Rolland und wird unverändert unter <a>CC BY-SA 2.5</a> verwendet. Alles andere: <a>MIT-Lizenz</a>.
+ui.copy | Kopieren
+ui.copied | Kopiert
+ui.selected | Markiert
+ui.done | Erledigt
+ui.stepDone | Schritt {n} erledigt
+ui.play | Tour abspielen
+ui.pause | Tour anhalten
+ui.intro.head | Fünf Ebenen bis zur *Festplatte*.
+ui.intro.body | Die Festplatte deines PCs wird erst auf der letzten gelöscht. Folge der Tour oder wähle eine Ebene.
+ui.layers.1.title | USB-Stick
+ui.layers.1.head | Es beginnt mit einem *USB-Stick*.
+ui.layers.1.body | Du schreibst das offizielle Gentoo-LiveGUI-Image auf einen Stick und startest den PC davon.
+ui.layers.1.metric | Schritte 1 bis 5
+ui.layers.2.title | Live-System
+ui.layers.2.head | Gentoo läuft im *Speicher*.
+ui.layers.2.body | Du bekommst einen KDE-Plasma-Desktop zum Arbeiten. Ein Neustart löscht alles, was du hinzufügst.
+ui.layers.2.metric | Schritte 6 bis 9
+ui.layers.3.title | Das Skript
+ui.layers.3.head | Das Skript ergänzt den *Installer*.
+ui.layers.3.body | Es installiert Calamares, passt die Einstellungen an und schaltet alten Swap aus.
+ui.layers.3.metric | Etwa 20 Minuten auf unserem Test-PC
+ui.layers.4.title | Calamares
+ui.layers.4.head | Du wählst in einem *Fenster*.
+ui.layers.4.body | Wähle Live CD (unsafe), die richtige Festplatte und deinen Benutzernamen. Prüfe dann die Seite Summary.
+ui.layers.4.metric | Schritte 13 bis 16
+ui.layers.5.title | Deine Festplatte
+ui.layers.5.head | Erst jetzt wird *gelöscht*.
+ui.layers.5.body | Install Now löscht die gewählte Festplatte und kopiert das Live-System darauf. Ein funktionierendes Ergebnis haben wir noch nicht bestätigt.
+ui.layers.5.metric | Schritt 17

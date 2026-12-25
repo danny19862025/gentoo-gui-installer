@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gentoo GUI Installer：分步安装指南</title>
+  <meta name="description" content="安装带 KDE Plasma 和二进制软件包的 Gentoo。这个非官方脚本为正在运行的 Gentoo LiveGUI 添加 Calamares 图形安装程序，并附有 19 步指南，从空白 U 盘一直到首次登录。">
+  <meta name="theme-color" content="#090A0D">
+  <meta property="og:title" content="Gentoo GUI Installer">
+  <meta property="og:description" content="带 KDE Plasma 和二进制软件包的 Gentoo，在窗口中完成安装。共 19 步。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danny19862025.github.io/gentoo-gui-installer/zh/">
+  <link rel="canonical" href="https://danny19862025.github.io/gentoo-gui-installer/zh/">
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/gentoo-gui-installer/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/gentoo-gui-installer/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/gentoo-gui-installer/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/gentoo-gui-installer/de/">
+  <link rel="alternate" hreflang="pt" href="https://danny19862025.github.io/gentoo-gui-installer/pt/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/gentoo-gui-installer/fa/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/gentoo-gui-installer/ar/">
+  <link rel="alternate" hreflang="zh" href="https://danny19862025.github.io/gentoo-gui-installer/zh/">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../stack.css">
+  <link rel="stylesheet" href="../motion.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="brand">
+      <a href="https://www.gentoo.org/" class="brand-logo"><img src="../assets/gentoo-signet.svg" alt="Gentoo 网站"></a>
+      <a href="#top">Gentoo GUI Installer</a>
+    </div>
+    <div class="nav-links">
+      <a href="#layers">工作原理</a>
+      <a href="#guide">指南</a>
+      <a href="#results">测试结果</a>
+      <a href="#help">疑难解答</a>
+      <a href="https://github.com/danny19862025/gentoo-gui-installer">GitHub</a>
+    </div>
+    <details class="lang">
+      <summary aria-label="语言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">简体中文</span></summary>
+      <ul>
+        <li><a href="../" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../pt/" lang="pt" hreflang="pt">Português</a></li>
+        <li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li>
+        <li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li>
+        <li><a href="../zh/" lang="zh" hreflang="zh" aria-current="true">简体中文</a></li>
+      </ul>
+    </details>
+    <a href="#part-1" class="btn btn-primary btn-nav">开始</a>
+  </nav>
+
+  <main id="main">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>点几下鼠标<br><span>就能安装 Gentoo。</span></h1>
+        <p class="lede">Gentoo LiveGUI U 盘可以启动到 KDE Plasma，但不带安装程序。这个脚本为它添加 Calamares，让您在窗口中安装，而不必逐条输入命令。它的目标是安装<strong>带 KDE Plasma 的 Gentoo</strong>，并尽可能使用 Gentoo 预编译的<strong>二进制软件包</strong>。</p>
+        <div class="cta-row">
+          <a href="#part-1" class="btn btn-primary">开始这 19 步</a>
+          <a href="https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip" class="btn btn-ghost">下载仓库</a>
+        </div>
+        <p class="danger-line"><strong>安装会清除您选择的硬盘。</strong>请先备份所有想保留的内容。</p>
+      </div>
+      <div class="scene">
+        <div class="term" role="img" aria-label="终端显示脚本的进度信息，最后出现 Ready">
+          <div class="term-bar">Konsole</div>
+          <pre aria-hidden="true"><b>$</b> sudo bash ~/Downloads/start-gui-installer.sh
+
+<i>&gt;&gt;&gt;</i> Downloading Gentoo's package list
+<i>&gt;&gt;&gt;</i> Installing Calamares (it has to be
+    compiled, so this takes a while)
+<i>&gt;&gt;&gt;</i> Applying settings
+<i>&gt;&gt;&gt;</i> Turning off swap
+<i>&gt;&gt;&gt;</i> Ready. Open 'Install Gentoo' from the
+    application menu.</pre>
+        </div>
+        <figure class="scene-photo">
+          <img src="../assets/select-stage.webp" width="1333" height="768" alt="安装程序的 Select Stage 页面，已选择 Live CD (unsafe)">
+        </figure>
+      </div>
+    </header>
+
+    <dl class="specs">
+      <div><dt>电脑</dt><dd>amd64，以 UEFI 模式启动</dd></div>
+      <div><dt>内存</dt><dd>8 GB 或更多</dd></div>
+      <div><dt>需要准备</dt><dd>一个 8 GB 的 U 盘和网络连接</dd></div>
+      <div><dt>安装内容</dt><dd>KDE Plasma 和二进制软件包</dd></div>
+    </dl>
+
+    <section class="sf" id="layers" aria-label="五个层次，从 U 盘到您的硬盘">
+      <div class="panel">
+        <div class="slot"></div>
+        <div class="list">
+          <span class="rail" aria-hidden="true"></span>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="cap" aria-hidden="true"></span>
+          <ol></ol>
+        </div>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage">
+          <svg class="grain" aria-hidden="true">
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.7 0"/>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#grain)"/>
+          </svg>
+          <div class="glow" aria-hidden="true"></div>
+          <canvas role="img" aria-label="五层分解图：U 盘、Live 系统、脚本、Calamares、您的硬盘"></canvas>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bars-row"><ol></ol></div>
+        <div class="now" aria-hidden="true"><span class="n mono"></span><span class="t"></span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <div class="section-head">
+        <h2>在最后一次点击之前，您的硬盘是安全的。</h2>
+        <p class="lede">脚本在 Live 系统的内存中运行。只有当您在安装程序中点击 Install Now 时，才会开始清除硬盘。</p>
+      </div>
+      <figure class="flow" tabindex="0">
+        <svg viewBox="0 0 1080 250" role="img" aria-labelledby="flowTitle">
+          <title id="flowTitle">从 U 盘启动，运行脚本，选择设置，然后 Install Now 清除硬盘，最后首次启动。</title>
+          <path class="f-line" d="M90 92H700"/><path class="f-line f-hot" d="M700 92H990"/>
+          <g class="f-node"><circle cx="90" cy="92" r="38"/><path d="M80 78h20v10H80zM76 88h28v20H76z"/></g>
+          <g class="f-node"><circle cx="290" cy="92" r="38"/><path d="m276 82 10 10-10 10M291 103h14"/></g>
+          <g class="f-node"><circle cx="490" cy="92" r="38"/><path d="M474 78h32v28h-32zM474 86h32M481 96h9"/></g>
+          <g class="f-node f-warn"><circle cx="700" cy="92" r="38"/><path d="M684 82c0-8 32-8 32 0v20c0 8-32 8-32 0zM684 82c0 8 32 8 32 0"/></g>
+          <g class="f-node"><circle cx="990" cy="92" r="38"/><path d="M972 78h36v23h-36zM984 109h12"/></g>
+          <g class="f-label"><text x="90" y="162">从 U 盘启动</text><text x="290" y="162">运行脚本</text><text x="490" y="162">选择设置</text><text x="700" y="162">Install Now</text><text x="990" y="162">首次启动</text></g>
+          <g class="f-sub"><text x="90" y="186">第 1 至 5 步</text><text x="290" y="186">第 6 至 12 步</text><text x="490" y="186">第 13 至 16 步</text><text class="f-warn-text" x="700" y="186">第 17 步清除硬盘</text><text x="990" y="186">第 18 和 19 步</text></g>
+        </svg>
+        <figcaption>如果在第 17 步之前重启，Live 系统中的内容会丢失。您需要从第 4 步重新用 U 盘启动，再次下载并运行脚本。</figcaption>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="guide">
+      <div class="section-head">
+        <h2>从空白 U 盘到首次登录。</h2>
+        <p class="lede">操作电脑时，可以在手机上打开本页面。勾选记录只保存在当前浏览器中。</p>
+      </div>
+      <div class="guide">
+        <aside class="toc" aria-label="指南各部分">
+          <a href="#part-1"><span>1</span>制作 U 盘</a>
+          <a href="#part-2"><span>2</span>从 U 盘启动</a>
+          <a href="#part-3"><span>3</span>终端命令</a>
+          <a href="#part-4"><span>4</span>安装程序</a>
+          <a href="#part-5"><span>5</span>首次启动</a>
+          <div class="progress" id="progress" hidden>
+            <p>已完成 <strong id="progressCount">0</strong> / 19</p>
+            <progress id="progressBar" max="19" value="0" aria-label="已完成的步骤"></progress>
+            <button type="button" id="progressReset">清除勾选</button>
+          </div>
+        </aside>
+
+        <div class="parts">
+          <section class="part" id="part-1">
+            <h3>第 1 部分：制作 U 盘</h3>
+            <p class="part-note">请在另一台电脑上操作。</p>
+            <ol start="1">
+              <li id="step-1" value="1"><h4>下载 LiveGUI ISO</h4><p>打开 <a href="https://distfiles.gentoo.org/releases/amd64/autobuilds/current-livegui-amd64/">Gentoo 的 LiveGUI 文件夹</a>，选择以 <code>livegui-amd64</code> 开头、以 <code>.iso</code> 结尾的最新文件。Gentoo 的主下载页面没有提到 LiveGUI。minimal 安装镜像不能用于此脚本。</p></li>
+              <li id="step-2" value="2"><h4>写入 U 盘</h4><p><strong>这会清除 U 盘中的内容。</strong></p>
+                <h5>在 Windows 上</h5>
+                <p>使用 Rufus 的 <strong>DD Image</strong> 模式。如果之后 Windows 提示格式化 U 盘，请点击 <strong>Cancel</strong>（取消）。</p>
+                <h5>在 Linux 上</h5>
+                <p>先找到 U 盘：</p>
+                <pre><code>lsblk -o NAME,SIZE,TRAN,MODEL</code></pre>
+                <p>然后写入，把 <code>sdX</code> 换成它的名称。</p>
+                <pre><code>sudo dd if=~/Downloads/YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress</code></pre>
+                <p class="note warn">名称写错会清除错误的硬盘。</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-2">
+            <h3>第 2 部分：从 Gentoo U 盘启动</h3>
+            <ol start="3">
+              <li id="step-3" value="3"><h4>关闭 Secure Boot</h4><p>可以在 BIOS 设置中找到。</p></li>
+              <li id="step-4" value="4"><h4>选择 UEFI 条目</h4><p>打开启动菜单，选择 U 盘的 <code>UEFI:</code> 条目。我们的华硕电脑使用 F8 键打开该菜单，其他品牌的按键不同。</p>
+                <figure class="mock">
+                  <div class="mock-boot" role="img" aria-label="启动菜单，以 UEFI: 开头的条目处于选中状态">
+                    <p>Please select boot device</p>
+                    <ul><li>Internal disk</li><li>USB stick</li><li class="on">UEFI: USB stick</li></ul>
+                  </div>
+                  <figcaption>这是示意图，不是截图。您的菜单会有所不同。</figcaption>
+                </figure></li>
+              <li id="step-5" value="5"><h4>连接网络</h4><p>连接 Wi-Fi 或插上网线，然后打开 Konsole。</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-3">
+            <h3>第 3 部分：终端命令</h3>
+            <ol start="6">
+              <li id="step-6" value="6"><h4>检查 UEFI 模式</h4><p>应该会列出一些文件：</p><pre><code>ls /sys/firmware/efi</code></pre></li>
+              <li id="step-7" value="7"><h4>检查网络</h4><p>查找 <code>0% packet loss</code>：</p><pre><code>ping -c 3 gentoo.org</code></pre></li>
+              <li id="step-8" value="8"><h4>下载脚本</h4><p>直接从 GitHub 仓库下载：</p><pre><code>mkdir -p ~/Downloads
+curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com/danny19862025/gentoo-gui-installer/main/gui-installer/start-gui-installer.sh</code></pre>
+                <p>如果想要整个仓库，请<a href="https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip">下载 ZIP</a> 并解压，然后把 <code>gui-installer</code> 文件夹中的 <code>start-gui-installer.sh</code> 复制到 <code>~/Downloads</code>。</p></li>
+              <li id="step-9" value="9"><h4>检查下载的文件</h4><p>必须显示 <code>OK</code>：</p><pre><code>echo "aaf92b4bc1bfa272b56fd8c88e6c524f63600832b5879524cffe03357b4fa50b  $HOME/Downloads/start-gui-installer.sh" | sha256sum -c</code></pre></li>
+              <li id="step-10" value="10"><h4>运行脚本</h4><p>运行脚本并等待出现 <strong>Ready</strong>。在我们的测试电脑上大约用了 20 分钟。</p><pre><code>sudo bash ~/Downloads/start-gui-installer.sh</code></pre></li>
+              <li id="step-11" value="11"><h4>确认旧的 swap 已关闭</h4><p>脚本也会尝试关闭它。如果 swap 仍在使用，之后可能看不到 <strong>Erase disk</strong>。</p><pre><code>sudo swapoff -a</code></pre></li>
+              <li id="step-12" value="12"><h4>找到您的硬盘</h4><p>记下它的名称，并确认 <code>MOUNTPOINTS</code> 一栏为空。SATA 硬盘的名称类似 <code>sda</code>，NVMe 硬盘的名称类似 <code>nvme0n1</code>。</p><pre><code>lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS</code></pre></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-4">
+            <h3>第 4 部分：安装程序</h3>
+            <ol start="13">
+              <li id="step-13" value="13"><h4>打开 Install Gentoo</h4><p>它在应用程序菜单中。设置您的位置和键盘。</p></li>
+              <li id="step-14" value="14" class="key-step"><h4>选择 Live CD (unsafe)</h4><p>这一步很容易选错。在 <strong>Select Stage</strong> 页面打开 <strong>Select Architecture</strong>，选择列表中最后一项 <strong>Live CD (unsafe)</strong>。<strong>Mirror Link</strong> 请留空，其中显示的地址只是提示。</p>
+                <figure class="photo">
+                  <img src="../assets/select-stage.webp" width="1333" height="768" loading="lazy" alt="Select Stage 页面的示意图。Select Architecture 设为 Live CD (unsafe)。下方显示 Selected: livecd 和 Status: LiveCD mode。">
+                  <figcaption>此图由 AI 根据我们测试电脑的照片重绘，您的窗口会略有不同，但必须显示 <strong>Selected: livecd</strong> 和 <strong>Status: LiveCD mode</strong>。</figcaption>
+                </figure>
+                <div class="compare">
+                  <div class="good"><h5><span class="yes">选这个：</span>Live CD (unsafe)</h5><p>复制您正在运行的 KDE 系统。出现“unsafe”字样是正常的。</p></div>
+                  <div class="bad"><h5><span class="no">不要选：</span>amd64</h5><p>即使您的电脑是 amd64，它也只会下载一个没有桌面、没有 sudo 的基本系统。</p></div>
+                </div></li>
+              <li id="step-15" value="15"><h4>选择正确的硬盘</h4><p>在 <strong>Partitions</strong> 页面选择您在第 12 步记下的硬盘。然后选择 <strong>Erase disk</strong> 和 <strong>Swap (no Hibernate)</strong>。不要启用加密。</p>
+                <figure class="mock">
+                  <div class="mock-win" role="img" aria-label="Partitions 页面：已选硬盘，选中 Erase disk 和 Swap (no Hibernate)，未勾选加密">
+                    <p class="field"><span>Storage device</span><b>第 12 步记下的硬盘</b></p>
+                    <p class="radio on">Erase disk</p>
+                    <p class="field"><span>Swap</span><b>Swap (no Hibernate)</b></p>
+                    <p class="tick">Encrypt system</p>
+                  </div>
+                  <figcaption>这是示意图，不是截图，用来说明需要选择的选项。</figcaption>
+                </figure></li>
+              <li id="step-16" value="16"><h4>创建用户</h4><p>输入您的姓名和密码。不要使用 <code>gentoo</code> 作为用户名，因为该账户会被删除。</p></li>
+              <li id="step-17" value="17"><h4>检查 Summary，然后点击 Install Now</h4><p>阅读 <strong>Summary</strong> 页面，最后核对一次硬盘名称。</p><p class="note warn">Install Now 会清除硬盘。</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-5">
+            <h3>第 5 部分：首次启动</h3>
+            <ol start="18">
+              <li id="step-18" value="18"><h4>重启</h4><p>完成后重启，拔下 U 盘并登录。</p></li>
+              <li id="step-19" value="19"><h4>检查 sudo</h4><p>它应该询问您的密码，然后输出 <code>root</code>：</p><pre><code>sudo -k; sudo whoami</code></pre></li>
+            </ol>
+            <p class="note">如果安装失败，请先不要重启。先拍下错误信息，因为重启后必须从<a href="#step-4">第 4 步</a>重新用 U 盘启动。</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="results">
+      <div class="section-head">
+        <h2>目前的测试情况。</h2>
+        <p class="lede">一台电脑：Intel i5-6400T、15 GB 内存、Intel HD 530、240 GB WD SATA SSD，使用 <code>livegui-amd64-20261220T170102Z</code>。脚本运行了两次，两次都到达“Ready”。</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="安装结果">
+        <table>
+          <thead><tr><th scope="col">安装</th><th scope="col">Stage</th><th scope="col">结果</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>选错 stage，不是 Live CD</td><td>失败：<code>sed: can't read /etc/sudoers</code></td></tr>
+            <tr><td>2</td><td>同上，使用临时解决办法</td><td>只能启动到文本模式：没有 KDE，没有 sudo，root 密码不可用</td></tr>
+            <tr><td>3</td><td>amd64 stage3</td><td>失败，错误与第 1 次安装相同</td></tr>
+            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>未确认</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">这些测试使用的是较早版本的脚本。选错 stage 的提示、自动关闭 swap 和新的屏幕说明尚未在 LiveGUI U 盘上运行过。加密、双系统和其他硬件均未测试。</p>
+    </section>
+
+    <section class="section wrap" id="help">
+      <div class="section-head"><h2>如果出现问题。</h2></div>
+      <div class="faq">
+        <details><summary>"Wrong stage selected" 或 "can't read /etc/sudoers"</summary><p>没有选择 Live CD。重新启动安装程序，按照<a href="#step-14">第 14 步</a>选择 <strong>Live CD (unsafe)</strong>。出现此消息时，硬盘已经被清除。</p></details>
+        <details><summary>启动后只有文本登录，没有桌面</summary><p>原因相同。请选择 <strong>Live CD (unsafe)</strong> 重新安装。</p></details>
+        <details><summary>看不到 "Erase disk"</summary><p>取消安装程序，运行 <code>sudo swapoff -a</code>，然后重新打开。</p></details>
+        <details><summary>重启后脚本不见了</summary><p>Live 系统在内存中运行。请从<a href="#step-8">第 8 步</a>重新下载。</p></details>
+        <details><summary>启动菜单中没有 U 盘</summary><p>我们的 U 盘主 GPT 已损坏。原因尚未证实，我们怀疑是 Windows 修改了它。请将 U 盘与 ISO 旁边发布的 <code>.sha256</code> 文件进行比较，并把 <code>ISO_SIZE</code> 换成 ISO 的字节大小。如果不一致，请重新写入镜像。</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
+        <details><summary>gentoo-install.sh 是什么？</summary><p>它是同一仓库中另一个独立的文本安装程序。<strong>它会清除您选择的硬盘，并且尚未经过测试。</strong></p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>基于 <a href="https://www.gentoo.org/">Gentoo Linux</a>、<a href="https://calamares.io/">Calamares</a>、StefanCristian 的 <a href="https://github.com/StefanCristian/calamares-gentoo-livecd">calamares-gentoo-livecd</a> 以及 TableFlipper9 的 <a href="https://github.com/TableFlipper9/calamares">Calamares Gentoo 补丁</a>。分层视图改编自 InstaLanding.ai 的 <a href="https://instalanding.ai/components/agent-layer-stack">Agent Layer Stack</a>（MIT）。</p>
+    <p>非官方项目，与 Gentoo 没有关联，也未获得其认可。Gentoo 是 Gentoo Foundation, Inc. 的商标。Gentoo 徽标版权归 Gentoo Foundation 和 Lennart Andre Rolland 所有，按 <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a> 许可未经修改使用。其他内容：<a href="https://github.com/danny19862025/gentoo-gui-installer/blob/main/LICENSE">MIT 许可证</a>。</p>
+  </footer>
+  <script type="application/json" id="ui-text">
+{
+ "copy": "复制",
+ "copied": "已复制",
+ "selected": "已选中",
+ "done": "完成",
+ "stepDone": "第 {n} 步已完成",
+ "play": "播放演示",
+ "pause": "暂停演示",
+ "intro": {
+  "head": "五个层次，直到您的*硬盘*。",
+  "body": "直到最后一层，您电脑的硬盘才会被清除。跟随演示，或选择一个层次。"
+ },
+ "layers": [
+  {
+   "title": "U 盘",
+   "head": "一切从 *U 盘*开始。",
+   "body": "把官方 Gentoo LiveGUI 镜像写入 U 盘，然后用它启动电脑。",
+   "metric": "第 1 至 5 步"
+  },
+  {
+   "title": "Live 系统",
+   "head": "Gentoo 在*内存*中运行。",
+   "body": "您会得到一个可用的 KDE Plasma 桌面。重启会清除您添加的所有内容。",
+   "metric": "第 6 至 9 步"
+  },
+  {
+   "title": "脚本",
+   "head": "脚本添加*安装程序*。",
+   "body": "它会安装 Calamares、调整设置并关闭旧的 swap。",
+   "metric": "在我们的测试电脑上约 20 分钟"
+  },
+  {
+   "title": "Calamares",
+   "head": "您在*窗口*中选择。",
+   "body": "选择 Live CD (unsafe)、正确的硬盘和您的用户名，然后检查 Summary 页面。",
+   "metric": "第 13 至 16 步"
+  },
+  {
+   "title": "您的硬盘",
+   "head": "直到此时硬盘才会被*清除*。",
+   "body": "Install Now 会清除您选择的硬盘，并把 Live 系统复制到上面。我们尚未确认可正常使用的结果。",
+   "metric": "第 17 步"
+  }
+ ]
+}
+  </script>
+  <script src="../app.js"></script>
+  <script src="../stack.js"></script>
+  <script src="../motion.js"></script>
+</body>
+</html>

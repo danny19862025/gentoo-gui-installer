@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gentoo GUI Installer: guia de instalação passo a passo</title>
+  <meta name="description" content="Instale o Gentoo com KDE Plasma e pacotes binários. Um script não oficial que adiciona o instalador gráfico Calamares a um Gentoo LiveGUI em execução, com um guia de 19 passos, do pendrive vazio ao primeiro login.">
+  <meta name="theme-color" content="#090A0D">
+  <meta property="og:title" content="Gentoo GUI Installer">
+  <meta property="og:description" content="Gentoo com KDE Plasma e pacotes binários, instalado por uma janela. Um guia de 19 passos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danny19862025.github.io/gentoo-gui-installer/pt/">
+  <link rel="canonical" href="https://danny19862025.github.io/gentoo-gui-installer/pt/">
+  <link rel="alternate" hreflang="en" href="https://danny19862025.github.io/gentoo-gui-installer/">
+  <link rel="alternate" hreflang="es" href="https://danny19862025.github.io/gentoo-gui-installer/es/">
+  <link rel="alternate" hreflang="fr" href="https://danny19862025.github.io/gentoo-gui-installer/fr/">
+  <link rel="alternate" hreflang="de" href="https://danny19862025.github.io/gentoo-gui-installer/de/">
+  <link rel="alternate" hreflang="pt" href="https://danny19862025.github.io/gentoo-gui-installer/pt/">
+  <link rel="alternate" hreflang="fa" href="https://danny19862025.github.io/gentoo-gui-installer/fa/">
+  <link rel="alternate" hreflang="ar" href="https://danny19862025.github.io/gentoo-gui-installer/ar/">
+  <link rel="alternate" hreflang="zh" href="https://danny19862025.github.io/gentoo-gui-installer/zh/">
+  <link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../stack.css">
+  <link rel="stylesheet" href="../motion.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="brand">
+      <a href="https://www.gentoo.org/" class="brand-logo"><img src="../assets/gentoo-signet.svg" alt="Site do Gentoo"></a>
+      <a href="#top">Gentoo GUI Installer</a>
+    </div>
+    <div class="nav-links">
+      <a href="#layers">Como funciona</a>
+      <a href="#guide">Guia</a>
+      <a href="#results">Testes</a>
+      <a href="#help">Problemas</a>
+      <a href="https://github.com/danny19862025/gentoo-gui-installer">GitHub</a>
+    </div>
+    <details class="lang">
+      <summary aria-label="Idioma"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></svg><span class="lang-name">Português</span></summary>
+      <ul>
+        <li><a href="../" lang="en" hreflang="en">English</a></li>
+        <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+        <li><a href="../fr/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+        <li><a href="../pt/" lang="pt" hreflang="pt" aria-current="true">Português</a></li>
+        <li><a href="../fa/" lang="fa" hreflang="fa">فارسی</a></li>
+        <li><a href="../ar/" lang="ar" hreflang="ar">العربية</a></li>
+        <li><a href="../zh/" lang="zh" hreflang="zh">简体中文</a></li>
+      </ul>
+    </details>
+    <a href="#part-1" class="btn btn-primary btn-nav">Começar</a>
+  </nav>
+
+  <main id="main">
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>Instale o Gentoo<br><span>com alguns cliques.</span></h1>
+        <p class="lede">O pendrive Gentoo LiveGUI inicia o KDE Plasma, mas não traz um instalador. Este script adiciona o Calamares para você instalar por uma janela, em vez de digitar cada passo. Ele foi feito para configurar o <strong>Gentoo com KDE Plasma</strong>, usando os <strong>pacotes binários</strong> prontos do Gentoo quando disponíveis.</p>
+        <div class="cta-row">
+          <a href="#part-1" class="btn btn-primary">Começar os 19 passos</a>
+          <a href="https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip" class="btn btn-ghost">Baixar o repositório</a>
+        </div>
+        <p class="danger-line"><strong>A instalação apaga o disco que você escolher.</strong> Antes, faça backup de tudo o que quiser manter.</p>
+      </div>
+      <div class="scene">
+        <div class="term" role="img" aria-label="Terminal com as mensagens de progresso do script, terminando em Ready">
+          <div class="term-bar">Konsole</div>
+          <pre aria-hidden="true"><b>$</b> sudo bash ~/Downloads/start-gui-installer.sh
+
+<i>&gt;&gt;&gt;</i> Downloading Gentoo's package list
+<i>&gt;&gt;&gt;</i> Installing Calamares (it has to be
+    compiled, so this takes a while)
+<i>&gt;&gt;&gt;</i> Applying settings
+<i>&gt;&gt;&gt;</i> Turning off swap
+<i>&gt;&gt;&gt;</i> Ready. Open 'Install Gentoo' from the
+    application menu.</pre>
+        </div>
+        <figure class="scene-photo">
+          <img src="../assets/select-stage.webp" width="1333" height="768" alt="Página Select Stage do instalador com Live CD (unsafe) escolhido">
+        </figure>
+      </div>
+    </header>
+
+    <dl class="specs">
+      <div><dt>PC</dt><dd>amd64, iniciado em modo UEFI</dd></div>
+      <div><dt>Memória</dt><dd>8 GB de RAM ou mais</dd></div>
+      <div><dt>Você precisa de</dt><dd>Um pendrive de 8 GB e internet</dd></div>
+      <div><dt>Configura</dt><dd>KDE Plasma e pacotes binários</dd></div>
+    </dl>
+
+    <section class="sf" id="layers" aria-label="Cinco camadas, do pendrive ao seu disco">
+      <div class="panel">
+        <div class="slot"></div>
+        <div class="list">
+          <span class="rail" aria-hidden="true"></span>
+          <span class="fill" aria-hidden="true"></span>
+          <span class="cap" aria-hidden="true"></span>
+          <ol></ol>
+        </div>
+      </div>
+      <div class="stage-wrap">
+        <div class="stage">
+          <svg class="grain" aria-hidden="true">
+            <filter id="grain" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+              <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.7 0"/>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#grain)"/>
+          </svg>
+          <div class="glow" aria-hidden="true"></div>
+          <canvas role="img" aria-label="Vista em camadas: pendrive, sistema live, o script, Calamares, seu disco"></canvas>
+        </div>
+      </div>
+      <div class="bars">
+        <div class="bars-row"><ol></ol></div>
+        <div class="now" aria-hidden="true"><span class="n mono"></span><span class="t"></span></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <div class="section-head">
+        <h2>Seu disco está seguro até um clique.</h2>
+        <p class="lede">O script trabalha na memória do sistema live. O disco só começa a ser apagado quando você clica em Install Now no instalador.</p>
+      </div>
+      <figure class="flow" tabindex="0">
+        <svg viewBox="0 0 1080 250" role="img" aria-labelledby="flowTitle">
+          <title id="flowTitle">Inicie pelo pendrive, execute o script, escolha as configurações; depois o Install Now apaga o disco e vem a primeira inicialização.</title>
+          <path class="f-line" d="M90 92H700"/><path class="f-line f-hot" d="M700 92H990"/>
+          <g class="f-node"><circle cx="90" cy="92" r="38"/><path d="M80 78h20v10H80zM76 88h28v20H76z"/></g>
+          <g class="f-node"><circle cx="290" cy="92" r="38"/><path d="m276 82 10 10-10 10M291 103h14"/></g>
+          <g class="f-node"><circle cx="490" cy="92" r="38"/><path d="M474 78h32v28h-32zM474 86h32M481 96h9"/></g>
+          <g class="f-node f-warn"><circle cx="700" cy="92" r="38"/><path d="M684 82c0-8 32-8 32 0v20c0 8-32 8-32 0zM684 82c0 8 32 8 32 0"/></g>
+          <g class="f-node"><circle cx="990" cy="92" r="38"/><path d="M972 78h36v23h-36zM984 109h12"/></g>
+          <g class="f-label"><text x="90" y="162">Iniciar pelo pendrive</text><text x="290" y="162">Executar o script</text><text x="490" y="162">Escolher opções</text><text x="700" y="162">Install Now</text><text x="990" y="162">Primeiro início</text></g>
+          <g class="f-sub"><text x="90" y="186">passos 1 a 5</text><text x="290" y="186">passos 6 a 12</text><text x="490" y="186">passos 13 a 16</text><text class="f-warn-text" x="700" y="186">o passo 17 apaga o disco</text><text x="990" y="186">passos 18 e 19</text></g>
+        </svg>
+        <figcaption>Reiniciar antes do passo 17 limpa o sistema live. Você teria que iniciar pelo pendrive de novo, a partir do passo 4, e baixar e executar o script outra vez.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="guide">
+      <div class="section-head">
+        <h2>De um pendrive vazio ao primeiro login.</h2>
+        <p class="lede">Abra esta página no celular enquanto trabalha no PC. Suas marcações ficam salvas apenas neste navegador.</p>
+      </div>
+      <div class="guide">
+        <aside class="toc" aria-label="Partes do guia">
+          <a href="#part-1"><span>1</span>Criar o pendrive</a>
+          <a href="#part-2"><span>2</span>Iniciar por ele</a>
+          <a href="#part-3"><span>3</span>Comandos do terminal</a>
+          <a href="#part-4"><span>4</span>O instalador</a>
+          <a href="#part-5"><span>5</span>Primeiro início</a>
+          <div class="progress" id="progress" hidden>
+            <p><strong id="progressCount">0</strong> de 19 concluídos</p>
+            <progress id="progressBar" max="19" value="0" aria-label="Passos concluídos"></progress>
+            <button type="button" id="progressReset">Limpar marcações</button>
+          </div>
+        </aside>
+
+        <div class="parts">
+          <section class="part" id="part-1">
+            <h3>Parte 1: Criar o pendrive</h3>
+            <p class="part-note">Faça isto em outro PC.</p>
+            <ol start="1">
+              <li id="step-1" value="1"><h4>Baixe a ISO LiveGUI</h4><p>Abra <a href="https://distfiles.gentoo.org/releases/amd64/autobuilds/current-livegui-amd64/">a pasta LiveGUI do Gentoo</a> e escolha o arquivo mais recente que começa com <code>livegui-amd64</code> e termina em <code>.iso</code>. A página principal de downloads do Gentoo não menciona o LiveGUI. A imagem de instalação mínima não funciona com este script.</p></li>
+              <li id="step-2" value="2"><h4>Grave no pendrive</h4><p><strong>Isto apaga o pendrive.</strong></p>
+                <h5>No Windows</h5>
+                <p>Use o Rufus no modo <strong>DD Image</strong>. Clique em <strong>Cancel</strong> (Cancelar) se o Windows oferecer para formatar o pendrive depois.</p>
+                <h5>No Linux</h5>
+                <p>Primeiro encontre o pendrive:</p>
+                <pre><code>lsblk -o NAME,SIZE,TRAN,MODEL</code></pre>
+                <p>Depois grave nele, trocando <code>sdX</code> pelo nome dele.</p>
+                <pre><code>sudo dd if=~/Downloads/YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress</code></pre>
+                <p class="note warn">O nome errado apaga o disco errado.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-2">
+            <h3>Parte 2: Iniciar pelo pendrive do Gentoo</h3>
+            <ol start="3">
+              <li id="step-3" value="3"><h4>Desative o Secure Boot</h4><p>Ele fica nas configurações da BIOS.</p></li>
+              <li id="step-4" value="4"><h4>Escolha a entrada UEFI</h4><p>Abra o menu de boot e escolha a entrada <code>UEFI:</code> do pendrive. No nosso PC ASUS, a tecla do menu era F8. Outras marcas usam teclas diferentes.</p>
+                <figure class="mock">
+                  <div class="mock-boot" role="img" aria-label="Menu de boot com a entrada que começa com UEFI: destacada">
+                    <p>Please select boot device</p>
+                    <ul><li>Internal disk</li><li>USB stick</li><li class="on">UEFI: USB stick</li></ul>
+                  </div>
+                  <figcaption>É um desenho, não uma captura de tela. Seu menu será diferente.</figcaption>
+                </figure></li>
+              <li id="step-5" value="5"><h4>Conecte-se à internet</h4><p>Conecte-se ao Wi-Fi ou ligue um cabo e abra o Konsole.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-3">
+            <h3>Parte 3: Comandos do terminal</h3>
+            <ol start="6">
+              <li id="step-6" value="6"><h4>Verifique o modo UEFI</h4><p>Isto deve listar arquivos:</p><pre><code>ls /sys/firmware/efi</code></pre></li>
+              <li id="step-7" value="7"><h4>Verifique a internet</h4><p>Procure por <code>0% packet loss</code>:</p><pre><code>ping -c 3 gentoo.org</code></pre></li>
+              <li id="step-8" value="8"><h4>Baixe o script</h4><p>Isto o baixa direto do repositório no GitHub:</p><pre><code>mkdir -p ~/Downloads
+curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com/danny19862025/gentoo-gui-installer/main/gui-installer/start-gui-installer.sh</code></pre>
+                <p>Se preferir o repositório inteiro, <a href="https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip">baixe o ZIP</a>, extraia e copie <code>start-gui-installer.sh</code> da pasta <code>gui-installer</code> para <code>~/Downloads</code>.</p></li>
+              <li id="step-9" value="9"><h4>Verifique o download</h4><p>Deve aparecer <code>OK</code>:</p><pre><code>echo "aaf92b4bc1bfa272b56fd8c88e6c524f63600832b5879524cffe03357b4fa50b  $HOME/Downloads/start-gui-installer.sh" | sha256sum -c</code></pre></li>
+              <li id="step-10" value="10"><h4>Execute o script</h4><p>Execute o script e espere por <strong>Ready</strong>. No nosso PC de teste levou cerca de 20 minutos.</p><pre><code>sudo bash ~/Downloads/start-gui-installer.sh</code></pre></li>
+              <li id="step-11" value="11"><h4>Confirme que o swap antigo está desligado</h4><p>O script também tenta fazer isso. Se o swap continuar ativo, a opção <strong>Erase disk</strong> pode não aparecer depois.</p><pre><code>sudo swapoff -a</code></pre></li>
+              <li id="step-12" value="12"><h4>Encontre seu disco</h4><p>Anote o nome dele e confira se os <code>MOUNTPOINTS</code> estão vazios. Discos SATA têm nomes como <code>sda</code>. Discos NVMe têm nomes como <code>nvme0n1</code>.</p><pre><code>lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS</code></pre></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-4">
+            <h3>Parte 4: O instalador</h3>
+            <ol start="13">
+              <li id="step-13" value="13"><h4>Abra o Install Gentoo</h4><p>Ele está no menu de aplicativos. Defina sua localização e seu teclado.</p></li>
+              <li id="step-14" value="14" class="key-step"><h4>Escolha Live CD (unsafe)</h4><p>Este é o passo em que é fácil errar. Em <strong>Select Stage</strong>, abra <strong>Select Architecture</strong> e escolha <strong>Live CD (unsafe)</strong>, o último da lista. Deixe <strong>Mirror Link</strong> em branco. O endereço mostrado ali é só uma dica.</p>
+                <figure class="photo">
+                  <img src="../assets/select-stage.webp" width="1333" height="768" loading="lazy" alt="Desenho da página Select Stage. Select Architecture está em Live CD (unsafe). Abaixo: Selected: livecd e Status: LiveCD mode.">
+                  <figcaption>Redesenhado com IA a partir de uma foto do nosso PC de teste, então sua janela será um pouco diferente. Mesmo assim, ela deve mostrar <strong>Selected: livecd</strong> e <strong>Status: LiveCD mode</strong>.</figcaption>
+                </figure>
+                <div class="compare">
+                  <div class="good"><h5><span class="yes">Sim:</span> Live CD (unsafe)</h5><p>Copia o sistema KDE que você está usando agora. O rótulo "unsafe" é normal.</p></div>
+                  <div class="bad"><h5><span class="no">Não:</span> amd64</h5><p>Baixa um sistema básico sem área de trabalho e sem sudo, mesmo que seu PC seja amd64.</p></div>
+                </div></li>
+              <li id="step-15" value="15"><h4>Escolha o disco certo</h4><p>Em <strong>Partitions</strong>, escolha o disco que você anotou no passo 12. Depois escolha <strong>Erase disk</strong> e <strong>Swap (no Hibernate)</strong>. Deixe a criptografia desativada.</p>
+                <figure class="mock">
+                  <div class="mock-win" role="img" aria-label="Página Partitions com um disco escolhido, Erase disk selecionado, Swap (no Hibernate) e a criptografia desmarcada">
+                    <p class="field"><span>Storage device</span><b>Seu disco do passo 12</b></p>
+                    <p class="radio on">Erase disk</p>
+                    <p class="field"><span>Swap</span><b>Swap (no Hibernate)</b></p>
+                    <p class="tick">Encrypt system</p>
+                  </div>
+                  <figcaption>É um desenho, não uma captura de tela. Mostra as escolhas a fazer.</figcaption>
+                </figure></li>
+              <li id="step-16" value="16"><h4>Crie seu usuário</h4><p>Digite seu nome e uma senha. Não use <code>gentoo</code> como nome de usuário, porque essa conta é excluída.</p></li>
+              <li id="step-17" value="17"><h4>Confira o Summary e clique em Install Now</h4><p>Leia a página <strong>Summary</strong> e confira o nome do disco uma última vez.</p><p class="note warn">O Install Now apaga o disco.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-5">
+            <h3>Parte 5: Primeiro início</h3>
+            <ol start="18">
+              <li id="step-18" value="18"><h4>Reinicie</h4><p>Quando terminar, reinicie, retire o pendrive e faça login.</p></li>
+              <li id="step-19" value="19"><h4>Verifique o sudo</h4><p>Ele deve pedir sua senha e depois mostrar <code>root</code>:</p><pre><code>sudo -k; sudo whoami</code></pre></li>
+            </ol>
+            <p class="note">Se a instalação falhar, não reinicie ainda. Primeiro tire uma foto do erro, porque reiniciar significa iniciar pelo pendrive de novo, a partir do <a href="#step-4">passo 4</a>.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="results">
+      <div class="section-head">
+        <h2>O que testamos até agora.</h2>
+        <p class="lede">Um PC: Intel i5-6400T, 15 GB de RAM, Intel HD 530, SSD SATA WD de 240 GB, com <code>livegui-amd64-20261220T170102Z</code>. O script foi executado duas vezes e chegou a "Ready" nas duas.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Resultados das instalações">
+        <table>
+          <thead><tr><th scope="col">Instalação</th><th scope="col">Stage</th><th scope="col">Resultado</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Stage errado, não Live CD</td><td>Falhou: <code>sed: can't read /etc/sudoers</code></td></tr>
+            <tr><td>2</td><td>O mesmo, com uma solução temporária</td><td>Iniciou só em modo texto: sem KDE, sem sudo e sem senha de root válida</td></tr>
+            <tr><td>3</td><td>amd64 stage3</td><td>Falhou com o mesmo erro da instalação 1</td></tr>
+            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>Não confirmado</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Estes testes usaram uma versão anterior do script. O aviso de stage errado, o desligamento automático do swap e as novas instruções na tela ainda não foram executados em um pendrive LiveGUI. Criptografia, dual boot e outros equipamentos não foram testados.</p>
+    </section>
+
+    <section class="section wrap" id="help">
+      <div class="section-head"><h2>Se algo der errado.</h2></div>
+      <div class="faq">
+        <details><summary>"Wrong stage selected" ou "can't read /etc/sudoers"</summary><p>Live CD não foi selecionado. Inicie o instalador de novo e escolha <strong>Live CD (unsafe)</strong>, como no <a href="#step-14">passo 14</a>. Quando esta mensagem aparece, o disco já foi apagado.</p></details>
+        <details><summary>Inicia em um login de texto, sem área de trabalho</summary><p>A causa é a mesma. Instale de novo com <strong>Live CD (unsafe)</strong>.</p></details>
+        <details><summary>"Erase disk" não aparece</summary><p>Cancele o instalador, execute <code>sudo swapoff -a</code> e abra-o de novo.</p></details>
+        <details><summary>O script sumiu depois de reiniciar</summary><p>O sistema live roda na memória. Baixe-o de novo, a partir do <a href="#step-8">passo 8</a>.</p></details>
+        <details><summary>O pendrive não está no menu de boot</summary><p>O nosso estava com a GPT principal corrompida. A causa não foi comprovada, mas suspeitamos que o Windows a alterou. Compare o pendrive com o arquivo <code>.sha256</code> publicado ao lado da ISO, usando o tamanho da ISO em bytes no lugar de <code>ISO_SIZE</code>. Se forem diferentes, grave a imagem de novo.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
+        <details><summary>E o gentoo-install.sh?</summary><p>É um instalador de texto separado, no mesmo repositório. <strong>Ele apaga o disco que você escolher e não foi testado.</strong></p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>Baseado em <a href="https://www.gentoo.org/">Gentoo Linux</a>, <a href="https://calamares.io/">Calamares</a>, <a href="https://github.com/StefanCristian/calamares-gentoo-livecd">calamares-gentoo-livecd</a> de StefanCristian e nos <a href="https://github.com/TableFlipper9/calamares">patches do Gentoo para o Calamares</a> de TableFlipper9. A vista em camadas é adaptada de <a href="https://instalanding.ai/components/agent-layer-stack">Agent Layer Stack</a>, de InstaLanding.ai (MIT).</p>
+    <p>Projeto não oficial, sem afiliação com o Gentoo nem endosso dele. Gentoo é uma marca registrada da Gentoo Foundation, Inc. O logotipo do Gentoo tem copyright de Gentoo Foundation e Lennart Andre Rolland e é usado sem alterações sob <a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>. Todo o resto: <a href="https://github.com/danny19862025/gentoo-gui-installer/blob/main/LICENSE">licença MIT</a>.</p>
+  </footer>
+  <script type="application/json" id="ui-text">
+{
+ "copy": "Copiar",
+ "copied": "Copiado",
+ "selected": "Marcado",
+ "done": "Feito",
+ "stepDone": "Passo {n} concluído",
+ "play": "Iniciar o tour",
+ "pause": "Pausar o tour",
+ "intro": {
+  "head": "Cinco camadas até o seu *disco*.",
+  "body": "O disco do seu PC só é apagado na última. Siga o tour ou escolha uma camada."
+ },
+ "layers": [
+  {
+   "title": "Pendrive",
+   "head": "Tudo começa em um *pendrive*.",
+   "body": "Você grava a imagem oficial Gentoo LiveGUI em um pendrive e inicia o PC por ele.",
+   "metric": "Passos 1 a 5"
+  },
+  {
+   "title": "Sistema live",
+   "head": "O Gentoo roda na *memória*.",
+   "body": "Você tem uma área de trabalho KDE Plasma para usar. Reiniciar apaga tudo o que você adicionar.",
+   "metric": "Passos 6 a 9"
+  },
+  {
+   "title": "O script",
+   "head": "O script adiciona o *instalador*.",
+   "body": "Ele instala o Calamares, ajusta as configurações e desliga o swap antigo.",
+   "metric": "Cerca de 20 minutos no nosso PC de teste"
+  },
+  {
+   "title": "Calamares",
+   "head": "Você escolhe em uma *janela*.",
+   "body": "Escolha Live CD (unsafe), o disco certo e seu nome de usuário. Depois confira a página Summary.",
+   "metric": "Passos 13 a 16"
+  },
+  {
+   "title": "Seu disco",
+   "head": "Só agora o disco é *apagado*.",
+   "body": "O Install Now apaga o disco escolhido e copia o sistema live para ele. Ainda não confirmamos um resultado funcional.",
+   "metric": "Passo 17"
+  }
+ ]
+}
+  </script>
+  <script src="../app.js"></script>
+  <script src="../stack.js"></script>
+  <script src="../motion.js"></script>
+</body>
+</html>

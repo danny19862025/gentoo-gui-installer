@@ -11,6 +11,7 @@
 @keyframes settle { from { opacity: 0; transform: translateY(48px) rotateY(-24deg) rotateX(12deg); } }
 
 @media screen {
+  main { overflow-x: clip; }
   .word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.14em; margin-bottom: -0.14em; }
   .word-mask > span { display: inline-block; }
   .reveal-words .word-mask > span { transform: translateY(115%); transition: transform 800ms var(--ease) calc(var(--i) * 55ms); }

@@ -183,4 +183,4 @@ This is the only PC it has been tested on. Encryption, dual boot and other hardw
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the Gentoo logo in `docs/assets/gentoo-signet.svg`, which is copyright Gentoo Foundation and Lennart Andre Rolland, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/).

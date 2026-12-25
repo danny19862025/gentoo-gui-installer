@@ -101,7 +101,7 @@ This is an unofficial project and is not affiliated with Gentoo.
 
     This step is easy to get wrong. The entry is labelled "(unsafe)", but it is the one you want. Leave **Mirror Link** blank. The page should look like this:
 
-    ![Select Stage page with Live CD (unsafe) chosen, showing Selected: livecd and Status: LiveCD mode](images/select-stage.jpg)
+    ![Select Stage page with Live CD (unsafe) chosen, showing Selected: livecd and Status: LiveCD mode](docs/assets/select-stage.png)
 
 15. On **Partitions**, pick the right disk, then choose **Erase disk** and **Swap (no Hibernate)**. Leave encryption off.
 16. On **Users**, enter your name and password. Don't use `gentoo` as the username, because that account gets deleted.

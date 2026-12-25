@@ -6,6 +6,8 @@ Install Gentoo with a graphical installer, straight from the official LiveGUI US
 
 The LiveGUI USB boots into KDE Plasma but has no installer. This script adds [Calamares](https://calamares.io), using Gentoo's own packages, so you can install from that system by clicking through a few pages.
 
+It's made to set up **Gentoo with KDE Plasma**, using Gentoo's prebuilt **binary packages** where available. That means less compiling, but a few packages still have to be compiled.
+
 > [!WARNING]
 > The installer **erases the disk you choose**. Back up anything you want to keep first.
 > The script itself doesn't change your disks. Erasing starts when you click **Install Now**.
@@ -101,9 +103,9 @@ This is an unofficial project and is not affiliated with Gentoo.
     > Don't choose `amd64`, even though your PC is amd64. That downloads a basic system with no desktop.
     > The page must say **Selected: livecd** and **Status: LiveCD mode** before you continue.
 
-    This step is easy to get wrong. The entry is labelled "(unsafe)", but it is the one you want. Leave **Mirror Link** blank. The page should look like this:
+    This step is easy to get wrong. The entry is labelled "(unsafe)", but it is the one you want. Leave **Mirror Link** blank; the address shown in it is only a hint. This picture is redrawn with AI from a photo of our test PC, so your window will look a little different:
 
-    ![Select Stage page with Live CD (unsafe) chosen, showing Selected: livecd and Status: LiveCD mode](docs/assets/select-stage.png)
+    ![Select Stage page with Live CD (unsafe) chosen, showing Selected: livecd and Status: LiveCD mode](docs/assets/select-stage.webp)
 
 15. On **Partitions**, pick the right disk, then choose **Erase disk** and **Swap (no Hibernate)**. Leave encryption off.
 16. On **Users**, enter your name and password. Don't use `gentoo` as the username, because that account gets deleted.

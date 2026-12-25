@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gentoo GUI Installer: step-by-step install guide</title>
-  <meta name="description" content="An unofficial script that adds the Calamares graphical installer to a running Gentoo LiveGUI USB, with a 19-step guide from an empty USB stick to the first login.">
+  <meta name="description" content="Install Gentoo with KDE Plasma and binary packages. An unofficial script that adds the Calamares graphical installer to a running Gentoo LiveGUI USB, with a 19-step guide from an empty USB stick to the first login.">
   <meta name="theme-color" content="#090A0D">
   <meta property="og:title" content="Gentoo GUI Installer">
-  <meta property="og:description" content="Add a graphical installer to the Gentoo LiveGUI USB. A 19-step guide.">
+  <meta property="og:description" content="Gentoo with KDE Plasma and binary packages, installed from a window. A 19-step guide.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://danny19862025.github.io/gentoo-gui-installer/">
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
@@ -41,7 +41,7 @@
       <div class="hero-copy">
         <p class="meta">Unofficial. MIT licence. Working install not confirmed yet.</p>
         <h1>Click through<br><span>a Gentoo install.</span></h1>
-        <p class="lede">The Gentoo LiveGUI USB boots into KDE Plasma but has no installer. This script adds Calamares to it, so you can install from a window instead of typing every step.</p>
+        <p class="lede">The Gentoo LiveGUI USB boots into KDE Plasma but has no installer. This script adds Calamares to it, so you can install from a window instead of typing every step. It's made to set up <strong>Gentoo with KDE Plasma</strong>, using Gentoo's prebuilt <strong>binary packages</strong> where available.</p>
         <div class="cta-row">
           <a href="#part-1" class="btn btn-primary">Start the 19 steps</a>
           <a href="https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip" class="btn btn-ghost">Download the repo</a>
@@ -62,7 +62,7 @@
     application menu.</pre>
         </div>
         <figure class="scene-photo">
-          <img src="assets/select-stage.png" width="1320" height="760" alt="The installer's Select Stage page with Live CD (unsafe) chosen">
+          <img src="assets/select-stage.webp" width="1333" height="768" alt="The installer's Select Stage page with Live CD (unsafe) chosen">
         </figure>
       </div>
     </header>
@@ -71,7 +71,7 @@
       <div><dt>PC</dt><dd>amd64, booted in UEFI mode</dd></div>
       <div><dt>Memory</dt><dd>8 GB of RAM or more</dd></div>
       <div><dt>Bring</dt><dd>One 8 GB USB stick and internet</dd></div>
-      <div><dt>Script time</dt><dd>About 20 minutes on our i5-6400T</dd></div>
+      <div><dt>Sets up</dt><dd>KDE Plasma and binary packages</dd></div>
     </dl>
 
     <section class="sf" id="layers" aria-label="Five layers, from the USB stick to your disk">
@@ -196,10 +196,10 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
             <h3>Part 4: The installer</h3>
             <ol start="13">
               <li id="step-13" value="13"><h4>Open Install Gentoo</h4><p>It's in the application menu. Set your location and keyboard.</p></li>
-              <li id="step-14" value="14" class="key-step"><h4>Choose Live CD (unsafe)</h4><p>This is the step that's easy to get wrong. On <strong>Select Stage</strong>, open <strong>Select Architecture</strong> and pick <strong>Live CD (unsafe)</strong>, last in the list. Leave <strong>Mirror Link</strong> blank.</p>
+              <li id="step-14" value="14" class="key-step"><h4>Choose Live CD (unsafe)</h4><p>This is the step that's easy to get wrong. On <strong>Select Stage</strong>, open <strong>Select Architecture</strong> and pick <strong>Live CD (unsafe)</strong>, last in the list. Leave <strong>Mirror Link</strong> blank. The address shown in it is only a hint.</p>
                 <figure class="photo">
-                  <img src="assets/select-stage.png" width="1320" height="760" loading="lazy" alt="Select Stage page. Select Architecture is set to Live CD (unsafe). Below it: Selected: livecd, and Status: LiveCD mode.">
-                  <figcaption>Photo from our test PC, straightened and cleaned up. Yours must also say <strong>Selected: livecd</strong> and <strong>Status: LiveCD mode</strong>.</figcaption>
+                  <img src="assets/select-stage.webp" width="1333" height="768" loading="lazy" alt="Drawing of the Select Stage page. Select Architecture is set to Live CD (unsafe). Below it: Selected: livecd, and Status: LiveCD mode.">
+                  <figcaption>Redrawn with AI from a photo of our test PC, so your window will look a little different. It must still say <strong>Selected: livecd</strong> and <strong>Status: LiveCD mode</strong>.</figcaption>
                 </figure>
                 <div class="compare">
                   <div class="good"><h5>Live CD (unsafe)</h5><p>Copies the KDE system you're running now. Its "unsafe" label is expected.</p></div>

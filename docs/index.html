@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gentoo GUI Installer: step-by-step install guide</title>
+  <meta name="description" content="An unofficial script that adds the Calamares graphical installer to a running Gentoo LiveGUI USB, with a 19-step guide from an empty USB stick to the first login.">
+  <meta name="theme-color" content="#090A0D">
+  <meta property="og:title" content="Gentoo GUI Installer">
+  <meta property="og:description" content="Add a graphical installer to the Gentoo LiveGUI USB. A 19-step guide.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danny19862025.github.io/gentoo-gui-installer/">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Primary">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 8.5h16M9 13.5l2.2 2.2 4-4"/></svg>
+      <span>Gentoo GUI Installer</span>
+    </a>
+    <div class="nav-links">
+      <a href="#guide">Guide</a>
+      <a href="#results">Test results</a>
+      <a href="#help">Troubleshooting</a>
+      <a href="https://github.com/danny19862025/gentoo-gui-installer">GitHub</a>
+    </div>
+    <a href="#part-1" class="btn btn-primary btn-nav">Start guide</a>
+  </nav>
+
+  <main id="main">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="meta">Unofficial. MIT licence. Working install not confirmed yet.</p>
+        <h1>Click through<br><span>a Gentoo install.</span></h1>
+        <p class="lede">The Gentoo LiveGUI USB boots into KDE Plasma but has no installer. This script adds Calamares to it, so you can install from a window instead of typing every step.</p>
+        <div class="cta-row">
+          <a href="#part-1" class="btn btn-primary">Start the 19 steps</a>
+          <a href="https://github.com/danny19862025/gentoo-gui-installer/blob/main/gui-installer/start-gui-installer.sh" class="btn btn-ghost">Get the script</a>
+        </div>
+        <p class="danger-line"><strong>Installing erases the disk you choose.</strong> Back up anything you want to keep first.</p>
+      </div>
+      <div class="scene">
+        <div class="term" role="img" aria-label="Terminal showing the script's progress messages, ending with Ready">
+          <div class="term-bar">Konsole</div>
+          <pre aria-hidden="true"><b>$</b> sudo bash ~/Downloads/start-gui-installer.sh
+
+<i>&gt;&gt;&gt;</i> Downloading Gentoo's package list
+<i>&gt;&gt;&gt;</i> Installing Calamares (it has to be
+    compiled, so this takes a while)
+<i>&gt;&gt;&gt;</i> Applying settings
+<i>&gt;&gt;&gt;</i> Turning off swap
+<i>&gt;&gt;&gt;</i> Ready. Open 'Install Gentoo' from the
+    application menu.</pre>
+        </div>
+        <figure class="scene-photo">
+          <img src="assets/select-stage.png" width="1320" height="760" alt="The installer's Select Stage page with Live CD (unsafe) chosen">
+        </figure>
+      </div>
+    </header>
+
+    <dl class="specs">
+      <div><dt>PC</dt><dd>amd64, booted in UEFI mode</dd></div>
+      <div><dt>Memory</dt><dd>8 GB of RAM or more</dd></div>
+      <div><dt>Bring</dt><dd>Two USB sticks and internet</dd></div>
+      <div><dt>Script time</dt><dd>About 20 minutes on our i5-6400T</dd></div>
+    </dl>
+
+    <section class="section wrap" id="how">
+      <div class="section-head">
+        <h2>Your disk is safe until one click.</h2>
+        <p class="lede">The script works in the live system's memory. The erase starts only when you press Install Now in the installer.</p>
+      </div>
+      <figure class="flow" tabindex="0">
+        <svg viewBox="0 0 1080 250" role="img" aria-labelledby="flowTitle">
+          <title id="flowTitle">Boot the USB stick, run the script, choose settings, then Install Now erases the disk, then first start.</title>
+          <path class="f-line" d="M90 92H700"/><path class="f-line f-hot" d="M700 92H990"/>
+          <g class="f-node"><circle cx="90" cy="92" r="38"/><path d="M80 78h20v10H80zM76 88h28v20H76z"/></g>
+          <g class="f-node"><circle cx="290" cy="92" r="38"/><path d="m276 82 10 10-10 10M291 103h14"/></g>
+          <g class="f-node"><circle cx="490" cy="92" r="38"/><path d="M474 78h32v28h-32zM474 86h32M481 96h9"/></g>
+          <g class="f-node f-warn"><circle cx="700" cy="92" r="38"/><path d="M684 82c0-8 32-8 32 0v20c0 8-32 8-32 0zM684 82c0 8 32 8 32 0"/></g>
+          <g class="f-node"><circle cx="990" cy="92" r="38"/><path d="M972 78h36v23h-36zM984 109h12"/></g>
+          <g class="f-label"><text x="90" y="162">Boot the USB stick</text><text x="290" y="162">Run the script</text><text x="490" y="162">Choose settings</text><text x="700" y="162">Install Now</text><text x="990" y="162">First start</text></g>
+          <g class="f-sub"><text x="90" y="186">steps 1 to 5</text><text x="290" y="186">steps 6 to 12</text><text x="490" y="186">steps 13 to 16</text><text class="f-warn-text" x="700" y="186">step 17 erases the disk</text><text x="990" y="186">steps 18 and 19</text></g>
+        </svg>
+        <figcaption>A restart before step 17 clears the live system, so you would copy and run the script again.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section wrap" id="guide">
+      <div class="section-head">
+        <h2>From an empty USB stick to the first login.</h2>
+        <p class="lede">Open this page on your phone while you work at the PC. Your ticks are saved in this browser only.</p>
+      </div>
+      <div class="guide">
+        <aside class="toc" aria-label="Guide parts">
+          <a href="#part-1"><span>1</span>Make the USB stick</a>
+          <a href="#part-2"><span>2</span>Boot it</a>
+          <a href="#part-3"><span>3</span>Terminal commands</a>
+          <a href="#part-4"><span>4</span>The installer</a>
+          <a href="#part-5"><span>5</span>First start</a>
+          <div class="progress" id="progress" hidden>
+            <p><strong id="progressCount">0</strong> of 19 done</p>
+            <progress id="progressBar" max="19" value="0" aria-label="Steps done"></progress>
+            <button type="button" id="progressReset">Clear ticks</button>
+          </div>
+        </aside>
+
+        <div class="parts">
+          <section class="part" id="part-1">
+            <h3>Part 1: Make the USB stick</h3>
+            <p class="part-note">Do this on another PC.</p>
+            <ol start="1">
+              <li id="step-1" value="1"><h4>Download the LiveGUI ISO</h4><p>Get the <strong>LiveGUI</strong> image for amd64 from <a href="https://www.gentoo.org/downloads/">gentoo.org</a>. The minimal install image won't work with this script.</p></li>
+              <li id="step-2" value="2"><h4>Write it to the USB stick</h4><p><strong>This erases the stick.</strong></p>
+                <h5>On Windows</h5>
+                <p>Use Rufus in <strong>DD Image</strong> mode. Click <strong>Cancel</strong> if Windows offers to format the stick afterwards.</p>
+                <h5>On Linux</h5>
+                <p>Find the stick first:</p>
+                <pre><code>lsblk -o NAME,SIZE,TRAN,MODEL</code></pre>
+                <p>Then write to it, replacing <code>sdX</code> with its name.</p>
+                <pre><code>sudo dd if=~/Downloads/YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress</code></pre>
+                <p class="note warn">The wrong name erases the wrong disk.</p></li>
+              <li id="step-3" value="3"><h4>Copy the script to a second stick</h4><p>Download <a href="https://github.com/danny19862025/gentoo-gui-installer/blob/main/gui-installer/start-gui-installer.sh">start-gui-installer.sh</a> with the download button on GitHub, then put it on the second USB stick.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-2">
+            <h3>Part 2: Boot the Gentoo USB stick</h3>
+            <ol start="4">
+              <li id="step-4" value="4"><h4>Pick the UEFI entry</h4><p>Turn off Secure Boot in the BIOS. Then open the boot menu and pick the stick's <code>UEFI:</code> entry. The menu key was F8 on our ASUS PC. Other brands use different keys.</p>
+                <figure class="mock">
+                  <div class="mock-boot" role="img" aria-label="Boot menu with the entry starting UEFI: highlighted">
+                    <p>Please select boot device</p>
+                    <ul><li>Internal disk</li><li>USB stick</li><li class="on">UEFI: USB stick</li></ul>
+                  </div>
+                  <figcaption>Drawing, not a screenshot. Your menu will look different.</figcaption>
+                </figure></li>
+              <li id="step-5" value="5"><h4>Get online</h4><p>Connect to Wi-Fi or plug in a cable, then open Konsole.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-3">
+            <h3>Part 3: Terminal commands</h3>
+            <ol start="6">
+              <li id="step-6" value="6"><h4>Check UEFI mode</h4><p>This should list files:</p><pre><code>ls /sys/firmware/efi</code></pre></li>
+              <li id="step-7" value="7"><h4>Check the internet</h4><p>Look for <code>0% packet loss</code>:</p><pre><code>ping -c 3 gentoo.org</code></pre></li>
+              <li id="step-8" value="8"><h4>Copy the script</h4><p>Open the second stick in the file manager, then run:</p><pre><code>mkdir -p ~/Downloads
+cp /run/media/$USER/*/start-gui-installer.sh ~/Downloads/</code></pre></li>
+              <li id="step-9" value="9"><h4>Check the copy</h4><p>It must say <code>OK</code>:</p><pre><code>echo "aaf92b4bc1bfa272b56fd8c88e6c524f63600832b5879524cffe03357b4fa50b  $HOME/Downloads/start-gui-installer.sh" | sha256sum -c</code></pre></li>
+              <li id="step-10" value="10"><h4>Run the script</h4><p>Eject and unplug the second stick. Then run the script and wait for <strong>Ready</strong>. This took about 20 minutes on our test PC.</p><pre><code>sudo bash ~/Downloads/start-gui-installer.sh</code></pre></li>
+              <li id="step-11" value="11"><h4>Make sure old swap is off</h4><p>The script tries to do this too. If swap stays on, <strong>Erase disk</strong> may be missing later.</p><pre><code>sudo swapoff -a</code></pre></li>
+              <li id="step-12" value="12"><h4>Find your disk</h4><p>Note its name, and check that its <code>MOUNTPOINTS</code> are empty:</p><pre><code>lsblk -o NAME,SIZE,TRAN,MODEL,MOUNTPOINTS</code></pre></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-4">
+            <h3>Part 4: The installer</h3>
+            <ol start="13">
+              <li id="step-13" value="13"><h4>Open Install Gentoo</h4><p>It's in the application menu. Set your location and keyboard.</p></li>
+              <li id="step-14" value="14" class="key-step"><h4>Choose Live CD (unsafe)</h4><p>This is the step that's easy to get wrong. On <strong>Select Stage</strong>, open <strong>Select Architecture</strong> and pick <strong>Live CD (unsafe)</strong>, last in the list. Leave <strong>Mirror Link</strong> blank.</p>
+                <figure class="photo">
+                  <img src="assets/select-stage.png" width="1320" height="760" loading="lazy" alt="Select Stage page. Select Architecture is set to Live CD (unsafe). Below it: Selected: livecd, and Status: LiveCD mode.">
+                  <figcaption>Photo from our test PC, straightened and cleaned up. Yours must also say <strong>Selected: livecd</strong> and <strong>Status: LiveCD mode</strong>.</figcaption>
+                </figure>
+                <div class="compare">
+                  <div class="good"><h5>Live CD (unsafe)</h5><p>Copies the KDE system you're running now. Its "unsafe" label is expected.</p></div>
+                  <div class="bad"><h5>amd64</h5><p>Downloads a basic system with no desktop and no sudo, even though your PC is amd64.</p></div>
+                </div></li>
+              <li id="step-15" value="15"><h4>Pick the right disk</h4><p>On <strong>Partitions</strong>, pick the disk you noted in step 12. Then choose <strong>Erase disk</strong> and <strong>Swap (no Hibernate)</strong>. Leave encryption off.</p>
+                <figure class="mock">
+                  <div class="mock-win" role="img" aria-label="Partitions page with a disk picked, Erase disk selected, Swap (no Hibernate) chosen, and encryption unticked">
+                    <p class="field"><span>Storage device</span><b>Your disk (/dev/sdX)</b></p>
+                    <p class="radio on">Erase disk</p>
+                    <p class="field"><span>Swap</span><b>Swap (no Hibernate)</b></p>
+                    <p class="tick">Encrypt system</p>
+                  </div>
+                  <figcaption>Drawing, not a screenshot. It shows the choices to make.</figcaption>
+                </figure></li>
+              <li id="step-16" value="16"><h4>Create your user</h4><p>Enter your name and a password. Don't use <code>gentoo</code> as the username, because that account gets deleted.</p></li>
+              <li id="step-17" value="17"><h4>Check the Summary, then Install Now</h4><p>Read the <strong>Summary</strong> page and check the disk name one last time.</p><p class="note warn">Install Now erases the disk.</p></li>
+            </ol>
+          </section>
+
+          <section class="part" id="part-5">
+            <h3>Part 5: First start</h3>
+            <ol start="18">
+              <li id="step-18" value="18"><h4>Restart</h4><p>When it's done, restart, unplug the USB stick and log in.</p></li>
+              <li id="step-19" value="19"><h4>Check sudo</h4><p>It should ask for your password, then print <code>root</code>:</p><pre><code>sudo -k; sudo whoami</code></pre></li>
+            </ol>
+            <p class="note">If the install fails, don't restart yet. Take a photo of the error first, because restarting means going back to step 5.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="results">
+      <div class="section-head">
+        <h2>What we have tested so far.</h2>
+        <p class="lede">One PC: Intel i5-6400T, 15 GB RAM, Intel HD 530, 240 GB WD SATA SSD, with <code>livegui-amd64-20261220T170102Z</code>. The script ran twice and reached "Ready" both times.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Install results">
+        <table>
+          <thead><tr><th scope="col">Install</th><th scope="col">Stage</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Wrong stage, not Live CD</td><td>Failed: <code>sed: can't read /etc/sudoers</code></td></tr>
+            <tr><td>2</td><td>Same, with a temporary workaround</td><td>Booted to text only: no KDE, no sudo, no working root password</td></tr>
+            <tr><td>3</td><td>amd64 stage3</td><td>Failed with the same error as install 1</td></tr>
+            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>Not confirmed</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">These tests used an earlier version of the script. The wrong-stage message, automatic swap-off and new on-screen instructions haven't been run on a LiveGUI USB yet. Encryption, dual boot and other hardware are untested.</p>
+    </section>
+
+    <section class="section wrap" id="help">
+      <div class="section-head"><h2>If something goes wrong.</h2></div>
+      <div class="faq">
+        <details><summary>"Wrong stage selected" or "can't read /etc/sudoers"</summary><p>Live CD wasn't selected. Start the installer again and choose <strong>Live CD (unsafe)</strong>, as in <a href="#step-14">step 14</a>. The disk has already been erased by the time this message appears.</p></details>
+        <details><summary>It boots to a text login with no desktop</summary><p>Same cause. Install again with <strong>Live CD (unsafe)</strong>.</p></details>
+        <details><summary>"Erase disk" is missing</summary><p>Cancel the installer, run <code>sudo swapoff -a</code>, then open it again.</p></details>
+        <details><summary>The script is gone after a restart</summary><p>The live system runs in memory. Copy the script over again, from <a href="#step-8">step 8</a>.</p></details>
+        <details><summary>The USB stick isn't in the boot menu</summary><p>Ours had a corrupt primary GPT. The cause isn't proven, but we suspect Windows changed it. Compare the stick with the <code>.sha256</code> file published next to the ISO, using the ISO's size in bytes for <code>ISO_SIZE</code>. If they differ, write the image again.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
+        <details><summary>What about gentoo-install.sh?</summary><p>That's a separate text-based installer in the same repo. <strong>It erases the disk you choose, and it has not been tested.</strong></p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>Built on <a href="https://www.gentoo.org/">Gentoo Linux</a>, <a href="https://calamares.io/">Calamares</a>, <a href="https://github.com/StefanCristian/calamares-gentoo-livecd">calamares-gentoo-livecd</a> by StefanCristian and <a href="https://github.com/TableFlipper9/calamares">Gentoo patches for Calamares</a> by TableFlipper9.</p>
+    <p>Unofficial project, not affiliated with or endorsed by Gentoo. Gentoo is a trademark of the Gentoo Foundation, Inc. <a href="https://github.com/danny19862025/gentoo-gui-installer/blob/main/LICENSE">MIT licence</a>.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

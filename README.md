@@ -40,7 +40,16 @@ This is an unofficial project and is not affiliated with Gentoo.
      sudo dd if=~/Downloads/YOUR-ISO-NAME.iso of=/dev/sdX bs=4M conv=fsync,nocreat status=progress
      ```
 
-3. Copy `gui-installer/start-gui-installer.sh` onto a second USB stick.
+3. Download this repo and copy the script onto a second USB stick.
+
+   - **Windows, or no git:** [download the ZIP](https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip) and extract it. You can also click **Code > Download ZIP** at the top of the GitHub page.
+   - **With git:**
+
+     ```bash
+     git clone https://github.com/danny19862025/gentoo-gui-installer.git
+     ```
+
+   Open the `gui-installer` folder inside the download and copy `start-gui-installer.sh` onto the stick. Put it at the top level of the stick, not inside a folder, or the copy command in step 8 won't find it.
 
 ## Part 2: Boot the Gentoo USB stick
 

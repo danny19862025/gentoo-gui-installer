@@ -8,7 +8,8 @@ You need 8 GB of RAM or more, internet, and two USB sticks: one of 8 GB or more,
 
 1. Write the Gentoo image to the big stick with Rufus or balenaEtcher. This wipes the stick.
    The image we tested is `livegui-amd64-20261220T170102Z.iso`.
-2. Copy `start-gui-installer.sh` onto the small stick.
+2. Download the repo as a ZIP and extract it: https://github.com/danny19862025/gentoo-gui-installer/archive/refs/heads/main.zip
+   Copy `start-gui-installer.sh` from its `gui-installer` folder to the top level of the small stick.
 
 ## Start the installer (on the spare PC)
 

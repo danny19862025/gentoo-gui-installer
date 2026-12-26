@@ -128,7 +128,7 @@ results.td4 | Arrancó solo en modo texto: sin KDE, sin sudo y sin contraseña d
 results.td5 | amd64 stage3
 results.td6 | Falló con el mismo error que la instalación 1
 results.td8 | <strong>Funciona</strong> en el PC principal y en el mini PC
-results.p2 | Las instalaciones 1 a 3 usaron una versión anterior del script. El nuevo aviso de stage equivocado aún no se ha confirmado. El cifrado, el arranque dual y otros equipos no se han probado.
+results.p2 | Las instalaciones 1 a 3 usaron una versión anterior del script. El nuevo aviso de stage equivocado aún no se ha confirmado. El arranque dual funciona en el PC principal, con Gentoo en su propio SSD aparte. El cifrado, el arranque dual en un disco compartido y otros equipos no se han probado.
 help.h2 | Si algo sale mal.
 help.summary | "Wrong stage selected" o "can't read /etc/sudoers"
 help.p | No se eligió Live CD. Vuelve a iniciar el instalador y elige <strong>Live CD (unsafe)</strong>, como en <a>el paso 14</a>. Cuando aparece este mensaje, el disco ya se ha borrado.

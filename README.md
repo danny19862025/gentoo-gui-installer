@@ -170,7 +170,7 @@ If the checksums differ, write the image to the stick again.
 
 Installs 1 to 3 used an earlier version of the script. The new wrong-stage message hasn't been confirmed yet.
 
-Encryption, dual boot and other hardware are untested.
+Dual boot works on the main PC, with Gentoo on its own separate SSD. Encryption, dual boot on a shared disk and other hardware are untested.
 
 ## Text installer
 

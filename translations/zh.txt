@@ -128,7 +128,7 @@ results.td4 | 只能启动到文本模式：没有 KDE，没有 sudo，root 密�
 results.td5 | amd64 stage3
 results.td6 | 失败，错误与第 1 次安装相同
 results.td8 | 在主力电脑和迷你电脑上<strong>均可正常使用</strong>
-results.p2 | 第 1 至 3 次安装使用的是较早版本的脚本。新的选错 stage 提示尚未确认。加密、双系统和其他硬件均未测试。
+results.p2 | 第 1 至 3 次安装使用的是较早版本的脚本。新的选错 stage 提示尚未确认。双系统在主力电脑上可正常使用，Gentoo 安装在单独的 SSD 上。加密、在同一块硬盘上安装双系统以及其他硬件均未测试。
 help.h2 | 如果出现问题。
 help.summary | "Wrong stage selected" 或 "can't read /etc/sudoers"
 help.p | 没有选择 Live CD。重新启动安装程序，按照<a>第 14 步</a>选择 <strong>Live CD (unsafe)</strong>。出现此消息时，硬盘已经被清除。

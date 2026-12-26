@@ -128,7 +128,7 @@ results.td4 | Startete nur im Textmodus: kein KDE, kein sudo, kein funktionieren
 results.td5 | amd64 stage3
 results.td6 | Fehlgeschlagen mit demselben Fehler wie Installation 1
 results.td8 | <strong>Funktioniert</strong> auf dem Haupt-PC und dem Mini-PC
-results.p2 | Die Installationen 1 bis 3 liefen mit einer früheren Version des Skripts. Die neue Meldung bei falscher Stage ist noch nicht bestätigt. Verschlüsselung, Dual-Boot und andere Hardware sind nicht getestet.
+results.p2 | Die Installationen 1 bis 3 liefen mit einer früheren Version des Skripts. Die neue Meldung bei falscher Stage ist noch nicht bestätigt. Dual-Boot funktioniert auf dem Haupt-PC, mit Gentoo auf einer eigenen, separaten SSD. Verschlüsselung, Dual-Boot auf einer gemeinsamen Festplatte und andere Hardware sind nicht getestet.
 help.h2 | Wenn etwas schiefgeht.
 help.summary | "Wrong stage selected" oder "can't read /etc/sudoers"
 help.p | Live CD war nicht ausgewählt. Starte den Installer erneut und wähle <strong>Live CD (unsafe)</strong>, wie in <a>Schritt 14</a>. Wenn diese Meldung erscheint, ist die Festplatte bereits gelöscht.

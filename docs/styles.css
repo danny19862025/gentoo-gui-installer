@@ -59,6 +59,8 @@ h2 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.08; margin-bottom: 16px
   transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
 }
 .btn-nav { height: 38px; padding: 0 16px; font-size: 13.5px; }
+.btn-star { height: 38px; padding: 0 14px; gap: 8px; font-size: 13.5px; }
+.btn-star svg { width: 17px; flex: none; fill: var(--warn); }
 .btn-primary { background: #F0F3F8; color: #090B0F; }
 .btn-primary:hover { background: #FFFFFF; }
 .btn-ghost { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
@@ -219,6 +221,8 @@ summary::-webkit-details-marker { display: none; }
 }
 @media (max-width: 760px) {
   .lang-name { display: none; }
+  .btn-star { position: relative; width: 38px; padding: 0; }
+  .btn-star span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .section { padding-top: 80px; }
   .term, .scene-photo { transform: none; }
   .scene { padding-bottom: 90px; }

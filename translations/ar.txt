@@ -6,6 +6,7 @@ nav.layers | كيف يعمل
 nav.guide | الدليل
 nav.results | نتائج الاختبار
 nav.help | حل المشكلات
+nav.star | امنحنا نجمة على GitHub
 nav.start | ابدأ الدليل
 a.lang | اللغة
 a.logo | موقع جنتو

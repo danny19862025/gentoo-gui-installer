@@ -6,6 +6,7 @@ nav.layers | So geht's
 nav.guide | Anleitung
 nav.results | Tests
 nav.help | Probleme
+nav.star | Stern auf GitHub geben
 nav.start | Loslegen
 a.lang | Sprache
 a.logo | Gentoo-Website

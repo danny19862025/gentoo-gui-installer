@@ -99,7 +99,7 @@ step-14.h4 | 选择 Live CD (unsafe)
 step-14.p | 这一步很容易选错。在 <strong>Select Stage</strong> 页面打开 <strong>Select Architecture</strong>，选择列表中最后一项 <strong>Live CD (unsafe)</strong>。<strong>Mirror Link</strong> 请留空，其中显示的地址只是提示。
 step-14.figcaption | 此图由 AI 根据我们测试电脑的照片重绘，您的窗口会略有不同，但必须显示 <strong>Selected: livecd</strong> 和 <strong>Status: LiveCD mode</strong>。
 step-14.h5 | <span class="yes">选这个：</span>Live CD (unsafe)
-step-14.p2 | 复制您正在运行的 KDE 系统。出现“unsafe”字样是正常的。
+step-14.p2 | 复制您正在运行的 KDE 系统。出现“unsafe”字样是正常的（<a>为什么是安全的</a>）。
 step-14.h52 | <span class="no">不要选：</span>amd64
 step-14.p3 | 即使您的电脑是 amd64，它也只会下载一个没有桌面、没有 sudo 的基本系统。
 step-15.h4 | 选择正确的硬盘

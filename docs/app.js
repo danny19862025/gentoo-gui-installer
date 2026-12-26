@@ -90,3 +90,10 @@ const observer = new IntersectionObserver((entries) => {
   }
 }, { rootMargin: '-25% 0px -70% 0px' });
 document.querySelectorAll('.part').forEach((part) => observer.observe(part));
+
+function openHashDetails() {
+  const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  if (target instanceof HTMLDetailsElement) target.open = true;
+}
+addEventListener('hashchange', openHashDetails);
+openHashDetails();

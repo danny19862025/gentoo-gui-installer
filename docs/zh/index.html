@@ -221,7 +221,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
                   <figcaption>此图由 AI 根据我们测试电脑的照片重绘，您的窗口会略有不同，但必须显示 <strong>Selected: livecd</strong> 和 <strong>Status: LiveCD mode</strong>。</figcaption>
                 </figure>
                 <div class="compare">
-                  <div class="good"><h5><span class="yes">选这个：</span>Live CD (unsafe)</h5><p>复制您正在运行的 KDE 系统。出现“unsafe”字样是正常的。</p></div>
+                  <div class="good"><h5><span class="yes">选这个：</span>Live CD (unsafe)</h5><p>复制您正在运行的 KDE 系统。出现“unsafe”字样是正常的（<a href="#why-unsafe">为什么是安全的</a>）。</p></div>
                   <div class="bad"><h5><span class="no">不要选：</span>amd64</h5><p>即使您的电脑是 amd64，它也只会下载一个没有桌面、没有 sudo 的基本系统。</p></div>
                 </div></li>
               <li id="step-15" value="15"><h4>选择正确的硬盘</h4><p>在 <strong>Partitions</strong> 页面选择您在第 12 步记下的硬盘。然后选择 <strong>Erase disk</strong> 和 <strong>Swap (no Hibernate)</strong>。不要启用加密。</p>
@@ -275,7 +275,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
       <div class="faq">
         <details><summary>"Wrong stage selected" 或 "can't read /etc/sudoers"</summary><p>没有选择 Live CD。重新启动安装程序，按照<a href="#step-14">第 14 步</a>选择 <strong>Live CD (unsafe)</strong>。出现此消息时，硬盘已经被清除。</p></details>
         <details><summary>启动后只有文本登录，没有桌面</summary><p>原因相同。请选择 <strong>Live CD (unsafe)</strong> 重新安装。</p></details>
-        <details><summary>为什么显示 "Live CD (unsafe)"？这样安全吗？</summary><p>是的，在这里选择它是安全的。"(unsafe)" 字样来自 Gentoo 自身的 Calamares 软件包，本脚本会原样安装该软件包。上游加上这个标签，是因为复制 Live U 盘并非 Gentoo 标准的最小化安装方式，默认情况下会保留 Live U 盘的快捷设置，例如免密码 <code>sudo</code> 和 <code>disk</code> 用户组。本脚本会自动移除这些设置，让您获得一个正常且需要密码验证的 KDE Plasma 系统。</p></details>
+        <details id="why-unsafe"><summary>为什么显示 "Live CD (unsafe)"？这样安全吗？</summary><p>是的，在这里选择它是安全的。"(unsafe)" 字样来自 Gentoo 自身的 Calamares 软件包，本脚本会原样安装该软件包。上游加上这个标签，是因为复制 Live U 盘并非 Gentoo 标准的最小化安装方式，默认情况下会保留 Live U 盘的快捷设置，例如免密码 <code>sudo</code> 和 <code>disk</code> 用户组。本脚本会自动移除这些设置，让您获得一个正常且需要密码验证的 KDE Plasma 系统。</p></details>
         <details><summary>看不到 "Erase disk"</summary><p>取消安装程序，运行 <code>sudo swapoff -a</code>，然后重新打开。</p></details>
         <details><summary>重启后脚本不见了</summary><p>Live 系统在内存中运行。请从<a href="#step-8">第 8 步</a>重新下载。</p></details>
         <details><summary>启动菜单中没有 U 盘</summary><p>我们的 U 盘主 GPT 已损坏。原因尚未证实，我们怀疑是 Windows 修改了它。请将 U 盘与 ISO 旁边发布的 <code>.sha256</code> 文件进行比较，并把 <code>ISO_SIZE</code> 换成 ISO 的字节大小。如果不一致，请重新写入镜像。</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>

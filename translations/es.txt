@@ -99,7 +99,7 @@ step-14.h4 | Elige Live CD (unsafe)
 step-14.p | Este es el paso en el que es fácil equivocarse. En <strong>Select Stage</strong>, abre <strong>Select Architecture</strong> y elige <strong>Live CD (unsafe)</strong>, la última de la lista. Deja <strong>Mirror Link</strong> en blanco. La dirección que aparece es solo una pista.
 step-14.figcaption | Redibujado con IA a partir de una foto de nuestro PC de pruebas, así que tu ventana será algo distinta. Aun así debe decir <strong>Selected: livecd</strong> y <strong>Status: LiveCD mode</strong>.
 step-14.h5 | <span class="yes">Sí:</span> Live CD (unsafe)
-step-14.p2 | Copia el sistema KDE que estás usando ahora. La etiqueta «unsafe» es normal.
+step-14.p2 | Copia el sistema KDE que estás usando ahora. La etiqueta «unsafe» es normal (<a>por qué es seguro</a>).
 step-14.h52 | <span class="no">No:</span> amd64
 step-14.p3 | Descarga un sistema básico sin escritorio y sin sudo, aunque tu PC sea amd64.
 step-15.h4 | Elige el disco correcto

@@ -7,6 +7,7 @@ nav.guide | الدليل
 nav.results | نتائج الاختبار
 nav.help | حل المشكلات
 nav.star | امنحنا نجمة على GitHub
+nav.coffee | ادعمني بفنجان قهوة
 nav.start | ابدأ الدليل
 a.lang | اللغة
 a.logo | موقع جنتو

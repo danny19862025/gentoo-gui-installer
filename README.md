@@ -1,5 +1,7 @@
 # Gentoo GUI Installer
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/danny1986)
+
 Install Gentoo with a graphical installer, straight from the official LiveGUI USB.
 
 **Website: [danny19862025.github.io/gentoo-gui-installer](https://danny19862025.github.io/gentoo-gui-installer/)**, the same guide with pictures, copy buttons and a checklist.

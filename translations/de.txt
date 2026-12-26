@@ -7,6 +7,7 @@ nav.guide | Anleitung
 nav.results | Tests
 nav.help | Probleme
 nav.star | Stern auf GitHub geben
+nav.coffee | Spendier mir einen Kaffee
 nav.start | Loslegen
 a.lang | Sprache
 a.logo | Gentoo-Website

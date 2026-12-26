@@ -61,13 +61,16 @@ h2 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.08; margin-bottom: 16px
 .btn-nav { height: 38px; padding: 0 16px; font-size: 13.5px; }
 .btn-star { height: 38px; padding: 0 14px; gap: 8px; font-size: 13.5px; }
 .btn-star svg { width: 17px; flex: none; fill: var(--warn); }
+.btn-coffee { height: 38px; padding: 0 14px; gap: 8px; font-size: 13.5px; background: #FFDD00; color: #0D0C22; }
+.btn-coffee:hover { background: #FFE94D; }
+.btn-coffee svg { width: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .btn-primary { background: #F0F3F8; color: #090B0F; }
 .btn-primary:hover { background: #FFFFFF; }
 .btn-ghost { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--line-strong); }
 
 .nav {
-  position: fixed; inset: 16px 16px auto; z-index: 8; max-width: 1080px; margin-inline: auto;
+  position: fixed; inset: 16px 16px auto; z-index: 8; max-width: 1240px; margin-inline: auto;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 7px; padding-inline-start: 18px; border-radius: 999px;
   background: rgba(15, 17, 22, 0.95); border: 1px solid var(--line);
@@ -216,13 +219,15 @@ summary::-webkit-details-marker { display: none; }
   .guide { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .toc { position: static; }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1270px) {
   .nav-links { display: none; }
+}
+@media (max-width: 920px) {
+  :is(.btn-star, .btn-coffee) { position: relative; width: 38px; padding: 0; }
+  :is(.btn-star, .btn-coffee) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 760px) {
   .lang-name { display: none; }
-  .btn-star { position: relative; width: 38px; padding: 0; }
-  .btn-star span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .section { padding-top: 80px; }
   .term, .scene-photo { transform: none; }
   .scene { padding-bottom: 90px; }

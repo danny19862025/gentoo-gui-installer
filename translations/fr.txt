@@ -7,6 +7,7 @@ nav.guide | Guide
 nav.results | Tests
 nav.help | Dépannage
 nav.star | Mettre une étoile sur GitHub
+nav.coffee | Offrez-moi un café
 nav.start | Commencer
 a.lang | Langue
 a.logo | Site web de Gentoo

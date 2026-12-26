@@ -7,6 +7,7 @@ nav.guide | راهنما
 nav.results | نتایج آزمایش
 nav.help | رفع اشکال
 nav.star | در GitHub ستاره بدهید
+nav.coffee | مرا به قهوه مهمان کنید
 nav.start | شروع راهنما
 a.lang | زبان
 a.logo | وب‌سایت جنتو

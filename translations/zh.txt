@@ -7,6 +7,7 @@ nav.guide | 指南
 nav.results | 测试结果
 nav.help | 疑难解答
 nav.star | 在 GitHub 上加星
+nav.coffee | 请我喝杯咖啡
 nav.start | 开始
 a.lang | 语言
 a.logo | Gentoo 网站

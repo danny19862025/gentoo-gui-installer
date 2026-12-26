@@ -135,6 +135,8 @@ help.summary | "Wrong stage selected" oder "can't read /etc/sudoers"
 help.p | Live CD war nicht ausgewählt. Starte den Installer erneut und wähle <strong>Live CD (unsafe)</strong>, wie in <a>Schritt 14</a>. Wenn diese Meldung erscheint, ist die Festplatte bereits gelöscht.
 help.summary2 | Es startet nur eine Textanmeldung ohne Desktop
 help.p2 | Dieselbe Ursache. Installiere erneut mit <strong>Live CD (unsafe)</strong>.
+help.summary7 | Warum steht dort "Live CD (unsafe)"? Ist das sicher?
+help.p7 | Ja, diese Option ist hier sicher. Das Wort "(unsafe)" steckt fest in Gentoos eigenem Calamares-Paket, das dieses Skript unverändert installiert. Die Entwickler nutzen diese Bezeichnung, weil das Kopieren eines Live-USB nicht Gentoos Standard-Minimalinstallation ist und normalerweise Live-USB-Abkürzungen wie <code>sudo</code> ohne Passwort und die Gruppe <code>disk</code> übernehmen würde. Dieses Skript entfernt diese Abkürzungen automatisch, sodass du ein normales, passwortgeschütztes KDE-Plasma-System bekommst.
 help.summary3 | "Erase disk" fehlt
 help.p3 | Brich den Installer ab, führe <code>sudo swapoff -a</code> aus und öffne ihn wieder.
 help.summary4 | Das Skript ist nach einem Neustart weg
@@ -172,5 +174,5 @@ ui.layers.4.body | Wähle Live CD (unsafe), die richtige Festplatte und deinen B
 ui.layers.4.metric | Schritte 13 bis 16
 ui.layers.5.title | Deine Festplatte
 ui.layers.5.head | Erst jetzt wird *gelöscht*.
-ui.layers.5.body | Install Now löscht die gewählte Festplatte und kopiert das Live-System darauf. Ein funktionierendes Ergebnis haben wir noch nicht bestätigt.
+ui.layers.5.body | Install Now löscht die gewählte Festplatte und kopiert das Live-System darauf. Getestet und funktioniert bisher auf zwei PCs.
 ui.layers.5.metric | Schritt 17

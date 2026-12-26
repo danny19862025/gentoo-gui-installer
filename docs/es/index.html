@@ -278,6 +278,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
       <div class="faq">
         <details><summary>"Wrong stage selected" o "can't read /etc/sudoers"</summary><p>No se eligió Live CD. Vuelve a iniciar el instalador y elige <strong>Live CD (unsafe)</strong>, como en <a href="#step-14">el paso 14</a>. Cuando aparece este mensaje, el disco ya se ha borrado.</p></details>
         <details><summary>Arranca en modo texto, sin escritorio</summary><p>La causa es la misma. Instala de nuevo con <strong>Live CD (unsafe)</strong>.</p></details>
+        <details><summary>¿Por qué dice "Live CD (unsafe)"? ¿Es seguro?</summary><p>Sí, es seguro elegirlo aquí. La palabra "(unsafe)" viene en el propio paquete Calamares de Gentoo, que este script instala tal cual. Sus autores usan esa etiqueta porque copiar un USB en vivo no es la instalación mínima estándar de Gentoo y normalmente mantendría atajos del USB en vivo como <code>sudo</code> sin contraseña y el grupo <code>disk</code>. Este script elimina esos atajos automáticamente, así que obtienes un sistema KDE Plasma normal protegido con contraseña.</p></details>
         <details><summary>No aparece "Erase disk"</summary><p>Cancela el instalador, ejecuta <code>sudo swapoff -a</code> y ábrelo de nuevo.</p></details>
         <details><summary>El script desaparece tras reiniciar</summary><p>El sistema en vivo funciona en memoria. Descárgalo otra vez desde <a href="#step-8">el paso 8</a>.</p></details>
         <details><summary>La memoria USB no aparece en el menú de arranque</summary><p>La nuestra tenía dañada la GPT principal. La causa no está demostrada, pero sospechamos que Windows la modificó. Compara la memoria con el archivo <code>.sha256</code> publicado junto a la ISO, poniendo el tamaño de la ISO en bytes en lugar de <code>ISO_SIZE</code>. Si no coinciden, graba la imagen de nuevo.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
@@ -331,7 +332,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
   {
    "title": "Tu disco",
    "head": "Solo ahora se *borra* el disco.",
-   "body": "Install Now borra el disco elegido y copia en él el sistema en vivo. Aún no hemos confirmado un resultado que funcione.",
+   "body": "Install Now borra el disco elegido y copia en él el sistema en vivo. Probado y funcionando en dos PC hasta ahora.",
    "metric": "Paso 17"
   }
  ]

@@ -278,6 +278,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
       <div class="faq">
         <details><summary>"Wrong stage selected" ou "can't read /etc/sudoers"</summary><p>Live CD n'a pas été sélectionné. Relancez l'installateur et choisissez <strong>Live CD (unsafe)</strong>, comme à <a href="#step-14">l'étape 14</a>. Quand ce message apparaît, le disque a déjà été effacé.</p></details>
         <details><summary>Le PC démarre en mode texte, sans bureau</summary><p>Même cause. Réinstallez avec <strong>Live CD (unsafe)</strong>.</p></details>
+        <details><summary>Pourquoi est-il écrit "Live CD (unsafe)" ? Est-ce sûr ?</summary><p>Oui, vous pouvez le choisir en toute sécurité ici. Le mot "(unsafe)" est intégré au paquet Calamares de Gentoo, que ce script installe tel quel. Ses auteurs utilisent ce libellé car copier une clé live n'est pas l'installation minimale standard de Gentoo et conserverait normalement des raccourcis du live USB comme <code>sudo</code> sans mot de passe et le groupe <code>disk</code>. Ce script supprime automatiquement ces raccourcis, afin que vous obteniez un système KDE Plasma normal protégé par mot de passe.</p></details>
         <details><summary>"Erase disk" n'apparaît pas</summary><p>Annulez l'installateur, lancez <code>sudo swapoff -a</code>, puis rouvrez-le.</p></details>
         <details><summary>Le script a disparu après un redémarrage</summary><p>Le système live fonctionne en mémoire. Téléchargez-le à nouveau, à partir de <a href="#step-8">l'étape 8</a>.</p></details>
         <details><summary>La clé USB n'est pas dans le menu de démarrage</summary><p>La GPT principale de la nôtre était corrompue. La cause n'est pas prouvée, mais nous soupçonnons Windows de l'avoir modifiée. Comparez la clé au fichier <code>.sha256</code> publié à côté de l'ISO, en mettant la taille de l'ISO en octets à la place de <code>ISO_SIZE</code>. En cas de différence, réécrivez l'image.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
@@ -331,7 +332,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
   {
    "title": "Votre disque",
    "head": "Le disque n'est *effacé* que maintenant.",
-   "body": "Install Now efface le disque choisi et y copie le système live. Nous n'avons pas encore confirmé de résultat fonctionnel.",
+   "body": "Install Now efface le disque choisi et y copie le système live. Testé et fonctionnel sur deux PC jusqu'ici.",
    "metric": "Étape 17"
   }
  ]

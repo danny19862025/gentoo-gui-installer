@@ -278,6 +278,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
       <div class="faq">
         <details><summary>"Wrong stage selected" ou "can't read /etc/sudoers"</summary><p>Live CD não foi selecionado. Inicie o instalador de novo e escolha <strong>Live CD (unsafe)</strong>, como no <a href="#step-14">passo 14</a>. Quando esta mensagem aparece, o disco já foi apagado.</p></details>
         <details><summary>Inicia em um login de texto, sem área de trabalho</summary><p>A causa é a mesma. Instale de novo com <strong>Live CD (unsafe)</strong>.</p></details>
+        <details><summary>Por que diz "Live CD (unsafe)"? É seguro?</summary><p>Sim, é seguro escolher essa opção aqui. A palavra "(unsafe)" vem no próprio pacote Calamares do Gentoo, que este script instala sem alterações. Os autores usam esse rótulo porque copiar um pendrive live não é a instalação mínima padrão do Gentoo e normalmente manteria atalhos do sistema live como <code>sudo</code> sem senha e o grupo <code>disk</code>. Este script remove esses atalhos automaticamente, entregando um sistema KDE Plasma normal protegido por senha.</p></details>
         <details><summary>"Erase disk" não aparece</summary><p>Cancele o instalador, execute <code>sudo swapoff -a</code> e abra-o de novo.</p></details>
         <details><summary>O script sumiu depois de reiniciar</summary><p>O sistema live roda na memória. Baixe-o de novo, a partir do <a href="#step-8">passo 8</a>.</p></details>
         <details><summary>O pendrive não está no menu de boot</summary><p>O nosso estava com a GPT principal corrompida. A causa não foi comprovada, mas suspeitamos que o Windows a alterou. Compare o pendrive com o arquivo <code>.sha256</code> publicado ao lado da ISO, usando o tamanho da ISO em bytes no lugar de <code>ISO_SIZE</code>. Se forem diferentes, grave a imagem de novo.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
@@ -331,7 +332,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
   {
    "title": "Seu disco",
    "head": "Só agora o disco é *apagado*.",
-   "body": "O Install Now apaga o disco escolhido e copia o sistema live para ele. Ainda não confirmamos um resultado funcional.",
+   "body": "O Install Now apaga o disco escolhido e copia o sistema live para ele. Testado e funcionando em dois PCs até agora.",
    "metric": "Passo 17"
   }
  ]

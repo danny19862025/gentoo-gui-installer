@@ -275,6 +275,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
       <div class="faq">
         <details><summary><bdi>"Wrong stage selected"</bdi> یا <bdi>"can't read /etc/sudoers"</bdi></summary><p>گزینهٔ Live CD انتخاب نشده بود. نصب‌کننده را دوباره شروع کنید و مانند <a href="#step-14">مرحلهٔ 14</a> گزینهٔ <strong>Live CD (unsafe)</strong> را انتخاب کنید. وقتی این پیام ظاهر می‌شود، دیسک پیش از آن پاک شده است.</p></details>
         <details><summary>به ورود متنی بوت می‌شود و میزکار ندارد</summary><p>علت همان است. دوباره با <strong>Live CD (unsafe)</strong> نصب کنید.</p></details>
+        <details><summary>چرا نوشته <bdi>"Live CD (unsafe)"</bdi>؟ آیا امن است؟</summary><p>بله، انتخاب آن در اینجا کاملاً امن است. عبارت "(unsafe)" در خود بستهٔ Calamares جنتو قرار دارد و این اسکریپت آن را بدون تغییر نصب می‌کند. توسعه‌دهندگان از این برچسب استفاده کرده‌اند چون کپی کردن فلش زنده روش نصب حداقلی استاندارد جنتو نیست و به‌طور معمول میان‌برهای سیستم زنده مثل <code>sudo</code> بدون رمز و گروه <code>disk</code> را نگه می‌دارد. این اسکریپت آن میان‌برها را به‌صورت خودکار حذف می‌کند تا یک سیستم KDE Plasma عادی و محافظت‌شده با رمز داشته باشید.</p></details>
         <details><summary>گزینهٔ <bdi>"Erase disk"</bdi> دیده نمی‌شود</summary><p>نصب‌کننده را لغو کنید، <code>sudo swapoff -a</code> را اجرا کنید و دوباره آن را باز کنید.</p></details>
         <details><summary>اسکریپت بعد از ری‌استارت ناپدید شده است</summary><p>سیستم زنده در حافظه اجرا می‌شود. اسکریپت را از <a href="#step-8">مرحلهٔ 8</a> دوباره دانلود کنید.</p></details>
         <details><summary>فلش در منوی بوت نیست</summary><p>در مورد ما، GPT اصلی فلش خراب بود. علت ثابت نشده، اما حدس می‌زنیم ویندوز آن را تغییر داده است. فلش را با فایل <code>.sha256</code> که کنار ISO منتشر شده مقایسه کنید و به‌جای <code>ISO_SIZE</code> حجم ISO را به بایت بگذارید. اگر متفاوت بودند، ایمیج را دوباره بنویسید.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
@@ -328,7 +329,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
   {
    "title": "دیسک شما",
    "head": "فقط حالا دیسک *پاک* می‌شود.",
-   "body": "دکمهٔ Install Now دیسک انتخابی شما را پاک می‌کند و سیستم زنده را روی آن کپی می‌کند. هنوز نتیجهٔ سالمی را تأیید نکرده‌ایم.",
+   "body": "دکمهٔ Install Now دیسک انتخابی شما را پاک می‌کند و سیستم زنده را روی آن کپی می‌کند. تاکنون روی دو کامپیوتر آزمایش شده و کار می‌کند.",
    "metric": "مرحلهٔ 17"
   }
  ]

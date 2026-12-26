@@ -135,6 +135,8 @@ help.summary | "Wrong stage selected" 或 "can't read /etc/sudoers"
 help.p | 没有选择 Live CD。重新启动安装程序，按照<a>第 14 步</a>选择 <strong>Live CD (unsafe)</strong>。出现此消息时，硬盘已经被清除。
 help.summary2 | 启动后只有文本登录，没有桌面
 help.p2 | 原因相同。请选择 <strong>Live CD (unsafe)</strong> 重新安装。
+help.summary7 | 为什么显示 "Live CD (unsafe)"？这样安全吗？
+help.p7 | 是的，在这里选择它是安全的。"(unsafe)" 字样来自 Gentoo 自身的 Calamares 软件包，本脚本会原样安装该软件包。上游加上这个标签，是因为复制 Live U 盘并非 Gentoo 标准的最小化安装方式，默认情况下会保留 Live U 盘的快捷设置，例如免密码 <code>sudo</code> 和 <code>disk</code> 用户组。本脚本会自动移除这些设置，让您获得一个正常且需要密码验证的 KDE Plasma 系统。
 help.summary3 | 看不到 "Erase disk"
 help.p3 | 取消安装程序，运行 <code>sudo swapoff -a</code>，然后重新打开。
 help.summary4 | 重启后脚本不见了
@@ -172,5 +174,5 @@ ui.layers.4.body | 选择 Live CD (unsafe)、正确的硬盘和您的用户名�
 ui.layers.4.metric | 第 13 至 16 步
 ui.layers.5.title | 您的硬盘
 ui.layers.5.head | 直到此时硬盘才会被*清除*。
-ui.layers.5.body | Install Now 会清除您选择的硬盘，并把 Live 系统复制到上面。我们尚未确认可正常使用的结果。
+ui.layers.5.body | Install Now 会清除您选择的硬盘，并把 Live 系统复制到上面。目前已在两台电脑上测试并正常运行。
 ui.layers.5.metric | 第 17 步

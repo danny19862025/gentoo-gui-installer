@@ -278,6 +278,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
       <div class="faq">
         <details><summary>"Wrong stage selected" oder "can't read /etc/sudoers"</summary><p>Live CD war nicht ausgewählt. Starte den Installer erneut und wähle <strong>Live CD (unsafe)</strong>, wie in <a href="#step-14">Schritt 14</a>. Wenn diese Meldung erscheint, ist die Festplatte bereits gelöscht.</p></details>
         <details><summary>Es startet nur eine Textanmeldung ohne Desktop</summary><p>Dieselbe Ursache. Installiere erneut mit <strong>Live CD (unsafe)</strong>.</p></details>
+        <details><summary>Warum steht dort "Live CD (unsafe)"? Ist das sicher?</summary><p>Ja, diese Option ist hier sicher. Das Wort "(unsafe)" steckt fest in Gentoos eigenem Calamares-Paket, das dieses Skript unverändert installiert. Die Entwickler nutzen diese Bezeichnung, weil das Kopieren eines Live-USB nicht Gentoos Standard-Minimalinstallation ist und normalerweise Live-USB-Abkürzungen wie <code>sudo</code> ohne Passwort und die Gruppe <code>disk</code> übernehmen würde. Dieses Skript entfernt diese Abkürzungen automatisch, sodass du ein normales, passwortgeschütztes KDE-Plasma-System bekommst.</p></details>
         <details><summary>"Erase disk" fehlt</summary><p>Brich den Installer ab, führe <code>sudo swapoff -a</code> aus und öffne ihn wieder.</p></details>
         <details><summary>Das Skript ist nach einem Neustart weg</summary><p>Das Live-System läuft im Arbeitsspeicher. Lade es ab <a href="#step-8">Schritt 8</a> erneut herunter.</p></details>
         <details><summary>Der USB-Stick fehlt im Bootmenü</summary><p>Bei unserem war die primäre GPT beschädigt. Die Ursache ist nicht bewiesen, wir vermuten eine Änderung durch Windows. Vergleiche den Stick mit der Datei <code>.sha256</code> neben der ISO und setze für <code>ISO_SIZE</code> die Größe der ISO in Byte ein. Bei Abweichungen schreibe das Image neu.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
@@ -331,7 +332,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
   {
    "title": "Deine Festplatte",
    "head": "Erst jetzt wird *gelöscht*.",
-   "body": "Install Now löscht die gewählte Festplatte und kopiert das Live-System darauf. Ein funktionierendes Ergebnis haben wir noch nicht bestätigt.",
+   "body": "Install Now löscht die gewählte Festplatte und kopiert das Live-System darauf. Getestet und funktioniert bisher auf zwei PCs.",
    "metric": "Schritt 17"
   }
  ]

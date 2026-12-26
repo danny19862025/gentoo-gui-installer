@@ -135,6 +135,8 @@ help.summary | "Wrong stage selected" ou "can't read /etc/sudoers"
 help.p | Live CD n'a pas été sélectionné. Relancez l'installateur et choisissez <strong>Live CD (unsafe)</strong>, comme à <a>l'étape 14</a>. Quand ce message apparaît, le disque a déjà été effacé.
 help.summary2 | Le PC démarre en mode texte, sans bureau
 help.p2 | Même cause. Réinstallez avec <strong>Live CD (unsafe)</strong>.
+help.summary7 | Pourquoi est-il écrit "Live CD (unsafe)" ? Est-ce sûr ?
+help.p7 | Oui, vous pouvez le choisir en toute sécurité ici. Le mot "(unsafe)" est intégré au paquet Calamares de Gentoo, que ce script installe tel quel. Ses auteurs utilisent ce libellé car copier une clé live n'est pas l'installation minimale standard de Gentoo et conserverait normalement des raccourcis du live USB comme <code>sudo</code> sans mot de passe et le groupe <code>disk</code>. Ce script supprime automatiquement ces raccourcis, afin que vous obteniez un système KDE Plasma normal protégé par mot de passe.
 help.summary3 | "Erase disk" n'apparaît pas
 help.p3 | Annulez l'installateur, lancez <code>sudo swapoff -a</code>, puis rouvrez-le.
 help.summary4 | Le script a disparu après un redémarrage
@@ -172,5 +174,5 @@ ui.layers.4.body | Choisissez Live CD (unsafe), le bon disque et votre nom d'uti
 ui.layers.4.metric | Étapes 13 à 16
 ui.layers.5.title | Votre disque
 ui.layers.5.head | Le disque n'est *effacé* que maintenant.
-ui.layers.5.body | Install Now efface le disque choisi et y copie le système live. Nous n'avons pas encore confirmé de résultat fonctionnel.
+ui.layers.5.body | Install Now efface le disque choisi et y copie le système live. Testé et fonctionnel sur deux PC jusqu'ici.
 ui.layers.5.metric | Étape 17

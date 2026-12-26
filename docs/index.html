@@ -278,6 +278,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
       <div class="faq">
         <details><summary data-t="help.summary">"Wrong stage selected" or "can't read /etc/sudoers"</summary><p data-t="help.p">Live CD wasn't selected. Start the installer again and choose <strong>Live CD (unsafe)</strong>, as in <a href="#step-14">step 14</a>. The disk has already been erased by the time this message appears.</p></details>
         <details><summary data-t="help.summary2">It boots to a text login with no desktop</summary><p data-t="help.p2">Same cause. Install again with <strong>Live CD (unsafe)</strong>.</p></details>
+        <details><summary data-t="help.summary7">Why does it say "Live CD (unsafe)"? Is it safe?</summary><p data-t="help.p7">Yes, it's safe to pick here. The "(unsafe)" wording is built into Gentoo's own Calamares package, which this script installs as-is. Upstream uses that label because copying a live USB isn't Gentoo's standard minimal install and would normally keep live-USB shortcuts like passwordless <code>sudo</code> and the <code>disk</code> group. This script removes those shortcuts automatically, so you get a normal password-protected KDE Plasma system.</p></details>
         <details><summary data-t="help.summary3">"Erase disk" is missing</summary><p data-t="help.p3">Cancel the installer, run <code>sudo swapoff -a</code>, then open it again.</p></details>
         <details><summary data-t="help.summary4">The script is gone after a restart</summary><p data-t="help.p4">The live system runs in memory. Download it again, from <a href="#step-8">step 8</a>.</p></details>
         <details><summary data-t="help.summary5">The USB stick isn't in the boot menu</summary><p data-t="help.p5">Ours had a corrupt primary GPT. The cause isn't proven, but we suspect Windows changed it. Compare the stick with the <code>.sha256</code> file published next to the ISO, using the ISO's size in bytes for <code>ISO_SIZE</code>. If they differ, write the image again.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
@@ -300,7 +301,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
     { "title": "Live system", "head": "Gentoo runs from *memory*.", "body": "You get a KDE Plasma desktop to work from. A restart clears everything you add to it.", "metric": "Steps 6 to 9" },
     { "title": "The script", "head": "The script adds the *installer*.", "body": "It installs Calamares, adjusts its settings and turns off old swap.", "metric": "About 20 minutes on our test PC" },
     { "title": "Calamares", "head": "You choose in a *window*.", "body": "Pick Live CD (unsafe), the right disk and your username. Then check the Summary page.", "metric": "Steps 13 to 16" },
-    { "title": "Your disk", "head": "Only now is the disk *erased*.", "body": "Install Now erases the disk you chose and copies the live system onto it. We haven’t confirmed a working result yet.", "metric": "Step 17" }
+    { "title": "Your disk", "head": "Only now is the disk *erased*.", "body": "Install Now erases the disk you chose and copies the live system onto it. Tested and working on two PCs so far.", "metric": "Step 17" }
   ]
 }
   </script>

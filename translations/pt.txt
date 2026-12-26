@@ -135,6 +135,8 @@ help.summary | "Wrong stage selected" ou "can't read /etc/sudoers"
 help.p | Live CD não foi selecionado. Inicie o instalador de novo e escolha <strong>Live CD (unsafe)</strong>, como no <a>passo 14</a>. Quando esta mensagem aparece, o disco já foi apagado.
 help.summary2 | Inicia em um login de texto, sem área de trabalho
 help.p2 | A causa é a mesma. Instale de novo com <strong>Live CD (unsafe)</strong>.
+help.summary7 | Por que diz "Live CD (unsafe)"? É seguro?
+help.p7 | Sim, é seguro escolher essa opção aqui. A palavra "(unsafe)" vem no próprio pacote Calamares do Gentoo, que este script instala sem alterações. Os autores usam esse rótulo porque copiar um pendrive live não é a instalação mínima padrão do Gentoo e normalmente manteria atalhos do sistema live como <code>sudo</code> sem senha e o grupo <code>disk</code>. Este script remove esses atalhos automaticamente, entregando um sistema KDE Plasma normal protegido por senha.
 help.summary3 | "Erase disk" não aparece
 help.p3 | Cancele o instalador, execute <code>sudo swapoff -a</code> e abra-o de novo.
 help.summary4 | O script sumiu depois de reiniciar
@@ -172,5 +174,5 @@ ui.layers.4.body | Escolha Live CD (unsafe), o disco certo e seu nome de usuári
 ui.layers.4.metric | Passos 13 a 16
 ui.layers.5.title | Seu disco
 ui.layers.5.head | Só agora o disco é *apagado*.
-ui.layers.5.body | O Install Now apaga o disco escolhido e copia o sistema live para ele. Ainda não confirmamos um resultado funcional.
+ui.layers.5.body | O Install Now apaga o disco escolhido e copia o sistema live para ele. Testado e funcionando em dois PCs até agora.
 ui.layers.5.metric | Passo 17

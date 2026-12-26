@@ -135,6 +135,8 @@ help.summary | "Wrong stage selected" o "can't read /etc/sudoers"
 help.p | No se eligió Live CD. Vuelve a iniciar el instalador y elige <strong>Live CD (unsafe)</strong>, como en <a>el paso 14</a>. Cuando aparece este mensaje, el disco ya se ha borrado.
 help.summary2 | Arranca en modo texto, sin escritorio
 help.p2 | La causa es la misma. Instala de nuevo con <strong>Live CD (unsafe)</strong>.
+help.summary7 | ¿Por qué dice "Live CD (unsafe)"? ¿Es seguro?
+help.p7 | Sí, es seguro elegirlo aquí. La palabra "(unsafe)" viene en el propio paquete Calamares de Gentoo, que este script instala tal cual. Sus autores usan esa etiqueta porque copiar un USB en vivo no es la instalación mínima estándar de Gentoo y normalmente mantendría atajos del USB en vivo como <code>sudo</code> sin contraseña y el grupo <code>disk</code>. Este script elimina esos atajos automáticamente, así que obtienes un sistema KDE Plasma normal protegido con contraseña.
 help.summary3 | No aparece "Erase disk"
 help.p3 | Cancela el instalador, ejecuta <code>sudo swapoff -a</code> y ábrelo de nuevo.
 help.summary4 | El script desaparece tras reiniciar
@@ -172,5 +174,5 @@ ui.layers.4.body | Elige Live CD (unsafe), el disco correcto y tu nombre de usua
 ui.layers.4.metric | Pasos 13 a 16
 ui.layers.5.title | Tu disco
 ui.layers.5.head | Solo ahora se *borra* el disco.
-ui.layers.5.body | Install Now borra el disco elegido y copia en él el sistema en vivo. Aún no hemos confirmado un resultado que funcione.
+ui.layers.5.body | Install Now borra el disco elegido y copia en él el sistema en vivo. Probado y funcionando en dos PC hasta ahora.
 ui.layers.5.metric | Paso 17

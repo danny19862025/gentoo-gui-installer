@@ -275,6 +275,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
       <div class="faq">
         <details><summary><bdi>"Wrong stage selected"</bdi> أو <bdi>"can't read /etc/sudoers"</bdi></summary><p>لم يُحدَّد Live CD. ابدأ المثبّت من جديد واختر <strong>Live CD (unsafe)</strong> كما في <a href="#step-14">الخطوة 14</a>. عند ظهور هذه الرسالة يكون القرص قد مُحي بالفعل.</p></details>
         <details><summary>يُقلع إلى تسجيل دخول نصي دون سطح مكتب</summary><p>السبب نفسه. ثبّت مجددًا باستخدام <strong>Live CD (unsafe)</strong>.</p></details>
+        <details><summary>لماذا يظهر باسم <bdi>"Live CD (unsafe)"</bdi>؟ هل هو آمن؟</summary><p>نعم، اختياره آمن تمامًا هنا. كلمة "(unsafe)" مضمّنة داخل حزمة Calamares الخاصة بـ Gentoo نفسها، والتي يثبّتها هذا السكربت كما هي دون تعديل. يستخدم المطوّرون هذه التسمية لأن نسخ ذاكرة USB الحية ليس التثبيت المصغّر القياسي لـ Gentoo، وعادةً يُبقي اختصارات النظام الحي مثل <code>sudo</code> بلا كلمة مرور ومجموعة <code>disk</code>. يزيل هذا السكربت تلك الاختصارات تلقائيًا، لتحصل على نظام KDE Plasma عادي محمي بكلمة مرور.</p></details>
         <details><summary>خيار <bdi>"Erase disk"</bdi> غير ظاهر</summary><p>ألغِ المثبّت، وشغّل <code>sudo swapoff -a</code>، ثم افتحه مجددًا.</p></details>
         <details><summary>اختفى السكربت بعد إعادة التشغيل</summary><p>يعمل النظام الحي من الذاكرة. نزّل السكربت مجددًا بدءًا من <a href="#step-8">الخطوة 8</a>.</p></details>
         <details><summary>ذاكرة USB غير موجودة في قائمة الإقلاع</summary><p>كان جدول GPT الأساسي تالفًا في ذاكرتنا. السبب غير مثبت، لكننا نشك في أن ويندوز عدّله. قارن الذاكرة بملف <code>.sha256</code> المنشور بجانب ISO، وضع حجم ISO بالبايت مكان <code>ISO_SIZE</code>. إذا اختلفا، فاكتب الصورة مرة أخرى.</p><pre><code>sudo head -c ISO_SIZE /dev/sdX | sha256sum</code></pre></details>
@@ -328,7 +329,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
   {
    "title": "قرصك",
    "head": "الآن فقط *يُمحى* القرص.",
-   "body": "يمحو Install Now القرص الذي اخترته وينسخ النظام الحي إليه. لم نؤكد بعد نتيجة تعمل.",
+   "body": "يمحو Install Now القرص الذي اخترته وينسخ النظام الحي إليه. جُرّب ويعمل على حاسوبين حتى الآن.",
    "metric": "الخطوة 17"
   }
  ]

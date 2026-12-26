@@ -253,7 +253,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
     <section class="section wrap" id="results">
       <div class="section-head">
         <h2>目前的测试情况。</h2>
-        <p class="lede">一台电脑：Intel i5-6400T、15 GB 内存、Intel HD 530、240 GB WD SATA SSD，使用 <code>livegui-amd64-20261220T170102Z</code>。脚本运行了两次，两次都到达“Ready”。</p>
+        <p class="lede">两台电脑：我们的主力电脑和一台迷你电脑，安装在两台上都能正常使用。迷你电脑配置为 Intel i5-6400T、15 GB 内存、Intel HD 530、240 GB WD SATA SSD，使用 <code>livegui-amd64-20261220T170102Z</code> 测试。</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="安装结果">
         <table>
@@ -262,11 +262,11 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
             <tr><td>1</td><td>选错 stage，不是 Live CD</td><td>失败：<code>sed: can't read /etc/sudoers</code></td></tr>
             <tr><td>2</td><td>同上，使用临时解决办法</td><td>只能启动到文本模式：没有 KDE，没有 sudo，root 密码不可用</td></tr>
             <tr><td>3</td><td>amd64 stage3</td><td>失败，错误与第 1 次安装相同</td></tr>
-            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>未确认</strong></td></tr>
+            <tr class="pass"><td>4</td><td>Live CD (unsafe)</td><td>在主力电脑和迷你电脑上<strong>均可正常使用</strong></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="after">这些测试使用的是较早版本的脚本。选错 stage 的提示、自动关闭 swap 和新的屏幕说明尚未在 LiveGUI U 盘上运行过。加密、双系统和其他硬件均未测试。</p>
+      <p class="after">第 1 至 3 次安装使用的是较早版本的脚本。新的选错 stage 提示尚未确认。加密、双系统和其他硬件均未测试。</p>
     </section>
 
     <section class="section wrap" id="help">

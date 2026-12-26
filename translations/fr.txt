@@ -117,7 +117,7 @@ step-19.h4 | Vérifiez sudo
 step-19.p | La commande doit demander votre mot de passe, puis afficher <code>root</code> :
 step-19.p2 | Si l'installation échoue, ne redémarrez pas tout de suite. Prenez d'abord l'erreur en photo, car redémarrer oblige à repartir de la clé USB, à <a>l'étape 4</a>.
 results.h2 | Ce que nous avons testé jusqu'ici.
-results.p | Un seul PC : Intel i5-6400T, 15 Go de RAM, Intel HD 530, SSD SATA WD de 240 Go, avec <code>livegui-amd64-20261220T170102Z</code>. Le script a été lancé deux fois et a atteint « Ready » les deux fois.
+results.p | Deux ordinateurs, notre PC principal et un mini PC, et l'installation fonctionne sur les deux. Le mini PC a un Intel i5-6400T, 15 Go de RAM, un Intel HD 530 et un SSD SATA WD de 240 Go, et a été testé avec <code>livegui-amd64-20261220T170102Z</code>.
 results.th | Installation
 results.th2 | Stage
 results.th3 | Résultat
@@ -127,8 +127,8 @@ results.td3 | Le même, avec un contournement temporaire
 results.td4 | A démarré en mode texte seulement : pas de KDE, pas de sudo, pas de mot de passe root valide
 results.td5 | amd64 stage3
 results.td6 | Échec avec la même erreur que l'installation 1
-results.td8 | <strong>Non confirmé</strong>
-results.p2 | Ces tests utilisaient une version antérieure du script. Le message de mauvais stage, la désactivation automatique du swap et les nouvelles instructions à l'écran n'ont pas encore été exécutés sur une clé LiveGUI. Le chiffrement, le double démarrage et les autres matériels n'ont pas été testés.
+results.td8 | <strong>Fonctionne</strong> sur le PC principal et sur le mini PC
+results.p2 | Les installations 1 à 3 utilisaient une version antérieure du script. Le nouveau message de mauvais stage n'a pas encore été confirmé. Le chiffrement, le double démarrage et les autres matériels n'ont pas été testés.
 help.h2 | En cas de problème.
 help.summary | "Wrong stage selected" ou "can't read /etc/sudoers"
 help.p | Live CD n'a pas été sélectionné. Relancez l'installateur et choisissez <strong>Live CD (unsafe)</strong>, comme à <a>l'étape 14</a>. Quand ce message apparaît, le disque a déjà été effacé.

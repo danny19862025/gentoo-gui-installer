@@ -256,7 +256,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
     <section class="section wrap" id="results">
       <div class="section-head">
         <h2 data-t="results.h2">What we have tested so far.</h2>
-        <p class="lede" data-t="results.p">One PC: Intel i5-6400T, 15 GB RAM, Intel HD 530, 240 GB WD SATA SSD, with <code>livegui-amd64-20261220T170102Z</code>. The script ran twice and reached "Ready" both times.</p>
+        <p class="lede" data-t="results.p">Two computers, our main PC and a mini PC, and the install works on both. The mini PC has an Intel i5-6400T, 15 GB RAM, Intel HD 530 and a 240 GB WD SATA SSD, and was tested with <code>livegui-amd64-20261220T170102Z</code>.</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" data-ta="aria-label:a.results" aria-label="Install results">
         <table>
@@ -265,11 +265,11 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
             <tr><td>1</td><td data-t="results.td">Wrong stage, not Live CD</td><td data-t="results.td2">Failed: <code>sed: can't read /etc/sudoers</code></td></tr>
             <tr><td>2</td><td data-t="results.td3">Same, with a temporary workaround</td><td data-t="results.td4">Booted to text only: no KDE, no sudo, no working root password</td></tr>
             <tr><td>3</td><td data-t="results.td5">amd64 stage3</td><td data-t="results.td6">Failed with the same error as install 1</td></tr>
-            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td data-t="results.td8"><strong>Not confirmed</strong></td></tr>
+            <tr class="pass"><td>4</td><td>Live CD (unsafe)</td><td data-t="results.td8"><strong>Works</strong> on both the main PC and the mini PC</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="after" data-t="results.p2">These tests used an earlier version of the script. The wrong-stage message, automatic swap-off and new on-screen instructions haven't been run on a LiveGUI USB yet. Encryption, dual boot and other hardware are untested.</p>
+      <p class="after" data-t="results.p2">Installs 1 to 3 used an earlier version of the script. The new wrong-stage message hasn't been confirmed yet. Encryption, dual boot and other hardware are untested.</p>
     </section>
 
     <section class="section wrap" id="help">

@@ -256,7 +256,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
     <section class="section wrap" id="results">
       <div class="section-head">
         <h2>O que testamos até agora.</h2>
-        <p class="lede">Um PC: Intel i5-6400T, 15 GB de RAM, Intel HD 530, SSD SATA WD de 240 GB, com <code>livegui-amd64-20261220T170102Z</code>. O script foi executado duas vezes e chegou a "Ready" nas duas.</p>
+        <p class="lede">Dois computadores, nosso PC principal e um mini PC, e a instalação funciona nos dois. O mini PC tem um Intel i5-6400T, 15 GB de RAM, Intel HD 530 e um SSD SATA WD de 240 GB, e foi testado com <code>livegui-amd64-20261220T170102Z</code>.</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Resultados das instalações">
         <table>
@@ -265,11 +265,11 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
             <tr><td>1</td><td>Stage errado, não Live CD</td><td>Falhou: <code>sed: can't read /etc/sudoers</code></td></tr>
             <tr><td>2</td><td>O mesmo, com uma solução temporária</td><td>Iniciou só em modo texto: sem KDE, sem sudo e sem senha de root válida</td></tr>
             <tr><td>3</td><td>amd64 stage3</td><td>Falhou com o mesmo erro da instalação 1</td></tr>
-            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>Não confirmado</strong></td></tr>
+            <tr class="pass"><td>4</td><td>Live CD (unsafe)</td><td><strong>Funciona</strong> no PC principal e no mini PC</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="after">Estes testes usaram uma versão anterior do script. O aviso de stage errado, o desligamento automático do swap e as novas instruções na tela ainda não foram executados em um pendrive LiveGUI. Criptografia, dual boot e outros equipamentos não foram testados.</p>
+      <p class="after">As instalações 1 a 3 usaram uma versão anterior do script. O novo aviso de stage errado ainda não foi confirmado. Criptografia, dual boot e outros equipamentos não foram testados.</p>
     </section>
 
     <section class="section wrap" id="help">

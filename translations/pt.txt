@@ -117,7 +117,7 @@ step-19.h4 | Verifique o sudo
 step-19.p | Ele deve pedir sua senha e depois mostrar <code>root</code>:
 step-19.p2 | Se a instalação falhar, não reinicie ainda. Primeiro tire uma foto do erro, porque reiniciar significa iniciar pelo pendrive de novo, a partir do <a>passo 4</a>.
 results.h2 | O que testamos até agora.
-results.p | Um PC: Intel i5-6400T, 15 GB de RAM, Intel HD 530, SSD SATA WD de 240 GB, com <code>livegui-amd64-20261220T170102Z</code>. O script foi executado duas vezes e chegou a "Ready" nas duas.
+results.p | Dois computadores, nosso PC principal e um mini PC, e a instalação funciona nos dois. O mini PC tem um Intel i5-6400T, 15 GB de RAM, Intel HD 530 e um SSD SATA WD de 240 GB, e foi testado com <code>livegui-amd64-20261220T170102Z</code>.
 results.th | Instalação
 results.th2 | Stage
 results.th3 | Resultado
@@ -127,8 +127,8 @@ results.td3 | O mesmo, com uma solução temporária
 results.td4 | Iniciou só em modo texto: sem KDE, sem sudo e sem senha de root válida
 results.td5 | amd64 stage3
 results.td6 | Falhou com o mesmo erro da instalação 1
-results.td8 | <strong>Não confirmado</strong>
-results.p2 | Estes testes usaram uma versão anterior do script. O aviso de stage errado, o desligamento automático do swap e as novas instruções na tela ainda não foram executados em um pendrive LiveGUI. Criptografia, dual boot e outros equipamentos não foram testados.
+results.td8 | <strong>Funciona</strong> no PC principal e no mini PC
+results.p2 | As instalações 1 a 3 usaram uma versão anterior do script. O novo aviso de stage errado ainda não foi confirmado. Criptografia, dual boot e outros equipamentos não foram testados.
 help.h2 | Se algo der errado.
 help.summary | "Wrong stage selected" ou "can't read /etc/sudoers"
 help.p | Live CD não foi selecionado. Inicie o instalador de novo e escolha <strong>Live CD (unsafe)</strong>, como no <a>passo 14</a>. Quando esta mensagem aparece, o disco já foi apagado.

@@ -117,7 +117,7 @@ step-19.h4 | 检查 sudo
 step-19.p | 它应该询问您的密码，然后输出 <code>root</code>：
 step-19.p2 | 如果安装失败，请先不要重启。先拍下错误信息，因为重启后必须从<a>第 4 步</a>重新用 U 盘启动。
 results.h2 | 目前的测试情况。
-results.p | 一台电脑：Intel i5-6400T、15 GB 内存、Intel HD 530、240 GB WD SATA SSD，使用 <code>livegui-amd64-20261220T170102Z</code>。脚本运行了两次，两次都到达“Ready”。
+results.p | 两台电脑：我们的主力电脑和一台迷你电脑，安装在两台上都能正常使用。迷你电脑配置为 Intel i5-6400T、15 GB 内存、Intel HD 530、240 GB WD SATA SSD，使用 <code>livegui-amd64-20261220T170102Z</code> 测试。
 results.th | 安装
 results.th2 | Stage
 results.th3 | 结果
@@ -127,8 +127,8 @@ results.td3 | 同上，使用临时解决办法
 results.td4 | 只能启动到文本模式：没有 KDE，没有 sudo，root 密码不可用
 results.td5 | amd64 stage3
 results.td6 | 失败，错误与第 1 次安装相同
-results.td8 | <strong>未确认</strong>
-results.p2 | 这些测试使用的是较早版本的脚本。选错 stage 的提示、自动关闭 swap 和新的屏幕说明尚未在 LiveGUI U 盘上运行过。加密、双系统和其他硬件均未测试。
+results.td8 | 在主力电脑和迷你电脑上<strong>均可正常使用</strong>
+results.p2 | 第 1 至 3 次安装使用的是较早版本的脚本。新的选错 stage 提示尚未确认。加密、双系统和其他硬件均未测试。
 help.h2 | 如果出现问题。
 help.summary | "Wrong stage selected" 或 "can't read /etc/sudoers"
 help.p | 没有选择 Live CD。重新启动安装程序，按照<a>第 14 步</a>选择 <strong>Live CD (unsafe)</strong>。出现此消息时，硬盘已经被清除。

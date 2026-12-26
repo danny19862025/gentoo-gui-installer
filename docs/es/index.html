@@ -256,7 +256,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
     <section class="section wrap" id="results">
       <div class="section-head">
         <h2>Lo que hemos probado hasta ahora.</h2>
-        <p class="lede">Un solo PC: Intel i5-6400T, 15 GB de RAM, Intel HD 530, SSD SATA WD de 240 GB, con <code>livegui-amd64-20261220T170102Z</code>. El script se ejecutó dos veces y llegó a «Ready» en ambas.</p>
+        <p class="lede">Dos ordenadores, nuestro PC principal y un mini PC, y la instalación funciona en ambos. El mini PC tiene un Intel i5-6400T, 15 GB de RAM, Intel HD 530 y un SSD SATA WD de 240 GB, y se probó con <code>livegui-amd64-20261220T170102Z</code>.</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Resultados de las instalaciones">
         <table>
@@ -265,11 +265,11 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
             <tr><td>1</td><td>Stage equivocado, no Live CD</td><td>Falló: <code>sed: can't read /etc/sudoers</code></td></tr>
             <tr><td>2</td><td>El mismo, con un arreglo temporal</td><td>Arrancó solo en modo texto: sin KDE, sin sudo y sin contraseña de root válida</td></tr>
             <tr><td>3</td><td>amd64 stage3</td><td>Falló con el mismo error que la instalación 1</td></tr>
-            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>Sin confirmar</strong></td></tr>
+            <tr class="pass"><td>4</td><td>Live CD (unsafe)</td><td><strong>Funciona</strong> en el PC principal y en el mini PC</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="after">Estas pruebas usaron una versión anterior del script. El aviso de stage equivocado, el apagado automático del swap y las nuevas instrucciones en pantalla aún no se han ejecutado en una memoria USB LiveGUI. El cifrado, el arranque dual y otros equipos no se han probado.</p>
+      <p class="after">Las instalaciones 1 a 3 usaron una versión anterior del script. El nuevo aviso de stage equivocado aún no se ha confirmado. El cifrado, el arranque dual y otros equipos no se han probado.</p>
     </section>
 
     <section class="section wrap" id="help">

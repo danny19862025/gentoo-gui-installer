@@ -14,7 +14,7 @@ It's made to set up **Gentoo with KDE Plasma**, using Gentoo's prebuilt **binary
 
 This is an unofficial project and is not affiliated with Gentoo.
 
-**Status:** a working install has not been confirmed yet. See [Test results](#test-results).
+**Status:** works on the two computers we tested, a main PC and a mini PC. See [Test results](#test-results).
 
 ## You need
 
@@ -157,20 +157,20 @@ If the checksums differ, write the image to the stick again.
 
 | | |
 | --- | --- |
-| **Image** | `livegui-amd64-20261220T170102Z.iso` |
-| **PC** | Intel i5-6400T, 15 GB RAM, Intel HD 530, 240 GB WD SATA SSD |
-| **Script** | Ran twice and reached "Ready" both times |
+| **Image** | `livegui-amd64-20261220T170102Z.iso` (mini PC) |
+| **Computers** | Main PC, and a mini PC (Intel i5-6400T, 15 GB RAM, Intel HD 530, 240 GB WD SATA SSD) |
+| **Result** | The install works on both |
 
 | Install | Stage | Result |
 | --- | --- | --- |
 | 1 | Wrong stage, not Live CD | Failed: `sed: can't read /etc/sudoers` |
 | 2 | Same, with a temporary workaround for that error | Booted to text only: no KDE, no sudo, no working root password |
 | 3 | amd64 stage3 | Failed with the same error as install 1 |
-| 4 | Live CD (unsafe) | **Not confirmed** |
+| 4 | Live CD (unsafe) | **Works** on both the main PC and the mini PC |
 
-These tests used an earlier version of the script. The wrong-stage message, automatic swap-off and new on-screen instructions haven't been run on a LiveGUI USB yet.
+Installs 1 to 3 used an earlier version of the script. The new wrong-stage message hasn't been confirmed yet.
 
-This is the only PC it has been tested on. Encryption, dual boot and other hardware are untested.
+Encryption, dual boot and other hardware are untested.
 
 ## Text installer
 

@@ -256,7 +256,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
     <section class="section wrap" id="results">
       <div class="section-head">
         <h2>Was wir bisher getestet haben.</h2>
-        <p class="lede">Ein PC: Intel i5-6400T, 15 GB RAM, Intel HD 530, 240-GB-SATA-SSD von WD, mit <code>livegui-amd64-20261220T170102Z</code>. Das Skript lief zweimal und erreichte beide Male „Ready“.</p>
+        <p class="lede">Zwei Computer, unser Haupt-PC und ein Mini-PC, und die Installation funktioniert auf beiden. Der Mini-PC hat einen Intel i5-6400T, 15 GB RAM, Intel HD 530 und eine 240-GB-SATA-SSD von WD und wurde mit <code>livegui-amd64-20261220T170102Z</code> getestet.</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Ergebnisse der Installationen">
         <table>
@@ -265,11 +265,11 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
             <tr><td>1</td><td>Falsche Stage, nicht Live CD</td><td>Fehlgeschlagen: <code>sed: can't read /etc/sudoers</code></td></tr>
             <tr><td>2</td><td>Dieselbe, mit vorübergehender Umgehung</td><td>Startete nur im Textmodus: kein KDE, kein sudo, kein funktionierendes root-Passwort</td></tr>
             <tr><td>3</td><td>amd64 stage3</td><td>Fehlgeschlagen mit demselben Fehler wie Installation 1</td></tr>
-            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>Nicht bestätigt</strong></td></tr>
+            <tr class="pass"><td>4</td><td>Live CD (unsafe)</td><td><strong>Funktioniert</strong> auf dem Haupt-PC und dem Mini-PC</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="after">Diese Tests liefen mit einer früheren Version des Skripts. Die Meldung bei falscher Stage, das automatische Abschalten von Swap und die neuen Hinweise auf dem Bildschirm wurden noch nicht auf einem LiveGUI-Stick ausgeführt. Verschlüsselung, Dual-Boot und andere Hardware sind nicht getestet.</p>
+      <p class="after">Die Installationen 1 bis 3 liefen mit einer früheren Version des Skripts. Die neue Meldung bei falscher Stage ist noch nicht bestätigt. Verschlüsselung, Dual-Boot und andere Hardware sind nicht getestet.</p>
     </section>
 
     <section class="section wrap" id="help">

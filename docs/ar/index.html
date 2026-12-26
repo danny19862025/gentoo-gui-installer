@@ -253,7 +253,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
     <section class="section wrap" id="results">
       <div class="section-head">
         <h2>ما اختبرناه حتى الآن.</h2>
-        <p class="lede">حاسوب واحد: Intel i5-6400T، رام 15 غيغابايت، Intel HD 530، قرص WD SATA SSD بسعة 240 غيغابايت، مع <code>livegui-amd64-20261220T170102Z</code>. شُغّل السكربت مرتين ووصل إلى «Ready» في المرتين.</p>
+        <p class="lede">حاسوبان، حاسوبنا الرئيسي وحاسوب مصغّر، والتثبيت يعمل على كليهما. الحاسوب المصغّر مزوّد بـ Intel i5-6400T، رام 15 غيغابايت، Intel HD 530، وقرص WD SATA SSD بسعة 240 غيغابايت، واختُبر مع <code>livegui-amd64-20261220T170102Z</code>.</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="نتائج التثبيت">
         <table>
@@ -262,11 +262,11 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
             <tr><td>1</td><td>خيار خاطئ، وليس Live CD</td><td>فشل: <code>sed: can't read /etc/sudoers</code></td></tr>
             <tr><td>2</td><td>نفسه، مع حل مؤقت</td><td>أقلع بالوضع النصي فقط: دون KDE ودون sudo ودون كلمة مرور root صالحة</td></tr>
             <tr><td>3</td><td>خيار amd64 stage3</td><td>فشل بنفس خطأ التثبيت 1</td></tr>
-            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>غير مؤكد</strong></td></tr>
+            <tr class="pass"><td>4</td><td>Live CD (unsafe)</td><td><strong>يعمل</strong> على الحاسوب الرئيسي والحاسوب المصغّر</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="after">استخدمت هذه الاختبارات إصدارًا سابقًا من السكربت. رسالة الخيار الخاطئ والإيقاف التلقائي لـ swap والتعليمات الجديدة على الشاشة لم تُشغَّل بعد على ذاكرة LiveGUI. لم يُختبر التشفير ولا الإقلاع المزدوج ولا الأجهزة الأخرى.</p>
+      <p class="after">استخدمت عمليات التثبيت من 1 إلى 3 إصدارًا سابقًا من السكربت. لم تُؤكَّد بعد رسالة الخيار الخاطئ الجديدة. لم يُختبر التشفير ولا الإقلاع المزدوج ولا الأجهزة الأخرى.</p>
     </section>
 
     <section class="section wrap" id="help">

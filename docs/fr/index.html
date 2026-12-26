@@ -256,7 +256,7 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
     <section class="section wrap" id="results">
       <div class="section-head">
         <h2>Ce que nous avons testé jusqu'ici.</h2>
-        <p class="lede">Un seul PC : Intel i5-6400T, 15 Go de RAM, Intel HD 530, SSD SATA WD de 240 Go, avec <code>livegui-amd64-20261220T170102Z</code>. Le script a été lancé deux fois et a atteint « Ready » les deux fois.</p>
+        <p class="lede">Deux ordinateurs, notre PC principal et un mini PC, et l'installation fonctionne sur les deux. Le mini PC a un Intel i5-6400T, 15 Go de RAM, un Intel HD 530 et un SSD SATA WD de 240 Go, et a été testé avec <code>livegui-amd64-20261220T170102Z</code>.</p>
       </div>
       <div class="table-wrap" tabindex="0" role="region" aria-label="Résultats des installations">
         <table>
@@ -265,11 +265,11 @@ curl -fL -o ~/Downloads/start-gui-installer.sh https://raw.githubusercontent.com
             <tr><td>1</td><td>Mauvais stage, pas Live CD</td><td>Échec : <code>sed: can't read /etc/sudoers</code></td></tr>
             <tr><td>2</td><td>Le même, avec un contournement temporaire</td><td>A démarré en mode texte seulement : pas de KDE, pas de sudo, pas de mot de passe root valide</td></tr>
             <tr><td>3</td><td>amd64 stage3</td><td>Échec avec la même erreur que l'installation 1</td></tr>
-            <tr class="open"><td>4</td><td>Live CD (unsafe)</td><td><strong>Non confirmé</strong></td></tr>
+            <tr class="pass"><td>4</td><td>Live CD (unsafe)</td><td><strong>Fonctionne</strong> sur le PC principal et sur le mini PC</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="after">Ces tests utilisaient une version antérieure du script. Le message de mauvais stage, la désactivation automatique du swap et les nouvelles instructions à l'écran n'ont pas encore été exécutés sur une clé LiveGUI. Le chiffrement, le double démarrage et les autres matériels n'ont pas été testés.</p>
+      <p class="after">Les installations 1 à 3 utilisaient une version antérieure du script. Le nouveau message de mauvais stage n'a pas encore été confirmé. Le chiffrement, le double démarrage et les autres matériels n'ont pas été testés.</p>
     </section>
 
     <section class="section wrap" id="help">
